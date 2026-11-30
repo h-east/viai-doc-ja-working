@@ -609,7 +609,7 @@ Myspell ファイルが更新されたとき、差分をマージできる:
 をチェックし、おかしなところをすべて報告する。
 
 	E771: Old spell file, needs to be updated ~
-このスペルファイルはお使いの Vim より古い。.spl ファイルを更新する必要がある。
+このスペルファイルはあなたの Vim より古い。.spl ファイルを更新する必要がある。
 
 	E772: Spell file is for newer version of Vim ~
 これはスペルファイルが Vim のより新しいバージョン用に作られたことを意味する。
