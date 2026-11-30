@@ -1,4 +1,4 @@
-*builtin.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 23
+*builtin.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 28
 
 
 		  VIAI リファレンスマニュアル
@@ -2808,8 +2808,8 @@ executable({expr})					*executable()*
 		が、これは `$NoDefaultCurrentDirectoryInExePath` 環境変数を設
 		定することで無効にすることができる。
 		この変数はセキュリティ上の理由から、外部コマンド (|:!|、
-		|:make|、|system()| 経由など) を実行するときに常に Vim によっ
-		て設定される。
+		|:make|、|system()|、|job_start()| または |term_start()| 経由
+		など) を実行するときに常に Vim によって設定される。
 
 		戻り値は数値:
 			1	存在する
