@@ -1,4 +1,4 @@
-*vim9class.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 25
+*vim9class.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 30
 
 
 		  VIAI リファレンスマニュアル
@@ -958,8 +958,17 @@ Note メソッド名は "new" で始まらなければならないことに注�
     endenum
 <
 						*enumvalue* *E1422* *E1428*
-列挙値はコンマで区切られる。1 行に複数の列挙値を並べることができる。最後の列挙
-値の後にはコンマを付けるべきではない。重複した列挙値は許されない。
+列挙値はコンマで区切られる。1 行に複数の列挙値を並べることができる。列挙値の後
+ろにはコメントを続けることができる。`endenum` が直後に続く場合を除き、最後の列
+挙値の後にはコンマを付けるべきではない。重複した列挙値は許されない。
+
+列挙値は、列挙型の変数およびメソッドより前に、最初に並べなければならない。値を
+持たない列挙型も許され、その場合 "values" リストは空になる (|enum-values| を参
+照): >
+
+    enum Empty
+    endenum
+<
 
 列挙値には、列挙型の名前に続けて値の名前を書いてアクセスする: >
 
@@ -967,7 +976,8 @@ Note メソッド名は "new" で始まらなければならないことに注�
 <
 列挙型はクラスとして扱われ、各列挙値は本質的にそのクラスのインスタンスである。
 |new()| メソッドによる通常のオブジェクトのインスタンス化とは異なり、列挙型のイ
-ンスタンスをこの方法で作ることはできない。
+ンスタンスをこの方法で作ることはできない。"Color.new()" を使うと |E1325| にな
+る。
 
 列挙型は |Vim9| script ファイルの中でのみ定義できる。	*E1414*
 列挙型は関数の中では定義できない。			*E1435*
@@ -977,7 +987,8 @@ Note メソッド名は "new" で始まらなければならないことに注�
 字でも小文字でも始めることができる。
 
 							*E1416*
-列挙型はインターフェイスを実装できるが、クラスを拡張することはできない: >
+列挙型はインターフェイスを実装できるが、クラスまたは他の列挙型を拡張することは
+できない: >
 
     enum MyEnum implements MyIntf
 	Value1,
@@ -987,11 +998,34 @@ Note メソッド名は "new" で始まらなければならないことに注�
 	enddef
     endenum
 <
+そうすると、インターフェイスの型が期待される所で列挙値を使用できる。クラスは列
+挙型を拡張できない。これは |E1354| になる。
+
 							*enum-constructor*
 列挙型の中の列挙値のオブジェクトは、他のオブジェクトと同様に |new()| メソッド
 を使って構築される。関数を呼ぶのと同じように、列挙値の名前の後に引数を指定する
 ことで、列挙型のコンストラクタに引数を渡すことができる。デフォルトのコンストラ
-クタは引数を持たない。
+クタは、オブジェクト変数ごとに省略可能な引数を持つ。|default-constructor| を参
+照。"name" および "ordinal" オブジェクト変数 (|enum-name| および
+|enum-ordinal| を参照) は、コンストラクタが呼び出される時点ですでに設定されて
+いる。
+
+列挙型のコンストラクタはジェネリック関数にできる。|generic-functions| を参照。
+その場合、型引数は列挙値の名前の後ろに指定する: >
+
+    enum Pair
+	Words<string, string>('hello', 'world'),
+	Flags<bool, bool>(true, false)
+
+	const first: any
+	const second: any
+
+	def new<T, U>(f: T, s: U)
+	    this.first = f
+	    this.second = s
+	enddef
+    endenum
+<
 
 							*E1417*
 列挙型には、クラス変数、クラスメソッド、オブジェクト変数、オブジェクトメソッド
@@ -1016,8 +1050,10 @@ Note メソッド名は "new" で始まらなければならないことに注�
     echo Planet.Earth.has_rings
 <
 						*E1421* *E1423* *E1424* *E1425*
-列挙型とその値は変更できない。それらを数値型や文字列型として使用することはでき
-ない。列挙値は変更可能なインスタンス変数を宣言できる。
+列挙型とその値は変更できない。列挙値は変更できない |E1423|。列挙型は値として使
+用できず、例えば変数に代入することはできない |E1421|。列挙値は数値 |E1424| ま
+たは文字列 |E1425| として使用できない。列挙値は、例えば "public var" で、変更
+可能なインスタンス変数を宣言できる。|public-variable| を参照。
 
 						*enum-name* *E1427*
 各列挙値のオブジェクトは、列挙値の名前を含む "name" インスタンス変数を持つ。こ
@@ -1058,15 +1094,17 @@ Note メソッド名は "new" で始まらなければならないことに注�
 上の列挙型の定義は、以下のクラス定義と同等である: >
 
     class Planet
-      public static final Mercury: Planet = Planet.new('Mercury', 0)
-      public static final Venus: Planet = Planet.new('Venus', 1)
+      static const Mercury: Planet = Planet.new('Mercury', 0)
+      static const Venus: Planet = Planet.new('Venus', 1)
 
-      public static const values: list<Planet> = [Planet.Mercury, Planet.Venus]
+      static const values: list<Planet> = [Planet.Mercury, Planet.Venus]
 
-      public const name: string
-      public const ordinal: number
+      const name: string
+      const ordinal: number
     endclass
 <
+違いは、new() を使用してさらに列挙値を作ることはできないことである。
+
 列挙型は、通常のクラスと同じように、オブジェクト変数とメソッドを含むことができ
 る: >
 
@@ -1082,6 +1120,41 @@ Note メソッド名は "new" で始まらなければならないことに注�
 	enddef
     endenum
     echo Color.Magenta.Get_RGB()
+<
+							*enum-type*
+列挙型の名前は、例えば変数、関数の引数、またはリストの要素に対して、その列挙値
+の型として使用される。列挙型が期待される所で他の列挙型の値を使用することはでき
+ない: これは、変数またはリストの要素では |E1012| に、関数の引数では |E1013| に
+なる: >
+
+    def Paint(c: Color): list<Color>
+	return [c, Color.Gray]
+    enddef
+<
+|type()| は列挙型に対しては |v:t_enum| を、列挙値に対しては |v:t_enumvalue| を
+返す。|typename()| はどちらに対しても "enum<Color>" を返す。|string()| は列挙
+型に対しては "enum Color" を、列挙値に対しては他のオブジェクト変数を含めて
+"enum Color.Gray {name: 'Gray', ordinal: 2, ...}" を返す。
+
+列挙値は "=="、"!="、"is" および "isnot" を使って比較できる。各列挙値は単一の
+オブジェクトである。|vim9-comparators| を参照。他の比較演算子は列挙値には使用
+できない。
+
+							*enum-export*
+列挙型は、クラスと同様に、スクリプトからエクスポートし、他のスクリプトでイン
+ポートできる (|vim9-export| および |vim9-import| を参照)。例えば、ファイル
+"colors.vim" の中で: >
+
+    vim9script
+    export enum Color
+	Red, Green
+    endenum
+<
+そして、他のスクリプトで: >
+
+    vim9script
+    import './colors.vim'
+    var c: colors.Color = colors.Color.Green
 <
 ==============================================================================
 
