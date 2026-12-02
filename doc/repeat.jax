@@ -1,4 +1,4 @@
-*repeat.txt*	For ViAI バージョン 1.0.  Last change: 2026 Oct 13
+*repeat.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 01
 
 
 		  VIAI リファレンスマニュアル
@@ -608,7 +608,7 @@ Mac Classic: ":source" で読み込まれるファイルは、通常 <CR> の <E
 |Vim9| script ではバックスラッシュを省略できることが多いが、常にではない。
 |vim9-line-continuation| を参照。
 
-":append" および ":insert" コマンドには問題がある: >
+`:append`、`:change` および `:insert` コマンドには問題がある: >
    :1append
    \asdf
    .
