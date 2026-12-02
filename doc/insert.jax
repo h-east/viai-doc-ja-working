@@ -1,4 +1,4 @@
-*insert.txt*	For ViAI バージョン 1.0.  Last change: 2026 Oct 25
+*insert.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 01
 
 
 		  VIAI リファレンスマニュアル
@@ -2041,23 +2041,37 @@ O			カーソルの上に新しい行を開始してテキストを挿入する�
 9. Ex 挿入コマンド					*inserting-ex*
 
 							*:a* *:append*
-:{range}a[ppend][!]	指定された行の下に複数行のテキストを挿入する。{range}
-			が無い場合、テキストは現在行の後ろに挿入される。
+:[range]a[ppend][!]
+{text}
+.
+			指定された行の後ろに複数行のテキストを挿入する。"." だ
+			けを含む行は、挿入されるテキストを終了させる。
+			[range] が指定されない場合、テキストは現在行の後ろに挿
+			入される。
 			[!] を付けると、このコマンドが実行される間
 			'autoindent' がトグルされる。
 			このコマンドは変数名と混同されやすすぎるため、|Vim9|
 			script ではサポートされない。
+			|ex-text-input| を参照。
 
 							*:i* *:in* *:insert*
-:{range}i[nsert][!]	指定された行の上に複数行のテキストを挿入する。{range}
-			が無い場合、テキストは現在行の前に挿入される。
+:[range]i[nsert][!]
+{text}
+.
+			指定された行の前に複数行のテキストを挿入する。"." だけ
+			を含む行は、挿入されるテキストを終了させる。
+			[range] が指定されない場合、テキストは現在行の前に挿入
+			される。
 			[!] を付けると、このコマンドが実行される間
 			'autoindent' がトグルされる。
 			このコマンドは変数名と混同されやすすぎるため、|Vim9|
 			script ではサポートされない。
+			|ex-text-input| を参照。
 
-これら 2 つのコマンドは、"." だけを含む行をタイプするまで、行を要求し続ける。
-バックスラッシュで始まる行に注意すること。|line-continuation| を参照。
+							*ex-text-input*
+`:append`、`:change` および `:insert` コマンドがスクリプトの中で使われた場合、
+バックスラッシュで始まる入力行は前の行に連結される。|line-continuation| を参
+照。
 
 "|" コマンド区切りの後にタイプされたテキストが最初に使われる。従って、Ex モー
 ドでの以下のコマンドは: >
@@ -2069,7 +2083,7 @@ O			カーソルの上に新しい行を開始してテキストを挿入する�
 	one
 	two
 <
-|Ex-mode| で、これらのコマンドが |:global| または |:vglobal| とともに使われた
+|Ex-mode| で、これらのコマンドが `:global` または `:vglobal` とともに使われた
 ときは、行はコマンドに続くテキストから得られる。行はバックスラッシュでエスケー
 プされた NL で区切る: >
 	:global/abc/insert\
@@ -2077,8 +2091,8 @@ O			カーソルの上に新しい行を開始してテキストを挿入する�
 	another line
 その場合、最後の "." は必要ない。
 
-NOTE: ":append" および ":insert" は、":if" と ":endif"、":for" と ":endfor"、
-":while" と ":endwhile" の間では正しく動作しない。
+NOTE: `:append`、`:change` および `:insert` は、`:if` と `:endif`、`:for` と
+`:endfor`、`:while` と `:endwhile` の間では正しく動作しない。
 
 							*:start* *:startinsert*
 :star[tinsert][!]	このコマンドを実行した直後に挿入モードを開始する。ノー
@@ -2096,7 +2110,8 @@ NOTE: ":append" および ":insert" は、":if" と ":endif"、":for" と ":endf
 			自動コマンドの中で使うことができる。例: >
 				:au BufEnter scratch stopinsert
 <
-					*replacing-ex* *:startreplace*
+							*replacing-ex*
+							*:startr* *:startreplace*
 :startr[eplace][!]	このコマンドを実行した直後に置換モードを開始する。ノー
 			マルモードで "R" をタイプするのと全く同様に動作する。!
 			が含まれているときは、"$R" がタイプされたかのように動
@@ -2106,7 +2121,7 @@ NOTE: ":append" および ":insert" は、":if" と ":endif"、":for" と ":endf
 			は、置換は関数またはスクリプトが終了した後でのみ開始す
 			ることに注意。
 
-							*:startgreplace*
+							*:startg* *:startgreplace*
 :startg[replace][!]	|:startreplace| と全く同様だが、|gR| と同様に仮想置換
 			モードを使う。
 
