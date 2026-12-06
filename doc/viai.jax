@@ -1,4 +1,4 @@
-*viai.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 04
+*viai.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 05
 
 
 		  VIAI リファレンスマニュアル
@@ -40,6 +40,7 @@ Vim メンテナーである Hirohito Higashi (h-east) によって開発され�
   照。ただし、Python 3 以外の言語インターフェイスを使用するものは除く。
   |viai-interfaces| を参照。
 - ViAI は、Vim との互換性を可能な限り保ちつつ、独自の機能を追加する。
+						*viai-vim-patches-not-imported*
 - Vim のパッチは原則として ViAI に取り込まれる。取り込まれないものは以下に列挙
   されている:
   https://github.com/viai-editor/viai/blob/master/tools/vim-patch-not-imported.txt
@@ -137,6 +138,7 @@ ViAI は、1.0 から始まる独自のバージョン番号、および独自�
 動画面および |:version| は、ViAI のバージョン、および ViAI が基にしている Vim
 のバージョンを表示する。":version" は、ViAI のパッチを "Included patches" とし
 て、Vim のパッチを "Included Vim patches" として一覧表示する。
+|viai-vim-patches| を参照。
 
 Vim 用に書かれたプラグインが動作し続けるように、|v:version|、|v:versionlong|
 および has("patch-9.2.1186") は Vim のバージョンを返す。|v:viai_version| およ
@@ -152,6 +154,22 @@ Vim 用に書かれたプラグインが動作し続けるように、|v:version
 	  " ViAI のみの設定
 	endif
 <
+ViAI が却下した Vim のパッチに対しては、そのパッチの Vim のバージョンが現在の
+ものより古い場合も、has("patch-9.2.1440") は偽となる。Vim では、古い Vim のバー
+ジョンのすべてのパッチに対して真となる。|has-patch| を参照。
+
+							*viai-vim-patches*
+":version" は、1 から、含まれる最大のものまでの Vim のパッチの範囲を、その範囲
+で含まれないパッチの数と共に表示する。
+例: >
+    Included Vim patches: 1-1470 (2 not included, see :help viai-vim-patches)
+<
+含まれないパッチを一覧表示するには: >
+    :echo range(1, v:versionlong % 10000)->filter('!has(printf("patch-%d.%d.%d", v:version / 100, v:version % 100, v:val))')
+<
+取り込まれない Vim のパッチは、その理由と共に列挙されている。
+|viai-vim-patches-not-imported| を参照。
+
 ==============================================================================
 4. ユーザー設定					*viai-config*
 
