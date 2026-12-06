@@ -208,8 +208,8 @@ Vim の strftime() 関数は、システム関数 strftime() を直接使用す�
 Vim のほとんどは Bram Moolenaar <Bram@vim.org> |Bram-Moolenaar| によって作成さ
 れた。
 
-ViAI は Hirohito Higashi (h-east) によってメンテナンスされている。|viai| を参
-照。
+ViAI は Hirohito Higashi (h-east) によってメンテナンスされている。
+|viai-credits| を参照。
 
 ドキュメントの一部は、以下によって書かれたいくつかの Vi マニュアルに由来する:
 	W.N. Joy
