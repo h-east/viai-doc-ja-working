@@ -1,4 +1,4 @@
-*viai.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 05
+*viai.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 06
 
 
 		  VIAI リファレンスマニュアル
@@ -6,10 +6,9 @@
 
 ViAI と Vim の違い				*viai* *ViAI*
 
-ViAI (Vim Advanced Integrated、"vee-eye" と発音する) は Vim の改変版であり、元
-Vim メンテナーである Hirohito Higashi (h-east) によって開発されている。このファ
-イルは ViAI の開発方針を説明し、ViAI が Vim と異なる箇所を列挙する。その他のド
-キュメントは、Vim に言及している箇所も含め、ViAI にも適用される。
+ViAI (Vim Advanced Integrated、"vee-eye" と発音する) は Vim の改変版である。こ
+のファイルは ViAI の開発方針を説明し、ViAI が Vim と異なる箇所を列挙する。その
+他のドキュメントは、Vim に言及している箇所も含め、ViAI にも適用される。
 
 1. 開発方針			|viai-policy|
 2. プログラム			|viai-programs|
@@ -23,7 +22,8 @@ Vim メンテナーである Hirohito Higashi (h-east) によって開発され�
 10. 追加機能			|viai-additional-features|
 11. 言語インターフェイス	|viai-interfaces|
 12. ライセンス			|viai-license|
-13. スポンサー			|viai-sponsor|
+13. クレジット			|viai-credits|
+14. スポンサー			|viai-sponsor|
 
 ==============================================================================
 1. 開発方針					*viai-policy*
@@ -320,10 +320,18 @@ ViAI のメンテナーに連絡するには、以下で issue を開くこと:
 	https://github.com/viai-editor/viai/issues
 
 ==============================================================================
-13. スポンサー					*viai-sponsor*
+13. クレジット					*viai-credits*
 
-ViAI が役に立つと思った場合、GitHub Sponsors で、そのメンテナーである Hirohito
-Higashi のスポンサーになることができる:
+Vim のほとんどは Bram Moolenaar によって作成された。彼および Vim に貢献した全
+ての人々に大いに感謝する。|credits| を参照。
+
+ViAI は Hirohito Higashi (h-east) によってメンテナンスされている。
+
+==============================================================================
+14. スポンサー					*viai-sponsor*
+
+ViAI が役に立つと思った場合、GitHub Sponsors で、そのメンテナーのスポンサーに
+なることができる:
 	https://github.com/sponsors/h-east
 
 このお金はウガンダの子供たちには届かない。彼らを助けるには、|uganda| を参照。
