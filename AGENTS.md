@@ -222,7 +222,9 @@ viai-editor/viai-doc-ja へ反映する。
 make check
 ```
 
-- `nvcheck doc/*.jax`: 表記揺れ (`dict.yml`)
+- `tools/script/nvcheck_added.sh master`: master から足した行の表記揺れ
+  (`dict.yml`)。nvcheck は空行をまたいで照合し、変えていない行で誤検出
+  するので、足した行だけを見る。
 - `vim -eu tools/maketags.vim`: タグ生成
 - `tools/script/check_leading_space.sh`: 行頭のタブ前の不要なスペース
 - `tools/script/check_tag_diff.sh`: `en/*.txt` と `doc/*.jax` のタグの
@@ -233,5 +235,5 @@ make check
 
 nvcheck が手元に無い場合は、`dict.yml` の揺れの表記 (例:
 「プレフィックス」「実行ファイル」) で訳を検索して確かめてから PR を
-作る。PR の CI (reviewdog) でも確認される。表記を直して語の長さが
+作る。PR の CI でも、足した行が確認される。表記を直して語の長さが
 変わったら、その段落を「改行位置」の手順で整形し直す。
