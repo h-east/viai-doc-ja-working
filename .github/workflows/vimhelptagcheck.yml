@@ -12,5 +12,9 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v7
+      - name: install Vim
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends vim
       - name: help tag check
-        uses: tsuyoshicho/action-vimhelp-tagname-check@v1
+        run: vim -eu tools/maketags.vim
