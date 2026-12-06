@@ -3,7 +3,7 @@
 all:
 
 check:
-	nvcheck doc/*.jax
+	tools/script/nvcheck_added.sh master
 	vim -eu tools/maketags.vim
 	tools/script/check_leading_space.sh
 	tools/script/check_tag_diff.sh

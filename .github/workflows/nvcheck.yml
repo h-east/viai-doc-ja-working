@@ -1,0 +1,27 @@
+name: nvcheck
+on: pull_request
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  nvcheck:
+    name: Check the notation with dict.yml
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+        with:
+          # the merge commit and its parent, the base of the pull request
+          fetch-depth: 2
+      - name: setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - name: install nvcheck
+        run: go install github.com/koron/nvcheck@f51ccefb9dfe
+      - name: nvcheck
+        run: NVCHECK="$(go env GOPATH)/bin/nvcheck" tools/script/nvcheck_added.sh
