@@ -11,12 +11,6 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Initialization
-        run: |
-          sudo apt-get update
-          # libfuse2 and LD_PRELOAD are needed for appimage.
-          sudo apt-get -y install libfuse2
-          echo "LD_PRELOAD=/lib/x86_64-linux-gnu/libgmodule-2.0.so" >> $GITHUB_ENV
       - name: checkout master
         uses: actions/checkout@v7
         with:
@@ -27,11 +21,10 @@ jobs:
           path: target
           repository: 'viai-editor/viai-doc-ja'
           ssh-key: ${{ secrets.VIAI_DOC_JA_SSH_KEY }}
-      - name: Setup Vim
-        uses: thinca/action-setup-vim@v3
-        with:
-          vim_version: 'v9.2.1286'
-          vim_type: 'Vim'
+      - name: Install Vim
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends vim
       - name: Generate new document
         run: |
           cd work
@@ -75,12 +68,6 @@ jobs:
       # work after "generate" to updated viai-doc-ja/master branch
       # parallel work conflict viai-doc-ja repo status
     steps:
-      - name: Initialization
-        run: |
-          sudo apt-get update
-          # libfuse2 and LD_PRELOAD are needed for appimage.
-          sudo apt-get -y install libfuse2
-          echo "LD_PRELOAD=/lib/x86_64-linux-gnu/libgmodule-2.0.so" >> $GITHUB_ENV
       - name: checkout master
         uses: actions/checkout@v7
         with:
@@ -92,16 +79,25 @@ jobs:
           repository: 'viai-editor/viai-doc-ja'
           ssh-key: ${{ secrets.VIAI_DOC_JA_SSH_KEY }}
           ref: gh-pages
-      - name: Setup Vim
-        uses: thinca/action-setup-vim@v3
-        with:
-          vim_version: 'v9.2.1286'
-          vim_type: 'Vim'
+      # CFLAGS is left to configure, "-g -O2": making the HTML takes much
+      # longer than the build.
+      - name: Build ViAI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libncurses-dev
+          git clone --depth 1 https://github.com/viai-editor/viai.git \
+              "$RUNNER_TEMP/viai"
+          cd "$RUNNER_TEMP/viai"
+          ./configure --prefix="$HOME/viai" \
+              --enable-gui=no --without-x --disable-nls
+          make -j"$(nproc)"
+          make install
+          echo "$HOME/viai/bin" >> "$GITHUB_PATH"
       - name: Generate new document
         run: |
           cd work
           # Create html documents
-          make html
+          make html VIMPROG=viai
 
           cd ..
       - name: Check commit ID
