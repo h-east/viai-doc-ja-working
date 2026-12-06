@@ -17,9 +17,6 @@ jobs:
     name: Update help diff report
     runs-on: ubuntu-latest
     steps:
-      - name: Get current time
-        uses: 1466587594/get-current-time@v2
-        id: current-time
       - name: Checkout viai-doc-ja-working
         uses: actions/checkout@v7
         with:
@@ -32,11 +29,11 @@ jobs:
       - name: Build report
         run: |
           bash work/tools/script/get_doc_info.sh
-          echo Update ${{ steps.current-time.outputs.ISOTime }} >> doc_info.md
-      - name: Create or Update issue
-        uses: peter-evans/create-issue-from-file@v6
-        with:
-          title: 'ViAI help : number of untranslated lines diff status'
-          content-filepath: ./doc_info.md
-          issue-number: 1
-            # issue-number: if removed, create new issue/if define issue num, update numbered issue.
+          echo "Update $(date -u +%FT%T.%3NZ)" >> doc_info.md
+      - name: Update the report issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue edit 1 -R "$GITHUB_REPOSITORY" \
+              --title 'ViAI help : number of untranslated lines diff status' \
+              --body-file doc_info.md
