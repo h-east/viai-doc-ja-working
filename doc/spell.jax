@@ -1,4 +1,4 @@
-*spell.txt*	For ViAI バージョン 1.0.  Last change: 2026 Jul 25
+*spell.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 08
 
 
 		  VIAI リファレンスマニュアル
@@ -506,7 +506,7 @@ Myspell は OpenOffice.org および Mozilla で使われている。OpenOffice 
 見つけられるはずである:
 	https://extensions.openoffice.org/en/search@f[0]=field_project_application%253A1&f[1]=field_project_tags%253A94.html
 これがうまくいかない場合、古い OpenOffice 2 のファイルを使ってもよい:
-	http://wiki.services.openoffice.org/wiki/Dictionaries
+	https://wiki.openoffice.org/wiki/Dictionaries
 単純な単語リストを使うこともできる。結果は同じで、どちらを選ぶかは、どんな単語
 リストを見つけられるかによる。
 
@@ -778,7 +778,7 @@ Note "/=" が使われたとき、同じ単語ですべて大文字のものは�
 
 接辞ファイルおよび単語リストファイルの形式は、Myspell (Mozilla および
 OpenOffice.org のスペルチェッカー) が使うものに基づいている。説明は以下にある:
-	http://lingucomponent.openoffice.org/affix.readme
+	https://www.openoffice.org/lingucomponent/affix.readme
 Note 接辞は大文字小文字を区別することに注意。これは説明からは明らかではない。
 
 Vim はかなり多くの追加機能をサポートしている。それらは以下 |spell-affix-vim|
