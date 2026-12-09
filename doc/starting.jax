@@ -1,4 +1,4 @@
-*starting.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 15
+*starting.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 08
 
 
 		  VIAI リファレンスマニュアル
@@ -454,13 +454,11 @@ VMS では、スラッシュが前に付いていない限り、全てのオプ�
 -d		|vimdiff| のように差分モードで起動する。
 		{|+diff| 機能付きでコンパイルされたときのみ有効}
 
--d {device}	Amiga でのみ、かつ |+diff| 機能付きでコンパイルされていない場
-		合のみ。"-dev" と同様に動作する。
 							*-dev*
 -dev {device}	Amiga でのみ: {device} が編集に使用するために開かれる。
 		通常は、ウィンドウの位置およびサイズを設定するためにこれを使う:
-		"-d con:x/y/width/height"、例えば "-d con:30/10/600/150"。しか
-		し、別のデバイスで編集を開始するためにも使用できる。例えば
+		"-dev con:x/y/width/height"、例えば "-dev con:30/10/600/150"。
+		しかし、別のデバイスで編集を開始するためにも使用できる。例えば
 		AUX:。
 							*-f*
 -f		GUI: Vim を起動したプログラムから切り離さない。
