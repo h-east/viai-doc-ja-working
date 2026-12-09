@@ -1,4 +1,4 @@
-*vi_diff.txt*	For ViAI バージョン 1.0.  Last change: 2026 Jun 22
+*vi_diff.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 08
 
 
 		  VIAI リファレンスマニュアル
@@ -1194,8 +1194,6 @@ Vi の異なるバージョンには異なるコマンドライン引数があ�
 		を Ex コマンドとして実行する。
 		Vim: "-c" 引数を 10 個まで許可する
 
--d {device}	Vim: I/O に {device} を使用する (Amiga のみ)。{|+diff| 機能な
-		しでコンパイルされた場合のみ}
 -d		Vim: 'diff' を設定して起動する。|vimdiff|
 
 -dev {device}	Vim: I/O に {device} を使用する (Amiga のみ)。
