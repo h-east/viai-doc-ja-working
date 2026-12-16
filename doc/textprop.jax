@@ -1,4 +1,4 @@
-*textprop.txt*	For ViAI バージョン 1.0.  Last change: 2026 May 31
+*textprop.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI リファレンスマニュアル
@@ -315,7 +315,7 @@ prop_find({props} [, {direction}])			*prop_find()*
 
 
 prop_list({lnum} [, {props}])				*prop_list()*
-		行 {lnum} 内のすべてのテキストプロパティを含む List を返す。
+		行 {lnum} 内のすべてのテキストプロパティを含む |List| を返す。
 
 		{props} では以下の省略可能な項目がサポートされている:
 		   bufnr	カレントバッファの代わりにこのバッファを使う
@@ -492,7 +492,7 @@ prop_type_get({name} [, {props}])			*prop_type_get()*
 
 
 prop_type_list([{props}])				*prop_type_list()*
-		すべてのプロパティタイプ名のリストを返す。
+		すべてのプロパティタイプ名の |List| を返す。
 
 		{props} には "bufnr" 項目を含めることができる。それが指定され
 		たときは、グローバルなプロパティタイプの代わりにこのバッファを
