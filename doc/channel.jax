@@ -1,4 +1,4 @@
-*channel.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 29
+*channel.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI リファレンスマニュアル
@@ -1049,7 +1049,7 @@ job_info([{job}])					*job_info()*
 				値は "winpty" または "conpty"。
 				'termwintype' を参照。
 
-		引数が無い場合、全てのジョブオブジェクトのリストを返す。
+		引数が無い場合、全てのジョブオブジェクトの |List| を返す。
 
 		|method| としても使用できる: >
 			GetJob()->job_info()
