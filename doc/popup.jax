@@ -1,4 +1,4 @@
-*popup.txt*	For ViAI バージョン 1.0.  Last change: 2026 Sep 30
+*popup.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI リファレンスマニュアル
@@ -497,7 +497,7 @@ popup_hide({id})						*popup_hide()*
 
 
 popup_list()						 *popup_list()*
-		存在するすべてのポップアップの |window-ID| のリストを返す。
+		存在するすべてのポップアップの |window-ID| の |List| を返す。
 
 		戻り値の型: list<number> または list<any>
 
