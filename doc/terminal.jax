@@ -1,4 +1,4 @@
-*terminal.txt*	For ViAI バージョン 1.0.  Last change: 2026 Aug 30
+*terminal.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI リファレンスマニュアル
@@ -608,8 +608,8 @@ term_getaltscreen({buf})				*term_getaltscreen()*
 
 term_getansicolors({buf})				*term_getansicolors()*
 		端末 {buf} で使用中の ANSI カラーパレットを取得する。
-		長さ 16 のリストを返し、各要素は 16 進数の "#rrggbb" 形式で色
-		を表す文字列である。
+		長さ 16 の |List| を返し、各要素は 16 進数の "#rrggbb" 形式で
+		色を表す文字列である。
 		|term_setansicolors()| および |g:terminal_ansi_colors| も参照。
 		どちらも使われていない場合は、デフォルトの色を返す。
 
@@ -641,7 +641,7 @@ term_getattr({attr}, {what})				*term_getattr()*
 
 term_getcursor({buf})					*term_getcursor()*
 		端末 {buf} のカーソル位置を取得する。2 つの数値および辞書を含
-		むリストを返す: [row, col, dict]。
+		む |List| を返す: [row, col, dict]。
 
 		"row" および "col" は 1 から始まり、最初の画面セルは行 1、列 1
 		である。これは端末自体のカーソル位置であり、Vim のウィンドウの
@@ -711,7 +711,7 @@ term_getscrolled({buf})					*term_getscrolled()*
 
 
 term_getsize({buf})					*term_getsize()*
-		端末 {buf} のサイズを取得する。2 つの数値を含むリストを返す:
+		端末 {buf} のサイズを取得する。2 つの数値を含む |List| を返す:
 		[rows, cols]。これは端末のサイズであり、端末を含むウィンドウの
 		サイズではない。
 
@@ -772,8 +772,8 @@ term_gettty({buf} [, {input}])				*term_gettty()*
 
 
 term_list()						*term_list()*
-		端末ウィンドウのすべてのバッファのバッファ番号を含むリストを返
-		す。
+		端末ウィンドウのすべてのバッファのバッファ番号を含む |List| を
+		返す。
 
 		戻り値の型: list<number> または list<any>
 
@@ -785,7 +785,7 @@ term_scrape({buf}, {row})				*term_scrape()*
 		最初の行は {row} が 1 である。{row} が "." の場合、カーソル行
 		が使われる。{row} が無効な場合、空文字列が返される。
 
-		各画面セルについて辞書を含むリストを返す:
+		各画面セルについて |Dict| を含む |List| を返す:
 		    "chars"	セルの文字
 		    "fg"	#rrggbb 形式の前景色
 		    "bg"	#rrggbb 形式の背景色
