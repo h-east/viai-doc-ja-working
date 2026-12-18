@@ -1,4 +1,4 @@
-*help.txt*	For ViAI バージョン 1.0.  Last change: 2026 Feb 14
+*help.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 16
 
 			VIAI - メインヘルプファイル
 									 k
@@ -94,12 +94,12 @@ ViAI をチューニングする ~
 |usr_42.txt|  新しいメニューを追加する
 |usr_43.txt|  ファイルタイプを使う
 |usr_44.txt|  独自の構文ハイライト
-|usr_45.txt|  言語を選択する
+|usr_45.txt|  言語を選択する (ロケール)
 
 Vim script を書く ~
 |usr_50.txt|  高度な Vim script の書き方
 |usr_51.txt|  プラグインを作る
-|usr_52.txt|  Vim9 script を使ってプラグインを書く
+|usr_52.txt|  より大きなプラグインを書く
 
 ViAI を動かす ~
 |usr_90.txt|  ViAI をインストールする
