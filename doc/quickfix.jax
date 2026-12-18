@@ -1,4 +1,4 @@
-*quickfix.txt*	For ViAI バージョン 1.0.  Last change: 2026 Sep 25
+*quickfix.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI リファレンスマニュアル
@@ -2463,8 +2463,8 @@ quickfix ウィンドウおよび location リストウィンドウに表示さ�
 
 'quickfixtextfunc' オプションを Vim 関数に設定することで、表示されるテキストを
 カスタマイズできる。この関数は辞書の引数で呼び出され、quickfix または location
-リストウィンドウに表示される文字列のリストを返すべきである。辞書の引数は以下の
-フィールドを持つ:
+リストウィンドウに表示される文字列の |List| を返すべきである。辞書の引数は以下
+のフィールドを持つ:
 
     quickfix	quickfix リストに対して呼ばれた場合は 1、location リストに対し
 		て呼ばれた場合は 0 に設定される。
