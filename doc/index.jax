@@ -1,4 +1,4 @@
-*index.txt*	For ViAI バージョン 1.0.  Last change: 2026 Feb 14
+*index.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI リファレンスマニュアル
@@ -112,7 +112,7 @@ Vim 変数の一覧については |vim-variable| を参照。
 		CTRL-\ a - z	拡張用に予約
 		CTRL-\ others	使用されない
 |i_CTRL-]|	CTRL-]		短縮入力を発動させる
-|i_CTRL-^|	CTRL-^		|:lmap| マッピングの使用をトグルする
+|i_CTRL-^|	CTRL-^		`:lmap` マッピングの使用をトグルする
 |i_CTRL-_|	CTRL-_		'allowrevins' が設定されているとき: 言語を切り
 				替える (ヘブライ語、ペルシア語) {|+rightleft|
 				機能付きでコンパイルされたときのみ}
@@ -255,7 +255,7 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 |CTRL-\_CTRL-G|	CTRL-\ CTRL-G	   'insertmode' で指定されたモードに移る
 		CTRL-\ a - z	   拡張用に予約
 		CTRL-\ others	   使用されない
-|CTRL-]|	CTRL-]		   カーソル下の識別子へ :ta する
+|CTRL-]|	CTRL-]		   カーソル下の識別子へ `:ta` する
 |CTRL-^|	CTRL-^		   N 番目の代替ファイルを編集する (":e #N" と
 				   等価)
 		CTRL-_		   使用されない
@@ -275,7 +275,7 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 				   るか、または対応するプリプロセッサ指令へ移
 				   動する。
 |N%|		{count}%	1  ファイルの N パーセントの位置へ移動する
-|&|		&		2  最後の :s を繰り返す
+|&|		&		2  最後の `:s` を繰り返す
 |'|		'{a-zA-Z0-9}	1  カーソルをマーク {a-zA-Z0-9} のある行の最初
 				   の CHAR へ
 |''|		''		1  カーソルを、最後のジャンプの前にカーソルが
@@ -408,8 +408,8 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 |d|		["x]d{motion}	2  Nmove のテキストを [レジスタ x に入れて] 削
 				   除する
 |dd|		["x]dd		2  N 行を [レジスタ x に入れて] 削除する
-|do|		do		2  ":diffget" と同じ
-|dp|		dp		2  ":diffput" と同じ
+|do|		do		2  `:diffget` と同じ
+|dp|		dp		2  `:diffput` と同じ
 |e|		e		1  カーソルを前方の N 番目の単語の末尾へ
 |f|		f{char}		1  カーソルを右方向の N 番目の {char} の出現へ
 |g|		g{char}		   拡張コマンド。以下の |g| を参照
@@ -458,7 +458,7 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 |<C-End>|	<C-End>		1  "G" と同じ
 |<C-Home>|	<C-Home>	1  "gg" と同じ
 |<C-Left>|	<C-Left>	1  "b" と同じ
-|<C-LeftMouse>|	<C-LeftMouse>	   マウスクリックの位置のキーワードへ ":ta" す
+|<C-LeftMouse>|	<C-LeftMouse>	   マウスクリックの位置のキーワードへ `:ta` す
 				   る
 |<C-Right>|	<C-Right>	1  "w" と同じ
 |<C-RightMouse>| <C-RightMouse>	   "CTRL-T" と同じ
@@ -598,7 +598,7 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 |CTRL-W__|	CTRL-W _	   カレントウィンドウの高さを N にする (デフォ
 				   ルト: 非常に高く)
 |CTRL-W_b|	CTRL-W b	   一番下のウィンドウへ移動する
-|CTRL-W_c|	CTRL-W c	   カレントウィンドウを閉じる (|:close| と同様)
+|CTRL-W_c|	CTRL-W c	   カレントウィンドウを閉じる (`:close` と同様)
 |CTRL-W_d|	CTRL-W d	   ウィンドウを分割し、カーソル下の定義へジャ
 				   ンプする
 |CTRL-W_f|	CTRL-W f	   ウィンドウを分割し、カーソル下のファイル名
@@ -607,10 +607,10 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 				   を編集し、ファイル名に続く行番号へジャンプ
 				   する。
 |CTRL-W_g_CTRL-]| CTRL-W g CTRL-]  ウィンドウを分割し、カーソル下のタグへ
-				   |:tjump| する
+				   `:tjump` する
 |CTRL-W_g]|	CTRL-W g ]	   ウィンドウを分割し、カーソル下のタグに対し
-				   て |:tselect| する
-|CTRL-W_g}|	CTRL-W g }	   カーソル下のタグへ |:ptjump| する
+				   て `:tselect` する
+|CTRL-W_g}|	CTRL-W g }	   カーソル下のタグへ `:ptjump` する
 |CTRL-W_gf|	CTRL-W g f	   カーソル下のファイル名を新しいタブページで
 				   編集する
 |CTRL-W_gF|	CTRL-W g F	   カーソル下のファイル名を新しいタブページで
@@ -632,10 +632,10 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 				   ンドウで止まる)
 |CTRL-W_n|	CTRL-W n	   高さ N 行の新しいウィンドウを開く
 |CTRL-W_o|	CTRL-W o	   カレントウィンドウ以外をすべて閉じる
-				   (|:only| と同様)
+				   (`:only` と同様)
 |CTRL-W_p|	CTRL-W p	   前の (最後にアクセスした) ウィンドウへ移動
 				   する
-|CTRL-W_q|	CTRL-W q	   カレントウィンドウを終了する (|:quit| と同
+|CTRL-W_q|	CTRL-W q	   カレントウィンドウを終了する (`:quit` と同
 				   様)
 |CTRL-W_r|	CTRL-W r	   ウィンドウを下方へ N 回回転させる
 |CTRL-W_s|	CTRL-W s	   カレントウィンドウを 2 つに分割する。新しい
@@ -759,13 +759,13 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 				   のみ: メモリプロファイルをダンプする
 |g_CTRL-G|	g CTRL-G	   現在のカーソル位置についての情報を表示する
 |g_CTRL-H|	g CTRL-H	   矩形選択モードを開始する
-|g_CTRL-]|	g CTRL-]	   カーソル下のタグへ |:tjump| する
+|g_CTRL-]|	g CTRL-]	   カーソル下のタグへ `:tjump` する
 |g#|		g#		1  "#" と同様だが、"\<" および "\>" を使わない
 |g$|		g$		1  'wrap' がオフのとき、画面上にあるカレント行
 				   の最も右の文字へ移動する。'wrap' がオンのと
 				   き、現在のスクリーン行の最も右の文字へ移動
 				   する
-|g&|		g&		2  最後の ":s" をすべての行で繰り返す
+|g&|		g&		2  最後の `:s` をすべての行で繰り返す
 |g'|		g'{mark}	1  |'| と同様だが、ジャンプリストを変更しない
 |g`|		g`{mark}	1  |`| と同様だが、ジャンプリストを変更しない
 |gstar|		g*		1  "*" と同様だが、"\<" および "\>" を使わない
@@ -800,7 +800,7 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 |gU|		gU{motion}	2  Nmove のテキストを大文字にする
 |gV|		gV		   選択モードでマッピングまたはメニューを実行
 				   するとき、前のビジュアル領域を再選択しない
-|g]|		g]		   カーソル下のタグに対して :tselect する
+|g]|		g]		   カーソル下のタグに対して `:tselect` する
 |g^|		g^		1  'wrap' がオフのとき、画面上にあるカレント行
 				   の最も左の非空白文字へ移動する。'wrap' がオ
 				   ンのとき、現在のスクリーン行の最も左の非空
@@ -1134,7 +1134,7 @@ note: 1 = カーソル移動コマンド、2 = undo/redo できる
 		CTRL-\ f - z	拡張用に予約
 		CTRL-\ others	使用されない
 |c_CTRL-]|	CTRL-]		短縮入力を発動させる
-|c_CTRL-^|	CTRL-^		|:lmap| マッピングの使用をトグルする
+|c_CTRL-^|	CTRL-^		`:lmap` マッピングの使用をトグルする
 |c_CTRL-_|	CTRL-_		'allowrevins' が設定されているとき: 言語を切り
 				替える (ヘブライ語、ペルシア語)
 |c_<Del>|	<Del>		カーソルの下の文字を削除する
@@ -1207,705 +1207,706 @@ wildmenu モードのコマンド ('wildmenu' を参照)
 タグ		コマンド	動作 ~
 ------------------------------------------------------------------------------
 |:|		:		何もしない
-|:range|	:{range}	{range} の最後の行へ移動する
-|:!|		:!		行をフィルタするか、または外部コマンドを実行す
+`:range`	:{range}	{range} の最後の行へ移動する
+`:!`		:!		行をフィルタするか、または外部コマンドを実行す
 				る
-|:!!|		:!!		最後の ":!" コマンドを繰り返す
-|:#|		:#		":number" と同じ
-|:&|		:&		最後の ":substitute" を繰り返す
-|:star|		:*		最後のビジュアル領域を使う。:'<,'> と同様
-|:<|		:<		行を 'shiftwidth' 1 つ分左へシフトする
-|:=|		:=		最後の行番号を表示する
-|:>|		:>		行を 'shiftwidth' 1 つ分右へシフトする
-|:@|		:@		レジスタの内容を実行する
-|:@@|		:@@		前回の ":@" を繰り返す
-|:2match|	:2mat[ch]	ハイライトする 2 番目のマッチを定義する
-|:3match|	:3mat[ch]	ハイライトする 3 番目のマッチを定義する
-|:Next|		:N[ext]		引数リストの前のファイルへ移動する
-|:Print|	:P[rint]	行を表示する
-|:X|		:X		暗号化キーを尋ねる
-|:append|	:a[ppend]	テキストを追加する
-|:abbreviate|	:ab[breviate]	短縮入力を入力する
-|:abclear|	:abc[lear]	すべての短縮入力を削除する
-|:aboveleft|	:abo[veleft]	分割したウィンドウを左または上に表示させる
-|:abstract|	:abstract	Vim9 の抽象クラスを宣言する
-|:all|		:al[l]		引数リストの各ファイルに対してウィンドウを開く
-|:amenu|	:am[enu]	すべてのモードに対して新しいメニュー項目を入力
+`:!!`		:!!		最後の `:!` コマンドを繰り返す
+`:#`		:#		`:number` と同じ
+`:&`		:&		最後の `:substitute` を繰り返す
+`:star`		:*		最後のビジュアル領域を使う。:'<,'> と同様
+`:<`		:<		行を 'shiftwidth' 1 つ分左へシフトする
+`:=`		:=		最後の行番号を表示する
+`:>`		:>		行を 'shiftwidth' 1 つ分右へシフトする
+`:@`		:@		レジスタの内容を実行する
+`:@@`		:@@		前回の `:@` を繰り返す
+`:2match`	:2mat[ch]	ハイライトする 2 番目のマッチを定義する
+`:3match`	:3mat[ch]	ハイライトする 3 番目のマッチを定義する
+`:Next`		:N[ext]		引数リストの前のファイルへ移動する
+`:Print`	:P[rint]	行を表示する
+`:X`		:X		暗号化キーを尋ねる
+`:append`	:a[ppend]	テキストを追加する
+`:abbreviate`	:ab[breviate]	短縮入力を入力する
+`:abclear`	:abc[lear]	すべての短縮入力を削除する
+`:aboveleft`	:abo[veleft]	分割したウィンドウを左または上に表示させる
+`:abstract`	:abstract	Vim9 の抽象クラスを宣言する
+`:all`		:al[l]		引数リストの各ファイルに対してウィンドウを開く
+`:amenu`	:am[enu]	すべてのモードに対して新しいメニュー項目を入力
 				する
-|:anoremenu|	:an[oremenu]	すべてのモードに対して再マップされない新しいメ
+`:anoremenu`	:an[oremenu]	すべてのモードに対して再マップされない新しいメ
 				ニューを入力する
-|:args|		:ar[gs]		引数リストを表示する
-|:argadd|	:arga[dd]	引数リストに項目を追加する
-|:argdedupe|	:argded[upe]	引数リストから重複を削除する
-|:argdelete|	:argd[elete]	引数リストから項目を削除する
-|:argedit|	:arge[dit]	引数リストに項目を追加し、それを編集する
-|:argdo|	:argdo		引数リストのすべての項目に対してコマンドを実行
+`:args`		:ar[gs]		引数リストを表示する
+`:argadd`	:arga[dd]	引数リストに項目を追加する
+`:argdedupe`	:argded[upe]	引数リストから重複を削除する
+`:argdelete`	:argd[elete]	引数リストから項目を削除する
+`:argedit`	:arge[dit]	引数リストに項目を追加し、それを編集する
+`:argdo`	:argdo		引数リストのすべての項目に対してコマンドを実行
 				する
-|:argglobal|	:argg[lobal]	グローバル引数リストを定義する
-|:arglocal|	:argl[ocal]	ローカル引数リストを定義する
-|:argument|	:argu[ment]	引数リストの特定のファイルへ移動する
-|:ascii|	:as[cii]	カーソル下の文字の ASCII 値を表示する
-|:autocmd|	:au[tocmd]	自動コマンドを入力するか、または表示する
-|:augroup|	:aug[roup]	使用する自動コマンドグループを選択する
-|:aunmenu|	:aun[menu]	すべてのモードのメニューを削除する
-|:buffer|	:b[uffer]	バッファリストの特定のバッファへ移動する
-|:bNext|	:bN[ext]	バッファリストの前のバッファへ移動する
-|:ball|		:ba[ll]		バッファリストの各バッファに対してウィンドウを
+`:argglobal`	:argg[lobal]	グローバル引数リストを定義する
+`:arglocal`	:argl[ocal]	ローカル引数リストを定義する
+`:argument`	:argu[ment]	引数リストの特定のファイルへ移動する
+`:ascii`	:as[cii]	カーソル下の文字の ASCII 値を表示する
+`:autocmd`	:au[tocmd]	自動コマンドを入力するか、または表示する
+`:augroup`	:aug[roup]	使用する自動コマンドグループを選択する
+`:aunmenu`	:aun[menu]	すべてのモードのメニューを削除する
+`:buffer`	:b[uffer]	バッファリストの特定のバッファへ移動する
+`:bNext`	:bN[ext]	バッファリストの前のバッファへ移動する
+`:ball`		:ba[ll]		バッファリストの各バッファに対してウィンドウを
 				開く
-|:badd|		:bad[d]		バッファリストにバッファを追加する
-|:balt|		:balt		":badd" と同様だが、代替ファイルも設定する
-|:bdelete|	:bd[elete]	バッファリストからバッファを削除する
-|:behave|	:be[have]	マウスおよび選択の動作を設定する
-|:belowright|	:bel[owright]	分割したウィンドウを右または下に表示させる
-|:bfirst|	:bf[irst]	バッファリストの最初のバッファへ移動する
-|:blast|	:bl[ast]	バッファリストの最後のバッファへ移動する
-|:bmodified|	:bm[odified]	バッファリストの、変更された次のバッファへ移動
+`:badd`		:bad[d]		バッファリストにバッファを追加する
+`:balt`		:balt		`:badd` と同様だが、代替ファイルも設定する
+`:bdelete`	:bd[elete]	バッファリストからバッファを削除する
+`:behave`	:be[have]	マウスおよび選択の動作を設定する
+`:belowright`	:bel[owright]	分割したウィンドウを右または下に表示させる
+`:bfirst`	:bf[irst]	バッファリストの最初のバッファへ移動する
+`:blast`	:bl[ast]	バッファリストの最後のバッファへ移動する
+`:bmodified`	:bm[odified]	バッファリストの、変更された次のバッファへ移動
 				する
-|:bnext|	:bn[ext]	バッファリストの次のバッファへ移動する
-|:botright|	:bo[tright]	分割したウィンドウを一番下または最も右に表示さ
+`:bnext`	:bn[ext]	バッファリストの次のバッファへ移動する
+`:botright`	:bo[tright]	分割したウィンドウを一番下または最も右に表示さ
 				せる
-|:bprevious|	:bp[revious]	バッファリストの前のバッファへ移動する
-|:brewind|	:br[ewind]	バッファリストの最初のバッファへ移動する
-|:break|	:brea[k]	while ループから抜け出す
-|:breakadd|	:breaka[dd]	デバッガのブレークポイントを追加する
-|:breakdel|	:breakd[el]	デバッガのブレークポイントを削除する
-|:breaklist|	:breakl[ist]	デバッガのブレークポイントを一覧表示する
-|:browse|	:bro[wse]	ファイル選択ダイアログを使う
-|:bufdo|	:bufd[o]	リストされている各バッファでコマンドを実行する
-|:buffers|	:buffers	バッファリストのすべてのファイルを一覧表示する
-|:bunload|	:bun[load]	特定のバッファをアンロードする
-|:bwipeout|	:bw[ipeout]	バッファを本当に削除する
-|:change|	:c[hange]	1 行または連続した行を置き換える
-|:cNext|	:cN[ext]	前のエラーへ移動する
-|:cNfile|	:cNf[ile]	前のファイルの最後のエラーへ移動する
-|:cabbrev|	:ca[bbrev]	":abbreviate" と同様だが、コマンドラインモード
+`:bprevious`	:bp[revious]	バッファリストの前のバッファへ移動する
+`:brewind`	:br[ewind]	バッファリストの最初のバッファへ移動する
+`:break`	:brea[k]	while ループから抜け出す
+`:breakadd`	:breaka[dd]	デバッガのブレークポイントを追加する
+`:breakdel`	:breakd[el]	デバッガのブレークポイントを削除する
+`:breaklist`	:breakl[ist]	デバッガのブレークポイントを一覧表示する
+`:browse`	:bro[wse]	ファイル選択ダイアログを使う
+`:bufdo`	:bufd[o]	リストされている各バッファでコマンドを実行する
+`:buffers`	:buffers	バッファリストのすべてのファイルを一覧表示する
+`:bunload`	:bun[load]	特定のバッファをアンロードする
+`:bwipeout`	:bw[ipeout]	バッファを本当に削除する
+`:change`	:c[hange]	1 行または連続した行を置き換える
+`:cNext`	:cN[ext]	前のエラーへ移動する
+`:cNfile`	:cNf[ile]	前のファイルの最後のエラーへ移動する
+`:cabbrev`	:ca[bbrev]	`:abbreviate` と同様だが、コマンドラインモード
 				用
-|:cabclear|	:cabc[lear]	コマンドラインモードのすべての短縮入力をクリア
+`:cabclear`	:cabc[lear]	コマンドラインモードのすべての短縮入力をクリア
 				する
-|:cabove|	:cabo[ve]	カレント行の上のエラーへ移動する
-|:caddbuffer|	:cad[dbuffer]	バッファからエラーを追加する
-|:caddexpr|	:cadde[xpr]	式からエラーを追加する
-|:caddfile|	:caddf[ile]	現在の quickfix リストにエラーメッセージを追加
+`:cabove`	:cabo[ve]	カレント行の上のエラーへ移動する
+`:caddbuffer`	:cad[dbuffer]	バッファからエラーを追加する
+`:caddexpr`	:cadde[xpr]	式からエラーを追加する
+`:caddfile`	:caddf[ile]	現在の quickfix リストにエラーメッセージを追加
 				する
-|:cafter|	:caf[ter]	現在のカーソルの後ろのエラーへ移動する
-|:call|		:cal[l]		関数を呼び出す
-|:catch|	:cat[ch]	:try コマンドの一部
-|:cbefore|	:cbe[fore]	現在のカーソルの前のエラーへ移動する
-|:cbelow|	:cbel[ow]	カレント行の下のエラーへ移動する
-|:cbottom|	:cbo[ttom]	quickfix ウィンドウの一番下までスクロールする
-|:cbuffer|	:cb[uffer]	エラーメッセージを解析し、最初のエラーへジャン
+`:cafter`	:caf[ter]	現在のカーソルの後ろのエラーへ移動する
+`:call`		:cal[l]		関数を呼び出す
+`:catch`	:cat[ch]	`:try` コマンドの一部
+`:cbefore`	:cbe[fore]	現在のカーソルの前のエラーへ移動する
+`:cbelow`	:cbel[ow]	カレント行の下のエラーへ移動する
+`:cbottom`	:cbo[ttom]	quickfix ウィンドウの一番下までスクロールする
+`:cbuffer`	:cb[uffer]	エラーメッセージを解析し、最初のエラーへジャン
 				プする
-|:cc|		:cc		特定のエラーへ移動する
-|:cclose|	:ccl[ose]	quickfix ウィンドウを閉じる
-|:cd|		:cd		ディレクトリを変更する
-|:cdo|		:cdo		エラーリストの各有効なエントリでコマンドを実行
+`:cc`		:cc		特定のエラーへ移動する
+`:cclose`	:ccl[ose]	quickfix ウィンドウを閉じる
+`:cd`		:cd		ディレクトリを変更する
+`:cdo`		:cdo		エラーリストの各有効なエントリでコマンドを実行
 				する
-|:cfdo|		:cfd[o]		エラーリストの各ファイルでコマンドを実行する
-|:center|	:ce[nter]	行を中央に整形する
-|:cexpr|	:cex[pr]	式からエラーを読み込み、最初のエラーへジャンプ
+`:cfdo`		:cfd[o]		エラーリストの各ファイルでコマンドを実行する
+`:center`	:ce[nter]	行を中央に整形する
+`:cexpr`	:cex[pr]	式からエラーを読み込み、最初のエラーへジャンプ
 				する
-|:cfile|	:cf[ile]	エラーメッセージのファイルを読み込み、最初のエ
+`:cfile`	:cf[ile]	エラーメッセージのファイルを読み込み、最初のエ
 				ラーへジャンプする
-|:cfirst|	:cfir[st]	指定したエラーへ移動する。デフォルトは最初のエ
+`:cfirst`	:cfir[st]	指定したエラーへ移動する。デフォルトは最初のエ
 				ラー
-|:cgetbuffer|	:cgetb[uffer]	バッファからエラーを取得する
-|:cgetexpr|	:cgete[xpr]	式からエラーを取得する
-|:cgetfile|	:cg[etfile]	エラーメッセージのファイルを読み込む
-|:changes|	:changes	変更リストを表示する
-|:chdir|	:chd[ir]	ディレクトリを変更する
-|:checkpath|	:che[ckpath]	インクルードされたファイルを一覧表示する
-|:checktime|	:checkt[ime]	読み込まれたバッファのタイムスタンプをチェック
+`:cgetbuffer`	:cgetb[uffer]	バッファからエラーを取得する
+`:cgetexpr`	:cgete[xpr]	式からエラーを取得する
+`:cgetfile`	:cg[etfile]	エラーメッセージのファイルを読み込む
+`:changes`	:changes	変更リストを表示する
+`:chdir`	:chd[ir]	ディレクトリを変更する
+`:checkpath`	:che[ckpath]	インクルードされたファイルを一覧表示する
+`:checktime`	:checkt[ime]	読み込まれたバッファのタイムスタンプをチェック
 				する
-|:chistory|	:chi[story]	エラーリストを一覧表示する
-|:class|	:class		クラス宣言の開始
-|:clast|	:cla[st]	指定したエラーへ移動する。デフォルトは最後のエ
+`:chistory`	:chi[story]	エラーリストを一覧表示する
+`:class`	:class		クラス宣言の開始
+`:clast`	:cla[st]	指定したエラーへ移動する。デフォルトは最後のエ
 				ラー
-|:clearjumps|	:cle[arjumps]	ジャンプリストをクリアする
-|:clipreset|	:clip[reset]	'clipmethod' をリセットする
-|:clist|	:cl[ist]	すべてのエラーを一覧表示する
-|:close|	:clo[se]	カレントウィンドウを閉じる
-|:cmap|		:cm[ap]		":map" と同様だが、コマンドラインモード用
-|:cmapclear|	:cmapc[lear]	コマンドラインモードのすべてのマッピングをクリ
+`:clearjumps`	:cle[arjumps]	ジャンプリストをクリアする
+`:clipreset`	:clip[reset]	'clipmethod' をリセットする
+`:clist`	:cl[ist]	すべてのエラーを一覧表示する
+`:close`	:clo[se]	カレントウィンドウを閉じる
+`:cmap`		:cm[ap]		`:map` と同様だが、コマンドラインモード用
+`:cmapclear`	:cmapc[lear]	コマンドラインモードのすべてのマッピングをクリ
 				アする
-|:cmenu|	:cme[nu]	コマンドラインモードのメニューを追加する
-|:cnext|	:cn[ext]	次のエラーへ移動する
-|:cnewer|	:cnew[er]	新しいエラーリストへ移動する
-|:cnfile|	:cnf[ile]	次のファイルの最初のエラーへ移動する
-|:cnoremap|	:cno[remap]	":noremap" と同様だが、コマンドラインモード用
-|:cnoreabbrev|	:cnorea[bbrev]	":noreabbrev" と同様だが、コマンドラインモード
+`:cmenu`	:cme[nu]	コマンドラインモードのメニューを追加する
+`:cnext`	:cn[ext]	次のエラーへ移動する
+`:cnewer`	:cnew[er]	新しいエラーリストへ移動する
+`:cnfile`	:cnf[ile]	次のファイルの最初のエラーへ移動する
+`:cnoremap`	:cno[remap]	`:noremap` と同様だが、コマンドラインモード用
+`:cnoreabbrev`	:cnorea[bbrev]	`:noreabbrev` と同様だが、コマンドラインモード
 				用
-|:cnoremenu|	:cnoreme[nu]	":noremenu" と同様だが、コマンドラインモード用
-|:copy|		:co[py]		行をコピーする
-|:colder|	:col[der]	古いエラーリストへ移動する
-|:colorscheme|	:colo[rscheme]	特定のカラースキームを読み込む
-|:command|	:com[mand]	ユーザー定義コマンドを作成する
-|:comclear|	:comc[lear]	すべてのユーザー定義コマンドをクリアする
-|:compiler|	:comp[iler]	特定のコンパイラ用の設定を行う
-|:continue|	:con[tinue]	:while に戻る
-|:confirm|	:conf[irm]	確認が必要なときにユーザーに尋ねる
-|:const|	:cons[t]	変数を定数として作成する
-|:copen|	:cope[n]	quickfix ウィンドウを開く
-|:cprevious|	:cp[revious]	前のエラーへ移動する
-|:cpfile|	:cpf[ile]	前のファイルの最後のエラーへ移動する
-|:cquit|	:cq[uit]	エラーコード付きで Vim を終了する
-|:crewind|	:cr[ewind]	指定したエラーへ移動する。デフォルトは最初のエ
+`:cnoremenu`	:cnoreme[nu]	`:noremenu` と同様だが、コマンドラインモード用
+`:copy`		:co[py]		行をコピーする
+`:colder`	:col[der]	古いエラーリストへ移動する
+`:colorscheme`	:colo[rscheme]	特定のカラースキームを読み込む
+`:command`	:com[mand]	ユーザー定義コマンドを作成する
+`:comclear`	:comc[lear]	すべてのユーザー定義コマンドをクリアする
+`:compiler`	:comp[iler]	特定のコンパイラ用の設定を行う
+`:continue`	:con[tinue]	`:while` に戻る
+`:confirm`	:conf[irm]	確認が必要なときにユーザーに尋ねる
+`:const`	:cons[t]	変数を定数として作成する
+`:copen`	:cope[n]	quickfix ウィンドウを開く
+`:cprevious`	:cp[revious]	前のエラーへ移動する
+`:cpfile`	:cpf[ile]	前のファイルの最後のエラーへ移動する
+`:cquit`	:cq[uit]	エラーコード付きで Vim を終了する
+`:crewind`	:cr[ewind]	指定したエラーへ移動する。デフォルトは最初のエ
 				ラー
-|:cscope|	:cs[cope]	cscope コマンドを実行する
-|:cstag|	:cst[ag]	cscope を使ってタグへジャンプする
-|:cunmap|	:cu[nmap]	":unmap" と同様だが、コマンドラインモード用
-|:cunabbrev|	:cuna[bbrev]	":unabbrev" と同様だが、コマンドラインモード用
-|:cunmenu|	:cunme[nu]	コマンドラインモードのメニューを削除する
-|:cwindow|	:cw[indow]	quickfix ウィンドウを開くか、または閉じる
-|:delete|	:d[elete]	行を削除する
-|:debug|	:deb[ug]	デバッグモードでコマンドを実行する
-|:debuggreedy|	:debugg[reedy]	デバッグモードのコマンドを通常の入力から読み込
+`:cscope`	:cs[cope]	cscope コマンドを実行する
+`:cstag`	:cst[ag]	cscope を使ってタグへジャンプする
+`:cunmap`	:cu[nmap]	`:unmap` と同様だが、コマンドラインモード用
+`:cunabbrev`	:cuna[bbrev]	`:unabbrev` と同様だが、コマンドラインモード用
+`:cunmenu`	:cunme[nu]	コマンドラインモードのメニューを削除する
+`:cwindow`	:cw[indow]	quickfix ウィンドウを開くか、または閉じる
+`:delete`	:d[elete]	行を削除する
+`:debug`	:deb[ug]	デバッグモードでコマンドを実行する
+`:debuggreedy`	:debugg[reedy]	デバッグモードのコマンドを通常の入力から読み込
 				む
-|:def|		:def		Vim9 のユーザー関数を定義する
-|:defcompile|	:defc[ompile]	現在のスクリプト内の Vim9 のユーザー関数をコン
+`:def`		:def		Vim9 のユーザー関数を定義する
+`:defcompile`	:defc[ompile]	現在のスクリプト内の Vim9 のユーザー関数をコン
 				パイルする
-|:defer|	:defe[r]	現在の関数が終了したときに関数を呼び出す
-|:delcommand|	:delc[ommand]	ユーザー定義コマンドを削除する
-|:delfunction|	:delf[unction]	ユーザー関数を削除する
-|:delmarks|	:delm[arks]	マークを削除する
-|:diffupdate|	:dif[fupdate]	'diff' バッファを更新する
-|:diffget|	:diffg[et]	カレントバッファの差分を取り除く
-|:diffoff|	:diffo[ff]	diff モードをオフにする
-|:diffpatch|	:diffp[atch]	パッチを適用し、差分を表示する
-|:diffput|	:diffpu[t]	他のバッファの差分を取り除く
-|:diffsplit|	:diffs[plit]	別のファイルとの差分を表示する
-|:diffthis|	:difft[his]	カレントウィンドウを diff ウィンドウにする
-|:digraphs|	:dig[raphs]	ダイグラフを表示するか、または入力する
-|:display|	:di[splay]	レジスタを表示する
-|:disassemble|	:disa[ssemble]	Vim9 のユーザー関数を逆アセンブルする
-|:djump|	:dj[ump]	#define へジャンプする
-|:dl|		:dl		'l' フラグ付きの |:delete| の短縮形
-|:dlist|	:dli[st]	#define を一覧表示する
-|:doautocmd|	:do[autocmd]	カレントバッファに自動コマンドを適用する
-|:doautoall|	:doautoa[ll]	読み込まれたすべてのバッファに対して自動コマン
+`:defer`	:defe[r]	現在の関数が終了したときに関数を呼び出す
+`:delcommand`	:delc[ommand]	ユーザー定義コマンドを削除する
+`:delfunction`	:delf[unction]	ユーザー関数を削除する
+`:delmarks`	:delm[arks]	マークを削除する
+`:diffupdate`	:dif[fupdate]	'diff' バッファを更新する
+`:diffget`	:diffg[et]	カレントバッファの差分を取り除く
+`:diffoff`	:diffo[ff]	diff モードをオフにする
+`:diffpatch`	:diffp[atch]	パッチを適用し、差分を表示する
+`:diffput`	:diffpu[t]	他のバッファの差分を取り除く
+`:diffsplit`	:diffs[plit]	別のファイルとの差分を表示する
+`:diffthis`	:difft[his]	カレントウィンドウを diff ウィンドウにする
+`:digraphs`	:dig[raphs]	ダイグラフを表示するか、または入力する
+`:display`	:di[splay]	レジスタを表示する
+`:disassemble`	:disa[ssemble]	Vim9 のユーザー関数を逆アセンブルする
+`:djump`	:dj[ump]	#define へジャンプする
+`:dl`		:dl		'l' フラグ付きの `:delete` の短縮形
+`:dlist`	:dli[st]	#define を一覧表示する
+`:doautocmd`	:do[autocmd]	カレントバッファに自動コマンドを適用する
+`:doautoall`	:doautoa[ll]	読み込まれたすべてのバッファに対して自動コマン
 				ドを適用する
-|:dp|		:d[elete]p	'p' フラグ付きの |:delete| の短縮形
-|:drop|		:dr[op]		ファイルを編集しているウィンドウへジャンプする
+`:dp`		:d[elete]p	'p' フラグ付きの `:delete` の短縮形
+`:drop`		:dr[op]		ファイルを編集しているウィンドウへジャンプする
 				か、またはカレントウィンドウでファイルを編集す
 				る
-|:dsearch|	:ds[earch]	#define を 1 つ一覧表示する
-|:dsplit|	:dsp[lit]	ウィンドウを分割し、#define へジャンプする
-|:edit|		:e[dit]		ファイルを編集する
-|:earlier|	:ea[rlier]	古い変更へ移動する。undo
-|:echo|		:ec[ho]		式の結果をエコーする
-|:echoconsole|	:echoc[onsole]	:echomsg と同様だが、stdout に書き込む
-|:echoerr|	:echoe[rr]	:echo と同様、エラーのように表示し、履歴を使う
-|:echohl|	:echoh[l]	echo コマンドのハイライトを設定する
-|:echomsg|	:echom[sg]	:echo と同じ、メッセージを履歴に入れる
-|:echon|	:echon		:echo と同じだが、<EOL> なし
-|:echowindow|	:echow[indow]	:echomsg と同じだが、ポップアップウィンドウを
+`:dsearch`	:ds[earch]	#define を 1 つ一覧表示する
+`:dsplit`	:dsp[lit]	ウィンドウを分割し、#define へジャンプする
+`:edit`		:e[dit]		ファイルを編集する
+`:earlier`	:ea[rlier]	古い変更へ移動する。undo
+`:echo`		:ec[ho]		式の結果をエコーする
+`:echoconsole`	:echoc[onsole]	`:echomsg` と同様だが、stdout に書き込む
+`:echoerr`	:echoe[rr]	`:echo` と同様、エラーのように表示し、履歴を使
+				う
+`:echohl`	:echoh[l]	echo コマンドのハイライトを設定する
+`:echomsg`	:echom[sg]	:echo と同じ、メッセージを履歴に入れる
+`:echon`	:echon		:echo と同じだが、<EOL> なし
+`:echowindow`	:echow[indow]	:echomsg と同じだが、ポップアップウィンドウを
 				使う
-|:else|		:el[se]		:if コマンドの一部
-|:elseif|	:elsei[f]	:if コマンドの一部
-|:emenu|	:em[enu]	名前でメニューを実行する
-|:endclass|	:endclass	クラス宣言の終わり
-|:enddef|	:enddef		:def で開始したユーザー関数の終わり
-|:endenum|	:endenum	enum 宣言の終わり
-|:endif|	:en[dif]	前の :if を終了する
-|:endinterface|	:endinterface	interface 宣言の終わり
-|:endfor|	:endfo[r]	前の :for を終了する
-|:endfunction|	:endf[unction]	:function で開始したユーザー関数の終わり
-|:endtry|	:endt[ry]	前の :try を終了する
-|:endwhile|	:endw[hile]	前の :while を終了する
-|:enew|		:ene[w]		新しい無名バッファを編集する
-|:enum|		:enum		enum 宣言の開始
-|:eval|		:ev[al]		式を評価し、結果を破棄する
-|:ex|		:ex		":edit" と同じ
-|:execute|	:exe[cute]	式の結果を実行する
-|:exit|		:exi[t]		":xit" と同じ
-|:export|	:export		Vim9: スクリプトから項目をエクスポートする
-|:exusage|	:exu[sage]	Ex コマンドの概要
-|:file|		:f[ile]		カレントファイル名を表示するか、または設定する
-|:files|	:files		バッファリストのすべてのファイルを一覧表示する
-|:filetype|	:filet[ype]	ファイルタイプの検出をオン/オフする
-|:filter|	:filt[er]	後続のコマンドの出力をフィルタする
-|:find|		:fin[d]		'path' 内のファイルを見つけ、それを編集する
-|:final|	:final		Vim9 で不変の変数を宣言する
-|:finally|	:fina[lly]	:try コマンドの一部
-|:finish|	:fini[sh]	Vim script の読み込みを終了する
-|:first|	:fir[st]	引数リストの最初のファイルへ移動する
-|:fixdel|	:fix[del]	<Del> のキーコードを設定する
-|:fold|		:fo[ld]		折り畳みを作成する
-|:foldclose|	:foldc[lose]	折り畳みを閉じる
-|:folddoopen|	:foldd[oopen]	閉じた折り畳みの中にない行でコマンドを実行する
-|:folddoclosed|	:folddoc[losed]	閉じた折り畳みの中の行でコマンドを実行する
-|:foldopen|	:foldo[pen]	折り畳みを開く
-|:for|		:for		for ループ
-|:function|	:fu[nction]	ユーザー関数を定義する
-|:global|	:g[lobal]	マッチする行に対してコマンドを実行する
-|:goto|		:go[to]		バッファ内のバイトへ移動する
-|:grep|		:gr[ep]		'grepprg' を実行し、最初のマッチへジャンプする
-|:grepadd|	:grepa[dd]	:grep と同様だが、現在のリストに追加する
-|:gui|		:gu[i]		GUI を開始する
-|:gvim|		:gv[im]		GUI を開始する
-|:hardcopy|	:ha[rdcopy]	テキストをプリンタに送る
-|:help|		:h[elp]		ヘルプウィンドウを開く
-|:helpclose|	:helpc[lose]	ヘルプウィンドウを 1 つ閉じる
-|:helpfind|	:helpf[ind]	ヘルプウィンドウを開くためのダイアログ
-|:helpgrep|	:helpg[rep]	":grep" と同様だが、ヘルプファイルを検索する
-|:helptags|	:helpt[ags]	ディレクトリのヘルプタグを生成する
-|:highlight|	:hi[ghlight]	ハイライトの方法を指定する
-|:hide|		:hid[e]		コマンドのためにカレントバッファを隠す
-|:history|	:his[tory]	履歴リストを表示する
-|:horizontal|	:hor[izontal]	後続のウィンドウコマンドを水平に動作させる
-|:insert|	:i[nsert]	テキストを挿入する
-|:iabbrev|	:ia[bbrev]	":abbrev" と同様だが、挿入モード用
-|:iabclear|	:iabc[lear]	":abclear" と同様だが、挿入モード用
-|:if|		:if		条件が満たされたときにコマンドを実行する
-|:ijump|	:ij[ump]	識別子の定義へジャンプする
-|:ilist|	:il[ist]	識別子がマッチする行を一覧表示する
-|:imap|		:im[ap]		":map" と同様だが、挿入モード用
-|:imapclear|	:imapc[lear]	":mapclear" と同様だが、挿入モード用
-|:imenu|	:ime[nu]	挿入モードのメニューを追加する
-|:import|	:import		Vim9: 他のスクリプトから項目をインポートする
-|:inoremap|	:ino[remap]	":noremap" と同様だが、挿入モード用
-|:inoreabbrev|	:inorea[bbrev]	":noreabbrev" と同様だが、挿入モード用
-|:inoremenu|	:inoreme[nu]	":noremenu" と同様だが、挿入モード用
-|:intro|	:int[ro]	紹介メッセージを表示する
-|:interface|	:interface	interface 宣言の開始
-|:iput|		:ip[ut]		|:put| と同様だが、インデントをカレント行に合
+`:else`		:el[se]		`:if` コマンドの一部
+`:elseif`	:elsei[f]	`:if` コマンドの一部
+`:emenu`	:em[enu]	名前でメニューを実行する
+`:endclass`	:endclass	クラス宣言の終わり
+`:enddef`	:enddef		`:def` で開始したユーザー関数の終わり
+`:endenum`	:endenum	enum 宣言の終わり
+`:endif`	:en[dif]	前の `:if` を終了する
+`:endinterface`	:endinterface	interface 宣言の終わり
+`:endfor`	:endfo[r]	前の `:for` を終了する
+`:endfunction`	:endf[unction]	`:function` で開始したユーザー関数の終わり
+`:endtry`	:endt[ry]	前の `:try` を終了する
+`:endwhile`	:endw[hile]	前の `:while` を終了する
+`:enew`		:ene[w]		新しい無名バッファを編集する
+`:enum`		:enum		enum 宣言の開始
+`:eval`		:ev[al]		式を評価し、結果を破棄する
+`:ex`		:ex		`:edit` と同じ
+`:execute`	:exe[cute]	式の結果を実行する
+`:exit`		:exi[t]		`:xit` と同じ
+`:export`	:export		Vim9: スクリプトから項目をエクスポートする
+`:exusage`	:exu[sage]	Ex コマンドの概要
+`:file`		:f[ile]		カレントファイル名を表示するか、または設定する
+`:files`	:files		バッファリストのすべてのファイルを一覧表示する
+`:filetype`	:filet[ype]	ファイルタイプの検出をオン/オフする
+`:filter`	:filt[er]	後続のコマンドの出力をフィルタする
+`:find`		:fin[d]		'path' 内のファイルを見つけ、それを編集する
+`:final`	:final		Vim9 で不変の変数を宣言する
+`:finally`	:fina[lly]	`:try` コマンドの一部
+`:finish`	:fini[sh]	Vim script の読み込みを終了する
+`:first`	:fir[st]	引数リストの最初のファイルへ移動する
+`:fixdel`	:fix[del]	<Del> のキーコードを設定する
+`:fold`		:fo[ld]		折り畳みを作成する
+`:foldclose`	:foldc[lose]	折り畳みを閉じる
+`:folddoopen`	:foldd[oopen]	閉じた折り畳みの中にない行でコマンドを実行する
+`:folddoclosed`	:folddoc[losed]	閉じた折り畳みの中の行でコマンドを実行する
+`:foldopen`	:foldo[pen]	折り畳みを開く
+`:for`		:for		for ループ
+`:function`	:fu[nction]	ユーザー関数を定義する
+`:global`	:g[lobal]	マッチする行に対してコマンドを実行する
+`:goto`		:go[to]		バッファ内のバイトへ移動する
+`:grep`		:gr[ep]		'grepprg' を実行し、最初のマッチへジャンプする
+`:grepadd`	:grepa[dd]	:grep と同様だが、現在のリストに追加する
+`:gui`		:gu[i]		GUI を開始する
+`:gvim`		:gv[im]		GUI を開始する
+`:hardcopy`	:ha[rdcopy]	テキストをプリンタに送る
+`:help`		:h[elp]		ヘルプウィンドウを開く
+`:helpclose`	:helpc[lose]	ヘルプウィンドウを 1 つ閉じる
+`:helpfind`	:helpf[ind]	ヘルプウィンドウを開くためのダイアログ
+`:helpgrep`	:helpg[rep]	`:grep` と同様だが、ヘルプファイルを検索する
+`:helptags`	:helpt[ags]	ディレクトリのヘルプタグを生成する
+`:highlight`	:hi[ghlight]	ハイライトの方法を指定する
+`:hide`		:hid[e]		コマンドのためにカレントバッファを隠す
+`:history`	:his[tory]	履歴リストを表示する
+`:horizontal`	:hor[izontal]	後続のウィンドウコマンドを水平に動作させる
+`:insert`	:i[nsert]	テキストを挿入する
+`:iabbrev`	:ia[bbrev]	`:abbrev` と同様だが、挿入モード用
+`:iabclear`	:iabc[lear]	`:abclear` と同様だが、挿入モード用
+`:if`		:if		条件が満たされたときにコマンドを実行する
+`:ijump`	:ij[ump]	識別子の定義へジャンプする
+`:ilist`	:il[ist]	識別子がマッチする行を一覧表示する
+`:imap`		:im[ap]		`:map` と同様だが、挿入モード用
+`:imapclear`	:imapc[lear]	`:mapclear` と同様だが、挿入モード用
+`:imenu`	:ime[nu]	挿入モードのメニューを追加する
+`:import`	:import		Vim9: 他のスクリプトから項目をインポートする
+`:inoremap`	:ino[remap]	`:noremap` と同様だが、挿入モード用
+`:inoreabbrev`	:inorea[bbrev]	`:noreabbrev` と同様だが、挿入モード用
+`:inoremenu`	:inoreme[nu]	`:noremenu` と同様だが、挿入モード用
+`:intro`	:int[ro]	紹介メッセージを表示する
+`:interface`	:interface	interface 宣言の開始
+`:iput`		:ip[ut]		`:put` と同様だが、インデントをカレント行に合
 				わせる
-|:isearch|	:is[earch]	識別子がマッチする行を 1 つ一覧表示する
-|:isplit|	:isp[lit]	ウィンドウを分割し、識別子の定義へジャンプする
-|:iunmap|	:iu[nmap]	":unmap" と同様だが、挿入モード用
-|:iunabbrev|	:iuna[bbrev]	":unabbrev" と同様だが、挿入モード用
-|:iunmenu|	:iunme[nu]	挿入モードのメニューを削除する
-|:join|		:j[oin]		行を連結する
-|:jumps|	:ju[mps]	ジャンプリストを表示する
-|:k|		:k		マークを設定する
-|:keepalt|	:keepa[lt]	後続のコマンドが代替ファイルを保持する
-|:keepmarks|	:kee[pmarks]	後続のコマンドがマークをその位置に保持する
-|:keepjumps|	:keepj[umps]	後続のコマンドがジャンプリストおよびマークを保
+`:isearch`	:is[earch]	識別子がマッチする行を 1 つ一覧表示する
+`:isplit`	:isp[lit]	ウィンドウを分割し、識別子の定義へジャンプする
+`:iunmap`	:iu[nmap]	`:unmap` と同様だが、挿入モード用
+`:iunabbrev`	:iuna[bbrev]	`:unabbrev` と同様だが、挿入モード用
+`:iunmenu`	:iunme[nu]	挿入モードのメニューを削除する
+`:join`		:j[oin]		行を連結する
+`:jumps`	:ju[mps]	ジャンプリストを表示する
+`:k`		:k		マークを設定する
+`:keepalt`	:keepa[lt]	後続のコマンドが代替ファイルを保持する
+`:keepmarks`	:kee[pmarks]	後続のコマンドがマークをその位置に保持する
+`:keepjumps`	:keepj[umps]	後続のコマンドがジャンプリストおよびマークを保
 				持する
-|:keeppatterns|	:keepp[atterns]	後続のコマンドが検索パターンの履歴を保持する
-|:lNext|	:lN[ext]	location リストの前のエントリへ移動する
-|:lNfile|	:lNf[ile]	前のファイルの最後のエントリへ移動する
-|:list|		:l[ist]		行を表示する
-|:labove|	:lab[ove]	カレント行の上の location へ移動する
-|:laddexpr|	:lad[dexpr]	式から location を追加する
-|:laddbuffer|	:laddb[uffer]	バッファから location を追加する
-|:laddfile|	:laddf[ile]	現在の location リストに location を追加する
-|:lafter|	:laf[ter]	現在のカーソルの後ろの location へ移動する
-|:last|		:la[st]		引数リストの最後のファイルへ移動する
-|:language|	:lan[guage]	言語 (ロケール) を設定する
-|:later|	:lat[er]	新しい変更へ移動する。redo
-|:lbefore|	:lbe[fore]	現在のカーソルの前の location へ移動する
-|:lbelow|	:lbel[ow]	カレント行の下の location へ移動する
-|:lbottom|	:lbo[ttom]	location ウィンドウの一番下までスクロールする
-|:lbuffer|	:lb[uffer]	location を解析し、最初の location へジャンプ
+`:keeppatterns`	:keepp[atterns]	後続のコマンドが検索パターンの履歴を保持する
+`:lNext`	:lN[ext]	location リストの前のエントリへ移動する
+`:lNfile`	:lNf[ile]	前のファイルの最後のエントリへ移動する
+`:list`		:l[ist]		行を表示する
+`:labove`	:lab[ove]	カレント行の上の location へ移動する
+`:laddexpr`	:lad[dexpr]	式から location を追加する
+`:laddbuffer`	:laddb[uffer]	バッファから location を追加する
+`:laddfile`	:laddf[ile]	現在の location リストに location を追加する
+`:lafter`	:laf[ter]	現在のカーソルの後ろの location へ移動する
+`:last`		:la[st]		引数リストの最後のファイルへ移動する
+`:language`	:lan[guage]	言語 (ロケール) を設定する
+`:later`	:lat[er]	新しい変更へ移動する。redo
+`:lbefore`	:lbe[fore]	現在のカーソルの前の location へ移動する
+`:lbelow`	:lbel[ow]	カレント行の下の location へ移動する
+`:lbottom`	:lbo[ttom]	location ウィンドウの一番下までスクロールする
+`:lbuffer`	:lb[uffer]	location を解析し、最初の location へジャンプ
 				する
-|:lcd|		:lc[d]		ディレクトリをローカルに変更する
-|:lchdir|	:lch[dir]	ディレクトリをローカルに変更する
-|:lclose|	:lcl[ose]	location ウィンドウを閉じる
-|:lcscope|	:lcs[cope]	":cscope" と同様だが、location リストを使う
-|:ldo|		:ld[o]		location リストの有効なエントリでコマンドを実
+`:lcd`		:lc[d]		ディレクトリをローカルに変更する
+`:lchdir`	:lch[dir]	ディレクトリをローカルに変更する
+`:lclose`	:lcl[ose]	location ウィンドウを閉じる
+`:lcscope`	:lcs[cope]	`:cscope` と同様だが、location リストを使う
+`:ldo`		:ld[o]		location リストの有効なエントリでコマンドを実
 				行する
-|:lfdo|		:lfd[o]		location リストの各ファイルでコマンドを実行す
+`:lfdo`		:lfd[o]		location リストの各ファイルでコマンドを実行す
 				る
-|:left|		:le[ft]		行を左揃えにする
-|:leftabove|	:lefta[bove]	分割したウィンドウを左または上に表示させる
-|:legacy|	:leg[acy]	後続のコマンドに旧来のスクリプト構文を使わせる
-|:let|		:let		変数またはオプションに値を代入する
-|:lexpr|	:lex[pr]	式から location を読み込み、最初の location へ
+`:left`		:le[ft]		行を左揃えにする
+`:leftabove`	:lefta[bove]	分割したウィンドウを左または上に表示させる
+`:legacy`	:leg[acy]	後続のコマンドに旧来のスクリプト構文を使わせる
+`:let`		:let		変数またはオプションに値を代入する
+`:lexpr`	:lex[pr]	式から location を読み込み、最初の location へ
 				ジャンプする
-|:lfile|	:lf[ile]	location のファイルを読み込み、最初の location
+`:lfile`	:lf[ile]	location のファイルを読み込み、最初の location
 				へジャンプする
-|:lfirst|	:lfir[st]	指定した location へ移動する。デフォルトは最初
+`:lfirst`	:lfir[st]	指定した location へ移動する。デフォルトは最初
 				の location
-|:lgetbuffer|	:lgetb[uffer]	バッファから location を取得する
-|:lgetexpr|	:lgete[xpr]	式から location を取得する
-|:lgetfile|	:lg[etfile]	location のファイルを読み込む
-|:lgrep|	:lgr[ep]	'grepprg' を実行し、最初のマッチへジャンプする
-|:lgrepadd|	:lgrepa[dd]	:grep と同様だが、現在のリストに追加する
-|:lhelpgrep|	:lh[elpgrep]	":helpgrep" と同様だが、location リストを使う
-|:lhistory|	:lhi[story]	location リストを一覧表示する
-|:ll|		:ll		特定の location へ移動する
-|:llast|	:lla[st]	指定した location へ移動する。デフォルトは最後
+`:lgetbuffer`	:lgetb[uffer]	バッファから location を取得する
+`:lgetexpr`	:lgete[xpr]	式から location を取得する
+`:lgetfile`	:lg[etfile]	location のファイルを読み込む
+`:lgrep`	:lgr[ep]	'grepprg' を実行し、最初のマッチへジャンプする
+`:lgrepadd`	:lgrepa[dd]	`:grep` と同様だが、現在のリストに追加する
+`:lhelpgrep`	:lh[elpgrep]	`:helpgrep` と同様だが、location リストを使う
+`:lhistory`	:lhi[story]	location リストを一覧表示する
+`:ll`		:ll		特定の location へ移動する
+`:llast`	:lla[st]	指定した location へ移動する。デフォルトは最後
 				の location
-|:llist|	:lli[st]	すべての location を一覧表示する
-|:lmake|	:lmak[e]	外部コマンド 'makeprg' を実行し、エラーメッセー
+`:llist`	:lli[st]	すべての location を一覧表示する
+`:lmake`	:lmak[e]	外部コマンド 'makeprg' を実行し、エラーメッセー
 				ジを解析する
-|:lmap|		:lm[ap]		":map!" と同様だが、Lang-Arg モードを含む
-|:lmapclear|	:lmapc[lear]	":mapclear!" と同様だが、Lang-Arg モードを含む
-|:lnext|	:lne[xt]	次の location へ移動する
-|:lnewer|	:lnew[er]	新しい location リストへ移動する
-|:lnfile|	:lnf[ile]	次のファイルの最初の location へ移動する
-|:lnoremap|	:ln[oremap]	":noremap!" と同様だが、Lang-Arg モードを含む
-|:loadkeymap|	:loadk[eymap]	EOF まで後続のキーマップを読み込む
-|:loadview|	:lo[adview]	ファイルからカレントウィンドウのビューを読み込
+`:lmap`		:lm[ap]		`:map!` と同様だが、Lang-Arg モードを含む
+`:lmapclear`	:lmapc[lear]	`:mapclear!` と同様だが、Lang-Arg モードを含む
+`:lnext`	:lne[xt]	次の location へ移動する
+`:lnewer`	:lnew[er]	新しい location リストへ移動する
+`:lnfile`	:lnf[ile]	次のファイルの最初の location へ移動する
+`:lnoremap`	:ln[oremap]	`:noremap!` と同様だが、Lang-Arg モードを含む
+`:loadkeymap`	:loadk[eymap]	EOF まで後続のキーマップを読み込む
+`:loadview`	:lo[adview]	ファイルからカレントウィンドウのビューを読み込
 				む
-|:lockmarks|	:loc[kmarks]	後続のコマンドがマークをその位置に保持する
-|:lockvar|	:lockv[ar]	変数をロックする
-|:lolder|	:lol[der]	古い location リストへ移動する
-|:lopen|	:lop[en]	location ウィンドウを開く
-|:lprevious|	:lp[revious]	前の location へ移動する
-|:lpfile|	:lpf[ile]	前のファイルの最後の location へ移動する
-|:lrewind|	:lr[ewind]	指定した location へ移動する。デフォルトは最初
+`:lockmarks`	:loc[kmarks]	後続のコマンドがマークをその位置に保持する
+`:lockvar`	:lockv[ar]	変数をロックする
+`:lolder`	:lol[der]	古い location リストへ移動する
+`:lopen`	:lop[en]	location ウィンドウを開く
+`:lprevious`	:lp[revious]	前の location へ移動する
+`:lpfile`	:lpf[ile]	前のファイルの最後の location へ移動する
+`:lrewind`	:lr[ewind]	指定した location へ移動する。デフォルトは最初
 				の location
-|:ls|		:ls		すべてのバッファを一覧表示する
-|:ltag|		:lt[ag]		タグへジャンプし、マッチするタグを location リ
+`:ls`		:ls		すべてのバッファを一覧表示する
+`:ltag`		:lt[ag]		タグへジャンプし、マッチするタグを location リ
 				ストに追加する
-|:lunmap|	:lu[nmap]	":unmap!" と同様だが、Lang-Arg モードを含む
-|:lua|		:lua		|Lua| コマンドを実行する
-|:luado|	:luad[o]	各行に対して Lua コマンドを実行する
-|:luafile|	:luaf[ile]	|Lua| スクリプトファイルを実行する
-|:lvimgrep|	:lv[imgrep]	ファイル内のパターンを検索する
-|:lvimgrepadd|	:lvimgrepa[dd]	:vimgrep と同様だが、現在のリストに追加する
-|:lwindow|	:lw[indow]	location ウィンドウを開くか、または閉じる
-|:move|		:m[ove]		行を移動する
-|:mark|		:ma[rk]		マークを設定する
-|:make|		:mak[e]		外部コマンド 'makeprg' を実行し、エラーメッセー
+`:lunmap`	:lu[nmap]	`:unmap!` と同様だが、Lang-Arg モードを含む
+`:lua`		:lua		|Lua| コマンドを実行する
+`:luado`	:luad[o]	各行に対して Lua コマンドを実行する
+`:luafile`	:luaf[ile]	|Lua| スクリプトファイルを実行する
+`:lvimgrep`	:lv[imgrep]	ファイル内のパターンを検索する
+`:lvimgrepadd`	:lvimgrepa[dd]	:vimgrep と同様だが、現在のリストに追加する
+`:lwindow`	:lw[indow]	location ウィンドウを開くか、または閉じる
+`:move`		:m[ove]		行を移動する
+`:mark`		:ma[rk]		マークを設定する
+`:make`		:mak[e]		外部コマンド 'makeprg' を実行し、エラーメッセー
 				ジを解析する
-|:map|		:map		マッピングを表示するか、または入力する
-|:mapclear|	:mapc[lear]	ノーマルモードおよびビジュアルモードのすべての
+`:map`		:map		マッピングを表示するか、または入力する
+`:mapclear`	:mapc[lear]	ノーマルモードおよびビジュアルモードのすべての
 				マッピングをクリアする
-|:marks|	:marks		すべてのマークを一覧表示する
-|:match|	:mat[ch]	ハイライトするマッチを定義する
-|:menu|		:me[nu]		新しいメニュー項目を入力する
-|:menutranslate|  :menut[ranslate] メニューの翻訳項目を追加する
-|:messages|	:mes[sages]	以前に表示されたメッセージを見る
-|:mkexrc|	:mk[exrc]	現在のマッピングおよび設定をファイルに書き込む
-|:mksession|	:mks[ession]	セッション情報をファイルに書き込む
-|:mkspell|	:mksp[ell]	.spl スペルファイルを作成する
-|:mkvimrc|	:mkv[imrc]	現在のマッピングおよび設定をファイルに書き込む
-|:mkview|	:mkvie[w]	カレントウィンドウのビューをファイルに書き込む
-|:mode|		:mod[e]		スクリーンモードを表示するか、または変更する
-|:mzscheme|	:mz[scheme]	MzScheme コマンドを実行する
-|:mzfile|	:mzf[ile]	MzScheme スクリプトファイルを実行する
-|:nbclose|	:nbc[lose]	現在の Netbeans セッションを閉じる
-|:nbkey|	:nb[key]	Netbeans にキーを渡す
-|:nbstart|	:nbs[tart]	新しい Netbeans セッションを開始する
-|:next|		:n[ext]		引数リストの次のファイルへ移動する
-|:new|		:new		新しい空のウィンドウを作成する
-|:nmap|		:nm[ap]		":map" と同様だが、ノーマルモード用
-|:nmapclear|	:nmapc[lear]	ノーマルモードのすべてのマッピングをクリアする
-|:nmenu|	:nme[nu]	ノーマルモードのメニューを追加する
-|:nnoremap|	:nn[oremap]	":noremap" と同様だが、ノーマルモード用
-|:nnoremenu|	:nnoreme[nu]	":noremenu" と同様だが、ノーマルモード用
-|:noautocmd|	:noa[utocmd]	後続のコマンドが自動コマンドを発生させない
-|:noremap|	:no[remap]	再マップされないマッピングを入力する
-|:nohlsearch|	:noh[lsearch]	'hlsearch' のハイライトを一時停止する
-|:noreabbrev|	:norea[bbrev]	再マップされない短縮入力を入力する
-|:noremenu|	:noreme[nu]	再マップされないメニューを入力する
-|:normal|	:norm[al]	ノーマルモードコマンドを実行する
-|:noswapfile|	:nos[wapfile]	後続のコマンドがスワップファイルを作成しない
-|:number|	:nu[mber]	行番号付きで行を表示する
-|:nunmap|	:nun[map]	":unmap" と同様だが、ノーマルモード用
-|:nunmenu|	:nunme[nu]	ノーマルモードのメニューを削除する
-|:oldfiles|	:ol[dfiles]	viminfo ファイル内にマークがあるファイルを一覧
+`:marks`	:marks		すべてのマークを一覧表示する
+`:match`	:mat[ch]	ハイライトするマッチを定義する
+`:menu`		:me[nu]		新しいメニュー項目を入力する
+`:menutranslate`  :menut[ranslate] メニューの翻訳項目を追加する
+`:messages`	:mes[sages]	以前に表示されたメッセージを見る
+`:mkexrc`	:mk[exrc]	現在のマッピングおよび設定をファイルに書き込む
+`:mksession`	:mks[ession]	セッション情報をファイルに書き込む
+`:mkspell`	:mksp[ell]	.spl スペルファイルを作成する
+`:mkvimrc`	:mkv[imrc]	現在のマッピングおよび設定をファイルに書き込む
+`:mkview`	:mkvie[w]	カレントウィンドウのビューをファイルに書き込む
+`:mode`		:mod[e]		スクリーンモードを表示するか、または変更する
+`:mzscheme`	:mz[scheme]	MzScheme コマンドを実行する
+`:mzfile`	:mzf[ile]	MzScheme スクリプトファイルを実行する
+`:nbclose`	:nbc[lose]	現在の Netbeans セッションを閉じる
+`:nbkey`	:nb[key]	Netbeans にキーを渡す
+`:nbstart`	:nbs[tart]	新しい Netbeans セッションを開始する
+`:next`		:n[ext]		引数リストの次のファイルへ移動する
+`:new`		:new		新しい空のウィンドウを作成する
+`:nmap`		:nm[ap]		`:map` と同様だが、ノーマルモード用
+`:nmapclear`	:nmapc[lear]	ノーマルモードのすべてのマッピングをクリアする
+`:nmenu`	:nme[nu]	ノーマルモードのメニューを追加する
+`:nnoremap`	:nn[oremap]	`:noremap` と同様だが、ノーマルモード用
+`:nnoremenu`	:nnoreme[nu]	`:noremenu` と同様だが、ノーマルモード用
+`:noautocmd`	:noa[utocmd]	後続のコマンドが自動コマンドを発生させない
+`:noremap`	:no[remap]	再マップされないマッピングを入力する
+`:nohlsearch`	:noh[lsearch]	'hlsearch' のハイライトを一時停止する
+`:noreabbrev`	:norea[bbrev]	再マップされない短縮入力を入力する
+`:noremenu`	:noreme[nu]	再マップされないメニューを入力する
+`:normal`	:norm[al]	ノーマルモードコマンドを実行する
+`:noswapfile`	:nos[wapfile]	後続のコマンドがスワップファイルを作成しない
+`:number`	:nu[mber]	行番号付きで行を表示する
+`:nunmap`	:nun[map]	`:unmap` と同様だが、ノーマルモード用
+`:nunmenu`	:nunme[nu]	ノーマルモードのメニューを削除する
+`:oldfiles`	:ol[dfiles]	viminfo ファイル内にマークがあるファイルを一覧
 				表示する
-|:open|		:o[pen]		オープンモードを開始する (未実装)
-|:omap|		:om[ap]		":map" と同様だが、オペレータ待機モード用
-|:omapclear|	:omapc[lear]	オペレータ待機モードのすべてのマッピングを削除
+`:open`		:o[pen]		オープンモードを開始する (未実装)
+`:omap`		:om[ap]		`:map` と同様だが、オペレータ待機モード用
+`:omapclear`	:omapc[lear]	オペレータ待機モードのすべてのマッピングを削除
 				する
-|:omenu|	:ome[nu]	オペレータ待機モードのメニューを追加する
-|:only|		:on[ly]		カレントウィンドウ以外のすべてのウィンドウを閉
+`:omenu`	:ome[nu]	オペレータ待機モードのメニューを追加する
+`:only`		:on[ly]		カレントウィンドウ以外のすべてのウィンドウを閉
 				じる
-|:onoremap|	:ono[remap]	":noremap" と同様だが、オペレータ待機モード用
-|:onoremenu|	:onoreme[nu]	":noremenu" と同様だが、オペレータ待機モード用
-|:options|	:opt[ions]	オプションウィンドウを開く
-|:ounmap|	:ou[nmap]	":unmap" と同様だが、オペレータ待機モード用
-|:ounmenu|	:ounme[nu]	オペレータ待機モードのメニューを削除する
-|:ownsyntax|	:ow[nsyntax]	このウィンドウに新しいローカルな構文ハイライト
+`:onoremap`	:ono[remap]	`:noremap` と同様だが、オペレータ待機モード用
+`:onoremenu`	:onoreme[nu]	`:noremenu` と同様だが、オペレータ待機モード用
+`:options`	:opt[ions]	オプションウィンドウを開く
+`:ounmap`	:ou[nmap]	`:unmap` と同様だが、オペレータ待機モード用
+`:ounmenu`	:ounme[nu]	オペレータ待機モードのメニューを削除する
+`:ownsyntax`	:ow[nsyntax]	このウィンドウに新しいローカルな構文ハイライト
 				を設定する
-|:packadd|	:pa[ckadd]	'packpath' からプラグインを追加する
-|:packloadall|	:packl[oadall]	'packpath' の下のすべてのパッケージを読み込む
-|:pbuffer|	:pb[uffer]	プレビューウィンドウでバッファを編集する
-|:pclose|	:pc[lose]	プレビューウィンドウを閉じる
-|:pedit|	:ped[it]	プレビューウィンドウでファイルを編集する
-|:perl|		:pe[rl]		Perl コマンドを実行する
-|:print|	:p[rint]	行を表示する
-|:profdel|	:profd[el]	関数またはスクリプトのプロファイリングを停止す
+`:packadd`	:pa[ckadd]	'packpath' からプラグインを追加する
+`:packloadall`	:packl[oadall]	'packpath' の下のすべてのパッケージを読み込む
+`:pbuffer`	:pb[uffer]	プレビューウィンドウでバッファを編集する
+`:pclose`	:pc[lose]	プレビューウィンドウを閉じる
+`:pedit`	:ped[it]	プレビューウィンドウでファイルを編集する
+`:perl`		:pe[rl]		Perl コマンドを実行する
+`:print`	:p[rint]	行を表示する
+`:profdel`	:profd[el]	関数またはスクリプトのプロファイリングを停止す
 				る
-|:profile|	:prof[ile]	関数およびスクリプトのプロファイリング
-|:promptfind|	:pro[mptfind]	検索用の GUI ダイアログを開く
-|:promptrepl|	:promptr[epl]	検索/置換用の GUI ダイアログを開く
-|:perldo|	:perld[o]	各行に対して Perl コマンドを実行する
-|:pop|		:po[p]		タグスタックの古いエントリへジャンプする
-|:popup|	:popu[p]	名前でメニューをポップアップする
-|:ppop|		:pp[op]		プレビューウィンドウでの ":pop"
-|:preserve|	:pre[serve]	すべてのテキストをスワップファイルに書き込む
-|:previous|	:prev[ious]	引数リストの前のファイルへ移動する
-|:psearch|	:ps[earch]	":ijump" と同様だが、マッチをプレビューウィン
+`:profile`	:prof[ile]	関数およびスクリプトのプロファイリング
+`:promptfind`	:pro[mptfind]	検索用の GUI ダイアログを開く
+`:promptrepl`	:promptr[epl]	検索/置換用の GUI ダイアログを開く
+`:perldo`	:perld[o]	各行に対して Perl コマンドを実行する
+`:pop`		:po[p]		タグスタックの古いエントリへジャンプする
+`:popup`	:popu[p]	名前でメニューをポップアップする
+`:ppop`		:pp[op]		プレビューウィンドウでの `:pop`
+`:preserve`	:pre[serve]	すべてのテキストをスワップファイルに書き込む
+`:previous`	:prev[ious]	引数リストの前のファイルへ移動する
+`:psearch`	:ps[earch]	`:ijump` と同様だが、マッチをプレビューウィン
 				ドウに表示する
-|:ptag|		:pt[ag]		プレビューウィンドウにタグを表示する
-|:ptNext|	:ptN[ext]	プレビューウィンドウでの |:tNext|
-|:ptfirst|	:ptf[irst]	プレビューウィンドウでの |:trewind|
-|:ptjump|	:ptj[ump]	|:tjump| し、プレビューウィンドウにタグを表示
+`:ptag`		:pt[ag]		プレビューウィンドウにタグを表示する
+`:ptNext`	:ptN[ext]	プレビューウィンドウでの `:tNext`
+`:ptfirst`	:ptf[irst]	プレビューウィンドウでの `:trewind`
+`:ptjump`	:ptj[ump]	`:tjump` し、プレビューウィンドウにタグを表示
 				する
-|:ptlast|	:ptl[ast]	プレビューウィンドウでの |:tlast|
-|:ptnext|	:ptn[ext]	プレビューウィンドウでの |:tnext|
-|:ptprevious|	:ptp[revious]	プレビューウィンドウでの |:tprevious|
-|:ptrewind|	:ptr[ewind]	プレビューウィンドウでの |:trewind|
-|:ptselect|	:pts[elect]	|:tselect| し、プレビューウィンドウにタグを表
+`:ptlast`	:ptl[ast]	プレビューウィンドウでの `:tlast`
+`:ptnext`	:ptn[ext]	プレビューウィンドウでの `:tnext`
+`:ptprevious`	:ptp[revious]	プレビューウィンドウでの `:tprevious`
+`:ptrewind`	:ptr[ewind]	プレビューウィンドウでの `:trewind`
+`:ptselect`	:pts[elect]	`:tselect` し、プレビューウィンドウにタグを表
 				示する
-|:public|	:public		クラスまたはオブジェクトのメンバーのプリフィッ
+`:public`	:public		クラスまたはオブジェクトのメンバーのプリフィッ
 				クス
-|:put|		:pu[t]		テキストにレジスタの内容を挿入する
-|:pwd|		:pw[d]		カレントディレクトリを表示する
-|:py3|		:py3		Python 3 コマンドを実行する
-|:python3|	:python3	:py3 と同じ
-|:py3do|	:py3d[o]	各行に対して Python 3 コマンドを実行する
-|:py3file|	:py3f[ile]	Python 3 スクリプトファイルを実行する
-|:python|	:py[thon]	Python コマンドを実行する
-|:pydo|		:pyd[o]		各行に対して Python コマンドを実行する
-|:pyfile|	:pyf[ile]	Python スクリプトファイルを実行する
-|:pyx|		:pyx		|python_x| コマンドを実行する
-|:pythonx|	:pythonx	:pyx と同じ
-|:pyxdo|	:pyxd[o]	各行に対して |python_x| コマンドを実行する
-|:pyxfile|	:pyxf[ile]	|python_x| スクリプトファイルを実行する
-|:quit|		:q[uit]		カレントウィンドウを終了する (ウィンドウが 1
+`:put`		:pu[t]		テキストにレジスタの内容を挿入する
+`:pwd`		:pw[d]		カレントディレクトリを表示する
+`:py3`		:py3		Python 3 コマンドを実行する
+`:python3`	:python3	`:py3` と同じ
+`:py3do`	:py3d[o]	各行に対して Python 3 コマンドを実行する
+`:py3file`	:py3f[ile]	Python 3 スクリプトファイルを実行する
+`:python`	:py[thon]	Python コマンドを実行する
+`:pydo`		:pyd[o]		各行に対して Python コマンドを実行する
+`:pyfile`	:pyf[ile]	Python スクリプトファイルを実行する
+`:pyx`		:pyx		|python_x| コマンドを実行する
+`:pythonx`	:pythonx	`:pyx` と同じ
+`:pyxdo`	:pyxd[o]	各行に対して |python_x| コマンドを実行する
+`:pyxfile`	:pyxf[ile]	|python_x| スクリプトファイルを実行する
+`:quit`		:q[uit]		カレントウィンドウを終了する (ウィンドウが 1
 				つのときは Vim を終了する)
-|:quitall|	:quita[ll]	Vim を終了する
-|:qall|		:qa[ll]		Vim を終了する
-|:read|		:r[ead]		ファイルをテキストに読み込む
-|:recover|	:rec[over]	スワップファイルからファイルを復旧する
-|:redo|		:red[o]		undo された変更を 1 つ redo する
-|:redir|	:redi[r]	メッセージをファイルまたはレジスタにリダイレク
+`:quitall`	:quita[ll]	Vim を終了する
+`:qall`		:qa[ll]		Vim を終了する
+`:read`		:r[ead]		ファイルをテキストに読み込む
+`:recover`	:rec[over]	スワップファイルからファイルを復旧する
+`:redo`		:red[o]		undo された変更を 1 つ redo する
+`:redir`	:redi[r]	メッセージをファイルまたはレジスタにリダイレク
 				トする
-|:redraw|	:redr[aw]	  ディスプレイの再描画を強制する
-|:redrawstatus|	:redraws[tatus]	  ステータス行の再描画を強制する
-|:redrawtabline|  :redrawt[abline]  タブページ行の再描画を強制する
-|:redrawtabpanel| :redrawtabp[anel] タブパネルの再描画を強制する
-|:registers|	:reg[isters]	レジスタの内容を表示する
-|:resize|	:res[ize]	カレントウィンドウの高さを変更する
-|:retab|	:ret[ab]	タブのサイズを変更する
-|:return|	:retu[rn]	ユーザー関数から戻る
-|:rewind|	:rew[ind]	引数リストの最初のファイルへ移動する
-|:right|	:ri[ght]	テキストを右揃えにする
-|:rightbelow|	:rightb[elow]	分割したウィンドウを右または下に表示させる
-|:ruby|		:rub[y]		Ruby コマンドを実行する
-|:rubydo|	:rubyd[o]	各行に対して Ruby コマンドを実行する
-|:rubyfile|	:rubyf[ile]	Ruby スクリプトファイルを実行する
-|:rundo|	:rund[o]	ファイルから undo 情報を読み込む
-|:runtime|	:ru[ntime]	'runtimepath' 内の Vim script を読み込む
-|:rviminfo|	:rv[iminfo]	viminfo ファイルから読み込む
-|:substitute|	:s[ubstitute]	テキストを検索して置換する
-|:sNext|	:sN[ext]	ウィンドウを分割し、引数リストの前のファイルへ
+`:redraw`	:redr[aw]	  ディスプレイの再描画を強制する
+`:redrawstatus`	:redraws[tatus]	  ステータス行の再描画を強制する
+`:redrawtabline`  :redrawt[abline]  タブページ行の再描画を強制する
+`:redrawtabpanel` :redrawtabp[anel] タブパネルの再描画を強制する
+`:registers`	:reg[isters]	レジスタの内容を表示する
+`:resize`	:res[ize]	カレントウィンドウの高さを変更する
+`:retab`	:ret[ab]	タブのサイズを変更する
+`:return`	:retu[rn]	ユーザー関数から戻る
+`:rewind`	:rew[ind]	引数リストの最初のファイルへ移動する
+`:right`	:ri[ght]	テキストを右揃えにする
+`:rightbelow`	:rightb[elow]	分割したウィンドウを右または下に表示させる
+`:ruby`		:rub[y]		Ruby コマンドを実行する
+`:rubydo`	:rubyd[o]	各行に対して Ruby コマンドを実行する
+`:rubyfile`	:rubyf[ile]	Ruby スクリプトファイルを実行する
+`:rundo`	:rund[o]	ファイルから undo 情報を読み込む
+`:runtime`	:ru[ntime]	'runtimepath' 内の Vim script を読み込む
+`:rviminfo`	:rv[iminfo]	viminfo ファイルから読み込む
+`:substitute`	:s[ubstitute]	テキストを検索して置換する
+`:sNext`	:sN[ext]	ウィンドウを分割し、引数リストの前のファイルへ
 				移動する
-|:sandbox|	:san[dbox]	サンドボックス内でコマンドを実行する
-|:sargument|	:sa[rgument]	ウィンドウを分割し、引数リストの特定のファイル
+`:sandbox`	:san[dbox]	サンドボックス内でコマンドを実行する
+`:sargument`	:sa[rgument]	ウィンドウを分割し、引数リストの特定のファイル
 				へ移動する
-|:sall|		:sal[l]		引数リストの各ファイルに対してウィンドウを開く
-|:saveas|	:sav[eas]	ファイルを別の名前で保存する。
-|:sbuffer|	:sb[uffer]	ウィンドウを分割し、バッファリストの特定のファ
+`:sall`		:sal[l]		引数リストの各ファイルに対してウィンドウを開く
+`:saveas`	:sav[eas]	ファイルを別の名前で保存する。
+`:sbuffer`	:sb[uffer]	ウィンドウを分割し、バッファリストの特定のファ
 				イルへ移動する
-|:sbNext|	:sbN[ext]	ウィンドウを分割し、バッファリストの前のファイ
+`:sbNext`	:sbN[ext]	ウィンドウを分割し、バッファリストの前のファイ
 				ルへ移動する
-|:sball|	:sba[ll]	バッファリストの各ファイルに対してウィンドウを
+`:sball`	:sba[ll]	バッファリストの各ファイルに対してウィンドウを
 				開く
-|:sbfirst|	:sbf[irst]	ウィンドウを分割し、バッファリストの最初のファ
+`:sbfirst`	:sbf[irst]	ウィンドウを分割し、バッファリストの最初のファ
 				イルへ移動する
-|:sblast|	:sbl[ast]	ウィンドウを分割し、バッファリストの最後のファ
+`:sblast`	:sbl[ast]	ウィンドウを分割し、バッファリストの最後のファ
 				イルへ移動する
-|:sbmodified|	:sbm[odified]	ウィンドウを分割し、バッファリストの変更された
+`:sbmodified`	:sbm[odified]	ウィンドウを分割し、バッファリストの変更された
 				ファイルへ移動する
-|:sbnext|	:sbn[ext]	ウィンドウを分割し、バッファリストの次のファイ
+`:sbnext`	:sbn[ext]	ウィンドウを分割し、バッファリストの次のファイ
 				ルへ移動する
-|:sbprevious|	:sbp[revious]	ウィンドウを分割し、バッファリストの前のファイ
+`:sbprevious`	:sbp[revious]	ウィンドウを分割し、バッファリストの前のファイ
 				ルへ移動する
-|:sbrewind|	:sbr[ewind]	ウィンドウを分割し、バッファリストの最初のファ
+`:sbrewind`	:sbr[ewind]	ウィンドウを分割し、バッファリストの最初のファ
 				イルへ移動する
-|:scriptnames|	:scr[iptnames]	読み込んだすべての Vim script の名前を一覧表示
+`:scriptnames`	:scr[iptnames]	読み込んだすべての Vim script の名前を一覧表示
 				する
-|:scriptencoding| :scripte[ncoding]  読み込んだ Vim script で使われているエン
+`:scriptencoding` :scripte[ncoding]  読み込んだ Vim script で使われているエン
 				     コーディング
-|:scriptversion|  :scriptv[ersion]   使われている Vim script のバージョン
-|:scscope|	:scs[cope]	ウィンドウを分割し、cscope コマンドを実行する
-|:set|		:se[t]		オプションを表示するか、または設定する
-|:setfiletype|	:setf[iletype]	既に設定されていない限り、'filetype' を設定す
+`:scriptversion`  :scriptv[ersion]   使われている Vim script のバージョン
+`:scscope`	:scs[cope]	ウィンドウを分割し、cscope コマンドを実行する
+`:set`		:se[t]		オプションを表示するか、または設定する
+`:setfiletype`	:setf[iletype]	既に設定されていない限り、'filetype' を設定す
 				る
-|:setglobal|	:setg[lobal]	オプションのグローバル値を表示する
-|:setlocal|	:setl[ocal]	オプションをローカルに表示するか、または設定す
+`:setglobal`	:setg[lobal]	オプションのグローバル値を表示する
+`:setlocal`	:setl[ocal]	オプションをローカルに表示するか、または設定す
 				る
-|:sfind|	:sf[ind]	カレントウィンドウを分割し、'path' 内のファイ
+`:sfind`	:sf[ind]	カレントウィンドウを分割し、'path' 内のファイ
 				ルを編集する
-|:sfirst|	:sfir[st]	ウィンドウを分割し、引数リストの最初のファイル
+`:sfirst`	:sfir[st]	ウィンドウを分割し、引数リストの最初のファイル
 				へ移動する
-|:shell|	:sh[ell]	シェルに抜ける
-|:simalt|	:sim[alt]	Win32 GUI: Windows の ALT キーをシミュレートす
+`:shell`	:sh[ell]	シェルに抜ける
+`:simalt`	:sim[alt]	Win32 GUI: Windows の ALT キーをシミュレートす
 				る
-|:sign|		:sig[n]		目印を操作する
-|:silent|	:sil[ent]	コマンドを静かに実行する
-|:sleep|	:sl[eep]	数秒間何もしない
-|:sleep!|	:sl[eep]!	カーソルを表示せずに、数秒間何もしない
-|:slast|	:sla[st]	ウィンドウを分割し、引数リストの最後のファイル
+`:sign`		:sig[n]		目印を操作する
+`:silent`	:sil[ent]	コマンドを静かに実行する
+`:sleep`	:sl[eep]	数秒間何もしない
+`:sleep!`	:sl[eep]!	カーソルを表示せずに、数秒間何もしない
+`:slast`	:sla[st]	ウィンドウを分割し、引数リストの最後のファイル
 				へ移動する
-|:smagic|	:sm[agic]	'magic' での :substitute
-|:smap|		:smap		":map" と同様だが、選択モード用
-|:smapclear|	:smapc[lear]	選択モードのすべてのマッピングを削除する
-|:smenu|	:sme[nu]	選択モードのメニューを追加する
-|:smile|	:smi[le]	ユーザーを幸せにする
-|:snext|	:sn[ext]	ウィンドウを分割し、引数リストの次のファイルへ
+`:smagic`	:sm[agic]	'magic' での `:substitute`
+`:smap`		:smap		`:map` と同様だが、選択モード用
+`:smapclear`	:smapc[lear]	選択モードのすべてのマッピングを削除する
+`:smenu`	:sme[nu]	選択モードのメニューを追加する
+`:smile`	:smi[le]	ユーザーを幸せにする
+`:snext`	:sn[ext]	ウィンドウを分割し、引数リストの次のファイルへ
 				移動する
-|:snomagic|	:sno[magic]	'nomagic' での :substitute
-|:snoremap|	:snor[emap]	":noremap" と同様だが、選択モード用
-|:snoremenu|	:snoreme[nu]	":noremenu" と同様だが、選択モード用
-|:sort|		:sor[t]		行をソートする
-|:source|	:so[urce]	ファイルから Vim コマンドまたは Ex コマンドを
+`:snomagic`	:sno[magic]	'nomagic' での `:substitute`
+`:snoremap`	:snor[emap]	`:noremap` と同様だが、選択モード用
+`:snoremenu`	:snoreme[nu]	`:noremenu` と同様だが、選択モード用
+`:sort`		:sor[t]		行をソートする
+`:source`	:so[urce]	ファイルから Vim コマンドまたは Ex コマンドを
 				読み込む
-|:spelldump|	:spelld[ump]	ウィンドウを分割し、すべての正しい単語で埋める
-|:spellgood|	:spe[llgood]	スペル用に正しい単語を追加する
-|:spellinfo|	:spelli[nfo]	読み込まれたスペルファイルについての情報を表示
+`:spelldump`	:spelld[ump]	ウィンドウを分割し、すべての正しい単語で埋める
+`:spellgood`	:spe[llgood]	スペル用に正しい単語を追加する
+`:spellinfo`	:spelli[nfo]	読み込まれたスペルファイルについての情報を表示
 				する
-|:spellrare|	:spellra[re]	スペル用にまれな単語を追加する
-|:spellrepall|	:spellr[epall]	最後の |z=| と同様に、すべての誤った単語を置換
+`:spellrare`	:spellra[re]	スペル用にまれな単語を追加する
+`:spellrepall`	:spellr[epall]	最後の |z=| と同様に、すべての誤った単語を置換
 				する
-|:spellundo|	:spellu[ndo]	正しい単語または誤った単語を削除する
-|:spellwrong|	:spellw[rong]	スペルミスを追加する
-|:split|	:sp[lit]	カレントウィンドウを分割する
-|:sprevious|	:spr[evious]	ウィンドウを分割し、引数リストの前のファイルへ
+`:spellundo`	:spellu[ndo]	正しい単語または誤った単語を削除する
+`:spellwrong`	:spellw[rong]	スペルミスを追加する
+`:split`	:sp[lit]	カレントウィンドウを分割する
+`:sprevious`	:spr[evious]	ウィンドウを分割し、引数リストの前のファイルへ
 				移動する
-|:srewind|	:sre[wind]	ウィンドウを分割し、引数リストの最初のファイル
+`:srewind`	:sre[wind]	ウィンドウを分割し、引数リストの最初のファイル
 				へ移動する
-|:stop|		:st[op]		エディタをサスペンドするか、またはシェルに抜け
+`:stop`		:st[op]		エディタをサスペンドするか、またはシェルに抜け
 				る
-|:stag|		:sta[g]		ウィンドウを分割し、タグへジャンプする
-|:startinsert|	:star[tinsert]	挿入モードを開始する
-|:startgreplace|  :startg[replace] 仮想置換モードを開始する
-|:startreplace|	:startr[eplace]	置換モードを開始する
-|:static|	:static		クラスのメンバーまたは関数のプリフィックス
-|:stopinsert|	:stopi[nsert]	挿入モードを停止する
-|:stjump|	:stj[ump]	":tjump" を実行し、ウィンドウを分割する
-|:stselect|	:sts[elect]	":tselect" を実行し、ウィンドウを分割する
-|:sunhide|	:sun[hide]	":unhide" と同じ
-|:sunmap|	:sunm[ap]	":unmap" と同様だが、選択モード用
-|:sunmenu|	:sunme[nu]	選択モードのメニューを削除する
-|:suspend|	:sus[pend]	":stop" と同じ
-|:sview|	:sv[iew]	ウィンドウを分割し、ファイルを読み込み専用で編
+`:stag`		:sta[g]		ウィンドウを分割し、タグへジャンプする
+`:startinsert`	:star[tinsert]	挿入モードを開始する
+`:startgreplace`  :startg[replace] 仮想置換モードを開始する
+`:startreplace`	:startr[eplace]	置換モードを開始する
+`:static`	:static		クラスのメンバーまたは関数のプリフィックス
+`:stopinsert`	:stopi[nsert]	挿入モードを停止する
+`:stjump`	:stj[ump]	`:tjump` を実行し、ウィンドウを分割する
+`:stselect`	:sts[elect]	`:tselect` を実行し、ウィンドウを分割する
+`:sunhide`	:sun[hide]	`:unhide` と同じ
+`:sunmap`	:sunm[ap]	`:unmap` と同様だが、選択モード用
+`:sunmenu`	:sunme[nu]	選択モードのメニューを削除する
+`:suspend`	:sus[pend]	`:stop` と同じ
+`:sview`	:sv[iew]	ウィンドウを分割し、ファイルを読み込み専用で編
 				集する
-|:swapname|	:sw[apname]	現在のスワップファイルの名前を表示する
-|:syntax|	:sy[ntax]	構文ハイライト
-|:syntime|	:synti[me]	構文ハイライトの速度を計測する
-|:syncbind|	:sync[bind]	スクロールバインドを同期する
-|:t|		:t		":copy" と同じ
-|:tNext|	:tN[ext]	前のマッチするタグへジャンプする
-|:tabNext|	:tabN[ext]	前のタブページへ移動する
-|:tabclose|	:tabc[lose]	カレントタブページを閉じる
-|:tabdo|	:tabd[o]	各タブページでコマンドを実行する
-|:tabedit|	:tabe[dit]	新しいタブページでファイルを編集する
-|:tabfind|	:tabf[ind]	'path' 内のファイルを見つけ、新しいタブページ
+`:swapname`	:sw[apname]	現在のスワップファイルの名前を表示する
+`:syntax`	:sy[ntax]	構文ハイライト
+`:syntime`	:synti[me]	構文ハイライトの速度を計測する
+`:syncbind`	:sync[bind]	スクロールバインドを同期する
+`:t`		:t		`:copy` と同じ
+`:tNext`	:tN[ext]	前のマッチするタグへジャンプする
+`:tabNext`	:tabN[ext]	前のタブページへ移動する
+`:tabclose`	:tabc[lose]	カレントタブページを閉じる
+`:tabdo`	:tabd[o]	各タブページでコマンドを実行する
+`:tabedit`	:tabe[dit]	新しいタブページでファイルを編集する
+`:tabfind`	:tabf[ind]	'path' 内のファイルを見つけ、新しいタブページ
 				でそれを編集する
-|:tabfirst|	:tabfir[st]	最初のタブページへ移動する
-|:tablast|	:tabl[ast]	最後のタブページへ移動する
-|:tabmove|	:tabm[ove]	タブページを他の位置へ移動する
-|:tabnew|	:tabnew		新しいタブページでファイルを編集する
-|:tabnext|	:tabn[ext]	次のタブページへ移動する
-|:tabonly|	:tabo[nly]	カレントタブページ以外のすべてのタブページを閉
+`:tabfirst`	:tabfir[st]	最初のタブページへ移動する
+`:tablast`	:tabl[ast]	最後のタブページへ移動する
+`:tabmove`	:tabm[ove]	タブページを他の位置へ移動する
+`:tabnew`	:tabnew		新しいタブページでファイルを編集する
+`:tabnext`	:tabn[ext]	次のタブページへ移動する
+`:tabonly`	:tabo[nly]	カレントタブページ以外のすべてのタブページを閉
 				じる
-|:tabprevious|	:tabp[revious]	前のタブページへ移動する
-|:tabrewind|	:tabr[ewind]	最初のタブページへ移動する
-|:tabs|		:tabs		タブページおよびその中身を一覧表示する
-|:tab|		:tab		新しいウィンドウを開くときに新しいタブを作成す
+`:tabprevious`	:tabp[revious]	前のタブページへ移動する
+`:tabrewind`	:tabr[ewind]	最初のタブページへ移動する
+`:tabs`		:tabs		タブページおよびその中身を一覧表示する
+`:tab`		:tab		新しいウィンドウを開くときに新しいタブを作成す
 				る
-|:tag|		:ta[g]		タグへジャンプする
-|:tags|		:tags		タグスタックの内容を表示する
-|:tcd|		:tc[d]		タブページのディレクトリを変更する
-|:tchdir|	:tch[dir]	タブページのディレクトリを変更する
-|:tcl|		:tcl		Tcl コマンドを実行する
-|:tcldo|	:tcld[o]	各行に対して Tcl コマンドを実行する
-|:tclfile|	:tclf[ile]	Tcl スクリプトファイルを実行する
-|:tearoff|	:te[aroff]	メニューを切り離す
-|:terminal|	:ter[minal]	端末ウィンドウを開く
-|:tfirst|	:tf[irst]	最初のマッチするタグへジャンプする
-|:throw|	:th[row]	例外を投げる
-|:this|		:this		初期化中 (例: |new()| で) のオブジェクトのメン
+`:tag`		:ta[g]		タグへジャンプする
+`:tags`		:tags		タグスタックの内容を表示する
+`:tcd`		:tc[d]		タブページのディレクトリを変更する
+`:tchdir`	:tch[dir]	タブページのディレクトリを変更する
+`:tcl`		:tcl		Tcl コマンドを実行する
+`:tcldo`	:tcld[o]	各行に対して Tcl コマンドを実行する
+`:tclfile`	:tclf[ile]	Tcl スクリプトファイルを実行する
+`:tearoff`	:te[aroff]	メニューを切り離す
+`:terminal`	:ter[minal]	端末ウィンドウを開く
+`:tfirst`	:tf[irst]	最初のマッチするタグへジャンプする
+`:throw`	:th[row]	例外を投げる
+`:this`		:this		初期化中 (例: |new()| で) のオブジェクトのメン
 				バーのプリフィックス
-|:tjump|	:tj[ump]	":tselect" と同様だが、マッチが 1 つだけのとき
+`:tjump`	:tj[ump]	`:tselect` と同様だが、マッチが 1 つだけのとき
 				は直接ジャンプする
-|:tlast|	:tl[ast]	最後のマッチするタグへジャンプする
-|:tlmenu|	:tlm[enu]	端末ジョブモードのメニューを追加する
-|:tlnoremenu|	:tln[oremenu]	":noremenu" と同様だが、端末ジョブモード用
-|:tlunmenu|	:tlu[nmenu]	端末ジョブモードのメニューを削除する
-|:tmapclear|	:tmapc[lear]	端末ジョブモードのすべてのマッピングを削除する
-|:tmap|		:tma[p]		":map" と同様だが、端末ジョブモード用
-|:tmenu|	:tm[enu]	メニューのツールチップを定義する
-|:tnext|	:tn[ext]	次のマッチするタグへジャンプする
-|:tnoremap|	:tno[remap]	":noremap" と同様だが、端末ジョブモード用
-|:topleft|	:to[pleft]	分割したウィンドウを一番上または最も左に表示さ
+`:tlast`	:tl[ast]	最後のマッチするタグへジャンプする
+`:tlmenu`	:tlm[enu]	端末ジョブモードのメニューを追加する
+`:tlnoremenu`	:tln[oremenu]	`:noremenu` と同様だが、端末ジョブモード用
+`:tlunmenu`	:tlu[nmenu]	端末ジョブモードのメニューを削除する
+`:tmapclear`	:tmapc[lear]	端末ジョブモードのすべてのマッピングを削除する
+`:tmap`		:tma[p]		`:map` と同様だが、端末ジョブモード用
+`:tmenu`	:tm[enu]	メニューのツールチップを定義する
+`:tnext`	:tn[ext]	次のマッチするタグへジャンプする
+`:tnoremap`	:tno[remap]	`:noremap` と同様だが、端末ジョブモード用
+`:topleft`	:to[pleft]	分割したウィンドウを一番上または最も左に表示さ
 				せる
-|:tprevious|	:tp[revious]	前のマッチするタグへジャンプする
-|:trewind|	:tr[ewind]	最初のマッチするタグへジャンプする
-|:try|		:try		コマンドを実行し、エラーまたは例外で中止する
-|:tselect|	:ts[elect]	マッチするタグを一覧表示し、1 つを選択する
-|:tunmap|	:tunma[p]	":unmap" と同様だが、端末ジョブモード用
-|:tunmenu|	:tu[nmenu]	メニューのツールチップを削除する
-|:type|		:type		型エイリアスを作成する
-|:undo|		:u[ndo]		最後の変更を undo する
-|:undojoin|	:undoj[oin]	次の変更を前の undo ブロックと結合する
-|:undolist|	:undol[ist]	undo ツリーの葉を一覧表示する
-|:unabbreviate|	:una[bbreviate]	短縮入力を削除する
-|:unhide|	:unh[ide]	バッファリストの読み込まれた各ファイルに対して
+`:tprevious`	:tp[revious]	前のマッチするタグへジャンプする
+`:trewind`	:tr[ewind]	最初のマッチするタグへジャンプする
+`:try`		:try		コマンドを実行し、エラーまたは例外で中止する
+`:tselect`	:ts[elect]	マッチするタグを一覧表示し、1 つを選択する
+`:tunmap`	:tunma[p]	`:unmap` と同様だが、端末ジョブモード用
+`:tunmenu`	:tu[nmenu]	メニューのツールチップを削除する
+`:type`		:type		型エイリアスを作成する
+`:undo`		:u[ndo]		最後の変更を undo する
+`:undojoin`	:undoj[oin]	次の変更を前の undo ブロックと結合する
+`:undolist`	:undol[ist]	undo ツリーの葉を一覧表示する
+`:unabbreviate`	:una[bbreviate]	短縮入力を削除する
+`:unhide`	:unh[ide]	バッファリストの読み込まれた各ファイルに対して
 				ウィンドウを開く
-|:uniq|		:uni[q]		行を uniq する
-|:unlet|	:unl[et]	変数を削除する
-|:unlockvar|	:unlo[ckvar]	変数のロックを解除する
-|:unmap|	:unm[ap]	マッピングを削除する
-|:unmenu|	:unme[nu]	メニューを削除する
-|:unsilent|	:uns[ilent]	コマンドを静かにではなく実行する
-|:update|	:up[date]	変更されている場合、バッファを書き込む
-|:vglobal|	:v[global]	マッチしない行に対してコマンドを実行する
-|:var|		:var		Vim9 での変数宣言
-|:version|	:ve[rsion]	バージョン番号およびその他の情報を表示する
-|:verbose|	:verb[ose]	'verbose' を設定してコマンドを実行する
-|:vertical|	:vert[ical]	後続のコマンドに垂直に分割させる
-|:vim9cmd|	:vim9[cmd]	後続のコマンドに Vim9 script の構文を使わせる
-|:vim9script|	:vim9s[cript]	Vim9 script ファイルであることを示す
-|:vimgrep|	:vim[grep]	ファイル内のパターンを検索する
-|:vimgrepadd|	:vimgrepa[dd]	:vimgrep と同様だが、現在のリストに追加する
-|:visual|	:vi[sual]	":edit" と同じだが、"Ex" モードをオフにする
-|:viusage|	:viu[sage]	ノーマルモードコマンドの概要
-|:view|		:vie[w]		ファイルを読み込み専用で編集する
-|:vmap|		:vm[ap]		":map" と同様だが、ビジュアル+選択モード用
-|:vmapclear|	:vmapc[lear]	ビジュアル+選択モードのすべてのマッピングを削
+`:uniq`		:uni[q]		行を uniq する
+`:unlet`	:unl[et]	変数を削除する
+`:unlockvar`	:unlo[ckvar]	変数のロックを解除する
+`:unmap`	:unm[ap]	マッピングを削除する
+`:unmenu`	:unme[nu]	メニューを削除する
+`:unsilent`	:uns[ilent]	コマンドを静かにではなく実行する
+`:update`	:up[date]	変更されている場合、バッファを書き込む
+`:vglobal`	:v[global]	マッチしない行に対してコマンドを実行する
+`:var`		:var		Vim9 での変数宣言
+`:version`	:ve[rsion]	バージョン番号およびその他の情報を表示する
+`:verbose`	:verb[ose]	'verbose' を設定してコマンドを実行する
+`:vertical`	:vert[ical]	後続のコマンドに垂直に分割させる
+`:vim9cmd`	:vim9[cmd]	後続のコマンドに Vim9 script の構文を使わせる
+`:vim9script`	:vim9s[cript]	Vim9 script ファイルであることを示す
+`:vimgrep`	:vim[grep]	ファイル内のパターンを検索する
+`:vimgrepadd`	:vimgrepa[dd]	:vimgrep と同様だが、現在のリストに追加する
+`:visual`	:vi[sual]	`:edit` と同じだが、"Ex" モードをオフにする
+`:viusage`	:viu[sage]	ノーマルモードコマンドの概要
+`:view`		:vie[w]		ファイルを読み込み専用で編集する
+`:vmap`		:vm[ap]		`:map` と同様だが、ビジュアル+選択モード用
+`:vmapclear`	:vmapc[lear]	ビジュアル+選択モードのすべてのマッピングを削
 				除する
-|:vmenu|	:vme[nu]	ビジュアル+選択モードのメニューを追加する
-|:vnew|		:vne[w]		垂直分割で新しい空のウィンドウを作成する
-|:vnoremap|	:vn[oremap]	":noremap" と同様だが、ビジュアル+選択モード用
-|:vnoremenu|	:vnoreme[nu]	":noremenu" と同様だが、ビジュアル+選択モード
+`:vmenu`	:vme[nu]	ビジュアル+選択モードのメニューを追加する
+`:vnew`		:vne[w]		垂直分割で新しい空のウィンドウを作成する
+`:vnoremap`	:vn[oremap]	`:noremap` と同様だが、ビジュアル+選択モード用
+`:vnoremenu`	:vnoreme[nu]	`:noremenu` と同様だが、ビジュアル+選択モード
 				用
-|:vsplit|	:vs[plit]	カレントウィンドウを垂直に分割する
-|:vunmap|	:vu[nmap]	":unmap" と同様だが、ビジュアル+選択モード用
-|:vunmenu|	:vunme[nu]	ビジュアル+選択モードのメニューを削除する
-|:windo|	:wind[o]	各ウィンドウでコマンドを実行する
-|:write|	:w[rite]	ファイルに書き込む
-|:wNext|	:wN[ext]	ファイルに書き込み、引数リストの前のファイルへ
+`:vsplit`	:vs[plit]	カレントウィンドウを垂直に分割する
+`:vunmap`	:vu[nmap]	`:unmap` と同様だが、ビジュアル+選択モード用
+`:vunmenu`	:vunme[nu]	ビジュアル+選択モードのメニューを削除する
+`:windo`	:wind[o]	各ウィンドウでコマンドを実行する
+`:write`	:w[rite]	ファイルに書き込む
+`:wNext`	:wN[ext]	ファイルに書き込み、引数リストの前のファイルへ
 				移動する
-|:wall|		:wa[ll]		すべての (変更された) バッファを書き込む
-|:while|	:wh[ile]	条件が満たされている間、ループを実行する
-|:winsize|	:wi[nsize]	ウィンドウサイズを取得するか、または設定する
+`:wall`		:wa[ll]		すべての (変更された) バッファを書き込む
+`:while`	:wh[ile]	条件が満たされている間、ループを実行する
+`:winsize`	:wi[nsize]	ウィンドウサイズを取得するか、または設定する
 				(廃止)
-|:wincmd|	:winc[md]	ウィンドウ (CTRL-W) コマンドを実行する
-|:winpos|	:winp[os]	ウィンドウ位置を取得するか、または設定する
-|:wlrestore|	:wl[restore]	Wayland コンポジタとの接続を復元する
-|:wnext|	:wn[ext]	ファイルに書き込み、引数リストの次のファイルへ
+`:wincmd`	:winc[md]	ウィンドウ (CTRL-W) コマンドを実行する
+`:winpos`	:winp[os]	ウィンドウ位置を取得するか、または設定する
+`:wlrestore`	:wl[restore]	Wayland コンポジタとの接続を復元する
+`:wnext`	:wn[ext]	ファイルに書き込み、引数リストの次のファイルへ
 				移動する
-|:wprevious|	:wp[revious]	ファイルに書き込み、引数リストの前のファイルへ
+`:wprevious`	:wp[revious]	ファイルに書き込み、引数リストの前のファイルへ
 				移動する
-|:wq|		:wq		ファイルに書き込み、ウィンドウまたは Vim を終
+`:wq`		:wq		ファイルに書き込み、ウィンドウまたは Vim を終
 				了する
-|:wqall|	:wqa[ll]	変更されたすべてのバッファを書き込み、Vim を終
+`:wqall`	:wqa[ll]	変更されたすべてのバッファを書き込み、Vim を終
 				了する
-|:wundo|	:wu[ndo]	undo 情報をファイルに書き込む
-|:wviminfo|	:wv[iminfo]	viminfo ファイルに書き込む
-|:xit|		:x[it]		バッファが変更されている場合は書き込み、ウィン
+`:wundo`	:wu[ndo]	undo 情報をファイルに書き込む
+`:wviminfo`	:wv[iminfo]	viminfo ファイルに書き込む
+`:xit`		:x[it]		バッファが変更されている場合は書き込み、ウィン
 				ドウを閉じる
-|:xall|		:xa[ll]		":wqall" と同じ
-|:xmapclear|	:xmapc[lear]	ビジュアルモードのすべてのマッピングを削除する
-|:xmap|		:xm[ap]		":map" と同様だが、ビジュアルモード用
-|:xmenu|	:xme[nu]	ビジュアルモードのメニューを追加する
-|:xrestore|	:xr[estore]	X サーバーとの接続を復元する
-|:xnoremap|	:xn[oremap]	":noremap" と同様だが、ビジュアルモード用
-|:xnoremenu|	:xnoreme[nu]	":noremenu" と同様だが、ビジュアルモード用
-|:xunmap|	:xu[nmap]	":unmap" と同様だが、ビジュアルモード用
-|:xunmenu|	:xunme[nu]	ビジュアルモードのメニューを削除する
-|:yank|		:y[ank]		行をレジスタにヤンクする
-|:z|		:z		いくつかの行を表示する
-|:~|		:~		最後の ":substitute" を繰り返す
+`:xall`		:xa[ll]		`:wqall` と同じ
+`:xmapclear`	:xmapc[lear]	ビジュアルモードのすべてのマッピングを削除する
+`:xmap`		:xm[ap]		`:map` と同様だが、ビジュアルモード用
+`:xmenu`	:xme[nu]	ビジュアルモードのメニューを追加する
+`:xrestore`	:xr[estore]	X サーバーとの接続を復元する
+`:xnoremap`	:xn[oremap]	`:noremap` と同様だが、ビジュアルモード用
+`:xnoremenu`	:xnoreme[nu]	`:noremenu` と同様だが、ビジュアルモード用
+`:xunmap`	:xu[nmap]	`:unmap` と同様だが、ビジュアルモード用
+`:xunmenu`	:xunme[nu]	ビジュアルモードのメニューを削除する
+`:yank`		:y[ank]		行をレジスタにヤンクする
+`:z`		:z		いくつかの行を表示する
+`:~`		:~		最後の `:substitute` を繰り返す
 
 
  vim:tw=78:ts=8:noet:ft=help:norl:
