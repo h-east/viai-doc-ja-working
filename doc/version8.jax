@@ -5,490 +5,485 @@
 
 
 				*vim8* *vim-8* *version-8.0* *version8.0*
-ようこそ Vim 8 へ! 多数のバグが修正され、いくつかの素敵な機能が追加されている。
-このファイルは Vim 7.4 以降のすべての新規項目と既存の機能に対する変更点が記載
-されている。Vim 7.4 までのパッチはここで見つかる: |vim-7.4|
+Vim 8 へようこそ! 多数のバグが修正され、いくつかの素晴らしい機能が追加された。
+このファイルは、Vim 7.4 以降の新しい項目および既存の機能の変更をすべて記載して
+いる。Vim 7.4 までのパッチはここで見つけることができる: |vim-7.4|。
 
-このコマンドを使用して、あなたが使用している Vim プログラムの完全なバージョン
-と機能情報を見ることができる: >
+あなたが使用している Vim プログラムの完全なバージョンおよび機能の情報を見るに
+は、このコマンドを使う: >
 	:version
 
 新機能					|new-8|
 	Vim script の拡張		|new-vim-script-8|
-	さまざまな新項目		|new-items-8|
+	さまざまな新しい項目		|new-items-8|
 
-非互換な変更				|incompatible-8|
+互換性のない変更			|incompatible-8|
 
-改善点					|improvements-8|
+改良					|improvements-8|
 
 コンパイル時の変更			|compile-changes-8|
 
 パッチ					|patches-8|
 
 バージョン 8.1			|version-8.1|
-変更点					|changed-8.1|
-追加要素				|added-8.1|
+変更					|changed-8.1|
+追加					|added-8.1|
 パッチ					|patches-8.1|
 
 バージョン 8.2			|version-8.2|
-変更点					|changed-8.2|
-追加要素				|added-8.2|
+変更					|changed-8.2|
+追加					|added-8.2|
 パッチ					|patches-8.2|
 
 
-Vi と Vim 8.0 の違いの概要については |vi_diff.txt| を参照。
-他のバージョンとの違いについては |version4.txt|, |version5.txt|,
-|version6.txt|, |version7.txt| を参照。
+Vi と Vim 8.0 の間の相違点の概要については |vi_diff.txt| を参照。
+他のバージョンの間の相違点については |version4.txt|、|version5.txt|、
+|version6.txt| および |version7.txt| を参照。
 
 							*vim-changelog*
-このサイトで(Martin Tournoijによる)最重要な変更の概要を見付けることができる:
-https://www.arp242.net/vimlog/
+最も重要な変更 (Martin Tournoij によれば) の概要を、このサイトで見つけることが
+できる: https://www.arp242.net/vimlog/
 
 ==============================================================================
-新機能							*new-8*
+☆新機能						*new-8*
 
-初めに、より興味深い新機能の概要を示す。包括的な一覧は下にある。
+まず、より興味深い新機能の概要。包括的な一覧は以下にある。
 
 
-非同期 I/O 対応、チャネル ~
+非同期 I/O サポート、チャネル ~
 
-Vim はバックグラウンドで他のプロセスとメッセージをやり取りすることができるよう
-になった。これにより、サーバーに仕事をさせ、結果を Vim に送り返すことができる。
-例として |channel-demo| を参照。これは Python サーバーと通信するやり方を示して
-いる。
+Vim はバックグラウンドで他のプロセスとメッセージを交換できるようになった。これ
+により、サーバーに作業をさせ、その結果を Vim に送り返させることが可能になる。
+例については |channel-demo| を参照。これは Python サーバーとの通信を示してい
+る。
 
-チャネルと深く関わっているのが JSON 対応である。JSON は広くサポートされており、
-簡単にプロセス間通信に使うことができる。これにより、どんな言語でもサーバーを書
-くことができる。これに使う関数は、|json_encode()| と |json_decode()| である。
+チャネルと密接に関連しているのが JSON サポートである。JSON は広くサポートされ
+ており、プロセス間通信に簡単に使用でき、任意の言語でサーバーを書くことを可能に
+する。使用する関数は |json_encode()| および |json_decode()| である。
 
-これにより、任意の言語で書かれて、別のプロセスで動作する非常に複雑なプラグイン
-を作ることができるようになる。
+これにより、任意の言語で書かれ、別のプロセスで実行される、非常に複雑なプラグイ
+ンを作ることが可能になる。
 
 
 ジョブ ~
 
-Vim はジョブを開始し、それと通信し、そしてそれを停止することができるようになっ
-た。これは補完や文法チェックなどのためのプロセスを走らせる際に非常に有用であ
-る。ジョブと通信するためにチャネルが使われる。ジョブはまた、バッファやファイル
-から読んだり書いたりすることができる。|job_start()| を参照。
+Vim はジョブを開始し、それと通信し、それを停止できるようになった。これは補完、
+構文チェックなどのためにプロセスを実行するのに非常に便利である。ジョブとの通信
+にはチャネルが使用される。ジョブはバッファまたはファイルから読み取るか、または
+それに書き込むこともできる。|job_start()| を参照。
 
 
 タイマー ~
 
-タイマーもまた非同期である。これは、1 回あるいは周期的に発火し、任意の仕事を行
-う関数を呼ぶことができる。例えば: >
+タイマーも非同期である。タイマーは 1 回または繰り返し発火し、任意の作業を行う
+関数を呼び出すことができる。例: >
 	let tempTimer = timer_start(4000, 'CheckTemp')
-これは 4 秒 (4000 ミリ秒) 後に CheckTemp() 関数を呼ぶ。|timer_start()| を参照。
+これは 4 秒 (4000 ミリ秒) 後に CheckTemp() 関数を呼び出す。|timer_start()| を
+参照。
 
 
-部分適用 ~
+Partial ~
 
-Vim は既に Funcref、すなわち関数への参照を持っていた。部分適用も関数を参照する
-が、それに加えて引数および/もしくは辞書と結びついている。これは特にチャネルや
-タイマーのコールバックに有用である。例えば、上のタイマーの例で、引数を関数に渡
-すには: >
+Vim には既に Funcref、つまり関数への参照があった。Partial も関数を参照し、さら
+に引数および/または辞書を束縛する。これはチャネルおよびタイマーのコールバック
+に特に便利である。例えば、上記のタイマーの例で、関数に引数を渡すには: >
 	let tempTimer = timer_start(4000, function('CheckTemp', ['out']))
 これは 4 秒後に CheckTemp('out') を呼び出す。
 
 
 ラムダとクロージャ ~
 
-関数を作成する簡単な方法が追加された: {args -> expr}。|lambda| を参照。これは
-例えば `filter()` や `map()` のような関数に有用である。これらの関数は関数引数
-も受け付けるようになった。例: >
+関数を作成する短い方法が追加された: {args -> expr}。|lambda| を参照。これは
+`filter()` および `map()` のような関数に便利であり、これらは関数の引数も受け付
+けるようになった。例: >
 	:call filter(mylist, {idx, val -> val > 20})
 
-ラムダは、ラムダが定義されたスコープ内で定義されている変数を使用することができ
-る。これは通常、クロージャ (|closure|) と呼ばれる。
+ラムダは、そのラムダが定義されたスコープで定義された変数を使用できる。これは通
+常 |closure| と呼ばれる。
 
-ユーザー定義関数も "closure" 引数を追加することでクロージャになることができる
+ユーザー定義関数も、"closure" 引数を追加することでクロージャにできる
 |:func-closure|。
 
 
 パッケージ ~
 
-プラグインは成長を続け、今まで以上に多くのプラグインが使えるようになっている。
-プラグインの集合を管理し続けることができるように、パッケージ対応が追加された。
-これは、1 つまたは複数のプラグインを取得し、ディレクトリに格納し、そして更新状
-態を保てるようにするための便利な方法である。Vim はそれらを自動的にロードした
-り、要求された時にロードする。|packages| を参照。
+プラグインは増え続けており、かつてないほど多くのプラグインが使用可能になってい
+る。プラグインのコレクションを管理しやすく保つために、パッケージサポートが追加
+された。これは 1 つ以上のプラグインを入手し、それらをディレクトリに置き、場合
+によってはそれらを更新された状態に保つための便利な方法である。Vim はそれらを自
+動的に、または望んだ時にだけ読み込む。|packages| を参照。
 
 
-新スタイルのテスト ~
+新しいスタイルのテスト ~
 
-これは、Vim 開発者のためのものである。今まで Vim のためのテストを書くのは簡単
-ではなかった。Vim 8 は assert 関数とテストを実行するためのフレームワークを追加
-した。これは、テストを書くことを大幅に単純化し、更新された状態が保たれるように
-なる。また、テストのための関数もいくつか追加されている。
-|test-functions| を参照。
+これは Vim 開発者向けである。これまで Vim のテストを書くのは簡単ではなかった。
+Vim 8 はアサート関数およびテストを実行するフレームワークを追加する。これによ
+り、テストを書き、それを最新に保つことがずっと簡単になる。テストのために特に追
+加されたいくつかの関数も新しい。|test-functions| を参照。
 
 
 ウィンドウ ID ~
 
-以前は、ウィンドウはその番号でのみアクセスすることができた。そして、その番号は
-ウィンドウを開いたり閉じたり移動するたびに変更される。それぞれのウィンドウは一
-意な ID を持つようになり、ウィンドウを簡単に見つけることができる。
-|win_getid()| と |win_id2win()| を参照。
+以前は、ウィンドウには番号でしかアクセスできなかった。そして、ウィンドウが開
+く、閉じる、または移動するたびに、その番号が変わる。各ウィンドウは一意の ID を
+持つようになったので、簡単に見つけられる。|win_getid()| および |win_id2win()|
+を参照。
 
 
-Viminfo のタイムスタンプ利用 ~
+Viminfo はタイムスタンプを使用する ~
 
-以前は、viminfo に格納される情報はどんなものでも最後の Vim が書いたものだった。
-常に最新の項目が保持されるように、タイムスタンプが使用されるようになった。
+以前は、viminfo に保存される情報は、最後の Vim がそこに書き込んだものだった。
+現在は、常に最新の項目を保持するためにタイムスタンプが使用される。
 |viminfo-timestamp| を参照。
 
 
-インデント付きの行折り返し ~
+インデント付きの行の折り返し ~
 
-インデントの量を変更せずに行の折り返しを行えるように、'breakindent' オプション
-が追加された。
-
-
-Windows: DirectX 対応 ~
-
-MS-Windows で DirectX (DirectWrite) 対応を有効化できるように、'renderoptions'
-オプションが追加された。
+インデントの量を変えずに行を折り返せるように、'breakindent' オプションが追加さ
+れた。
 
 
-GTK+ 3 対応 ~
+Windows: DirectX サポート ~
 
-GTK+ 3 GUI は、いくつかのめったに気づかない技術上の差分を除き、GTK+ 2 と同じよ
-うに動作する。Configure は、GTK+ 2 と 3 が両方使用可能な場合、引き続き 2 を選
-択する。どうやって代わりに GTK+ 3 を使うかは src/Makefile を参照。その他の詳細
-は |gui-x11-compiling| を参照。
+これは、MS-Windows で DirectX (DirectWrite) サポートを有効にできるようにする
+'renderoptions' オプションを追加する。
+
+
+GTK+ 3 サポート ~
+
+GTK+ 3 GUI は、それらの間のほとんど気付かない技術的な違いを除けば、GTK+ 2 と
+まったく同じように動作する。2 および 3 の両方が使用可能な場合、configure は依
+然として GTK+ 2 を選択する。代わりに GTK+ 3 を使用する方法については
+src/Makefile を参照。その他の詳細については |gui-x11-compiling| を参照。
 
 
 Vim script の拡張					*new-vim-script-8*
 -----------------
 
-Vim script に以下の型が追加された:
+Vim script では以下の型が追加された:
 
-	|Special|	|v:false|, |v:true|, |v:none| と |v:null|
-	|Channel|	非同期 I/O 用の他のプロセスとの接続
+	|Special|	|v:false|、|v:true|、|v:none| および |v:null|
+	|Channel|	非同期 I/O のための別のプロセスへの接続
 	|Job|		プロセス制御
 
-新しい型に対応するため、たくさんの関数とコマンドが追加された。
+新しい型をサポートするために、多くの関数およびコマンドが追加された。
 
-いくつかのシステムでは Vim script で使用する数値が 64 bit になった。これは
+一部のシステムでは、Vim script で使用される数値は 64 ビットになった。これは
 |+num64| 機能で確認できる。
 
-新スタイルのテスト (|new-style-testing|) 対応のため多数の項目が追加された。
+|new-style-testing| をサポートするために、多くの項目が追加された。
 
-printf() は %s の引数として任意の型を受け付けるようになった。引数は string()
-と同じように文字列に変換される。
+printf() は %s に任意の型の引数を受け付けるようになった。それは string() と同
+様に文字列に変換される。
 
 
-さまざまな新項目					*new-items-8*
-----------------
+さまざまな新しい項目					*new-items-8*
+--------------------
 
 ビジュアルモードコマンド: ~
 
-|v_CTRL-A|	CTRL-A		選択範囲の数値を一律に N ずつ増やす
-|v_CTRL-X|	CTRL-X		選択範囲の数値を一律に N ずつ減らす
-|v_g_CTRL-A|	g CTRL-A	選択範囲の数値を漸増的に N ずつ増やす
-|v_g_CTRL-X|	g CTRL-X	選択範囲の数値を漸減的に N ずつ減らす
+|v_CTRL-A|	CTRL-A		ハイライトされたテキスト中の数値に N を加える
+|v_CTRL-X|	CTRL-X		ハイライトされたテキスト中の数値から N を引く
+|v_g_CTRL-A|	g CTRL-A	ハイライトされたテキスト中の数値に N を加える
+|v_g_CTRL-X|	g CTRL-X	ハイライトされたテキスト中の数値から N を引く
 
 
 挿入モードコマンド: ~
 
-|i_CTRL-G_U|	CTRL-G U	次のカーソル移動でアンドゥを分割しない
+|i_CTRL-G_U|	CTRL-G U	次のカーソル移動で undo を区切らない
 
 
 コマンドラインモードコマンド: ~
 
-|/_CTRL-G|	CTRL-G		'incsearch' がアクティブならば、次マッチへ移動
-|/_CTRL-T|	CTRL-T		'incsearch' がアクティブならば、前マッチへ移動
+|/_CTRL-G|	CTRL-G		'incsearch' モードで次のマッチへ移動する
+|/_CTRL-T|	CTRL-T		'incsearch' モードで前のマッチへ移動する
 
 
 オプション: ~
 
-'belloff'		指定した場合にベルを鳴らさない
-'breakindent'		折り返された行でインデントを繰り返す
-'breakindentopt'	'breakindent' のための設定
-'emoji'			絵文字を全角として扱う
-'fixendofline'		ファイル末尾に <EOL> を必ずつける
-'langremap'		マッピングされた文字に 'langmap' を適用する
+'belloff'		これらの理由ではベルを鳴らさない
+'breakindent'		折り返された行がインデントを繰り返す
+'breakindentopt'	'breakindent' の設定。
+'emoji'			絵文字は全角とみなされる
+'fixendofline'		ファイルの最終行が確実に <EOL> を持つようにする
+'langremap'		マップされた文字に 'langmap' を適用する
 'luadll'		Lua 動的ライブラリの名前
-'packpath'		パッケージのために使われるディレクトリのリスト
+'packpath'		パッケージに使用されるディレクトリのリスト
 'perldll'		Perl 動的ライブラリの名前
 'pythondll'		Python 2 動的ライブラリの名前
 'pythonthreedll'	Python 3 動的ライブラリの名前
-'renderoptions'		Windows でのテキストレンダリングの設定
+'renderoptions'		Windows でのテキスト描画のオプション
 'rubydll'		Ruby 動的ライブラリの名前
-'signcolumn'		目印用の桁をどう表示するか
-'tagcase'		タグファイル内検索で大文字小文字の扱いを指定する
+'signcolumn'		目印桁をいつ表示するか
+'tagcase'		タグファイル内を検索する時に大文字小文字をどう扱うか
 'tcldll'		Tcl 動的ライブラリの名前
-'termguicolors'		ターミナルで GUI カラーを使う
+'termguicolors'		端末に GUI の色を使用する
 
 
 Ex コマンド: ~
 
-|:cbottom|		quickfixウィンドウの最下へスクロールする
-|:cdo|			quickfixリストの各項目に対してコマンドを実行する
-|:cfdo|			quickfixリストの各ファイルに対してコマンドを実行する
-|:chistory|		エラーリストの一覧を表示する
-|:clearjumps|		ジャンプリストを削除する
-|:filter|		コマンドの出力をフィルタする
-|:helpclose|		ヘルプウィンドウを1つ閉じる
-|:lbottom|		locationウィンドウの最下へスクロールする
-|:ldo|			locationリストの各項目に対してコマンドを実行する
-|:lfdo|			locationリストの各ファイルに対してコマンドを実行する
-|:lhistory|		locationリストの一覧を表示する
-|:noswapfile|		スワップファイルを作らずにコマンドを実行する
+|:cbottom|		quickfix ウィンドウの最下部へスクロールする
+|:cdo|			有効な各エラーリストのエントリでコマンドを実行する
+|:cfdo|			エラーリスト内の各ファイルでコマンドを実行する
+|:chistory|		quickfix リストのスタックを表示する
+|:clearjumps|		ジャンプリストをクリアする
+|:filter|		パターンにマッチする (しない) 行だけを出力する
+|:helpclose|		ヘルプウィンドウを 1 つ閉じる
+|:lbottom|		location ウィンドウの最下部へスクロールする
+|:ldo|			有効な location リストのエントリでコマンドを実行する
+|:lfdo|			location リスト内の各ファイルでコマンドを実行する
+|:lhistory|		location リストのスタックを表示する
+|:noswapfile|		後続のコマンドがスワップファイルを作成しない
 |:packadd|		'packpath' からプラグインを追加する
-|:packloadall|		'packpath' 下の全プラグインをロードする
+|:packloadall|		'packpath' の下のすべてのパッケージを読み込む
 |:smile|		ユーザーを幸せにする
 
 
 Ex コマンド修飾子: ~
 
-|:keeppatterns|		検索パターン履歴を変更せずにコマンドを実行する
-|<mods>|		コマンド修飾子をユーザー定義コマンドに提供する
+|:keeppatterns|		後続のコマンドが検索パターンの履歴を保持する
+|<mods>|		ユーザー定義コマンドにコマンド修飾子を与える
 
 
-新規および拡張された関数: ~
+新しい関数と拡張された関数: ~
 
-|arglistid()|		引数リストのIDを得る
-|assert_equal()|	2つの式が等しい事をテストする
-|assert_exception()|	コマンドが例外を投げる事をテストする
-|assert_fails()|	関数呼び出しが失敗する事をテストする
-|assert_false()|	式がfalseかどうかテストする
-|assert_inrange()|	式が範囲内にある事をテストする
-|assert_match()|	値がパターンにマッチする事をテストする
-|assert_notequal()|	2つの式が等しくない事をテストする
-|assert_notmatch()|	値がパターンにマッチしない事をテストする
-|assert_true()|		式がtrueかどうかテストする
-|bufwinid()|		バッファのウィンドウIDを得る
-|byteidxcomp()|		byteidx() と同様だが合成文字を数に入れる
+|arglistid()|		引数リストの ID を取得する
+|assert_equal()|	2 つの式の値が等しいことをアサートする
+|assert_exception()|	コマンドが例外を投げることをアサートする
+|assert_fails()|	関数呼び出しが失敗することをアサートする
+|assert_false()|	式が偽であることをアサートする
+|assert_inrange()|	式が範囲内にあることをアサートする
+|assert_match()|	パターンが値にマッチすることをアサートする
+|assert_notequal()|	2 つの式の値が等しくないことをアサートする
+|assert_notmatch()|	パターンが値にマッチしないことをアサートする
+|assert_true()|		式が真であることをアサートする
+|bufwinid()|		特定のバッファのウィンドウ ID を取得する
+|byteidxcomp()|		byteidx() と同様だが、合成文字を数える
 |ch_close()|		チャネルを閉じる
-|ch_close_in()|		チャネルの入力パートを閉じる
-|ch_evalexpr()|		チャネル経由で式を評価する
-|ch_evalraw()|		チャネル経由で raw 文字列を評価する
+|ch_close_in()|		チャネルの in の部分を閉じる
+|ch_evalexpr()|		チャネル越しに式を評価する
+|ch_evalraw()|		チャネル越しに生の文字列を評価する
 |ch_getbufnr()|		チャネルのバッファ番号を取得する
-|ch_getjob()|		チャネルが割り当てられている Job を取得する
-|ch_info()|		チャネルの情報を取得する
-|ch_log()|		チャネルのログファイルにメッセージを出力する
-|ch_logfile()|		チャネルのログファイルを設定する
+|ch_getjob()|		チャネルに関連付けられたジョブを取得する
+|ch_info()|		チャネル情報を取得する
+|ch_log()|		チャネルログファイルにメッセージを書き込む
+|ch_logfile()|		チャネルログファイルを設定する
 |ch_open()|		チャネルを開く
-|ch_read()|		チャネルからメッセージを読み取る
-|ch_readraw()|		チャネルからrawメッセージを読み取る
-|ch_sendexpr()|		チャネルにJSONメッセージを送る
-|ch_sendraw()|		チャネルにrawメッセージを送る
+|ch_read()|		チャネルからメッセージを読む
+|ch_readraw()|		チャネルから生のメッセージを読む
+|ch_sendexpr()|		チャネル越しに JSON メッセージを送信する
+|ch_sendraw()|		チャネル越しに生のメッセージを送信する
 |ch_setoptions()|	チャネルのオプションを設定する
 |ch_status()|		チャネルの状態を取得する
-|execute()|		Ex コマンドを実行し出力を得る
-|exepath()|		実行可能ファイルのフルパスを得る
+|execute()|		Ex コマンドを実行し、その出力を取得する
+|exepath()|		実行可能プログラムのフルパス
 |funcref()|		関数 {name} への参照を返す
-|getbufinfo()|		バッファの情報一覧を得る
-|getcharsearch()|	文字検索情報を返す
+|getbufinfo()|		バッファ情報のリストを取得する
+|getcharsearch()|	文字検索の情報を返す
 |getcmdwintype()|	現在のコマンドラインウィンドウの種類を返す
-|getcompletion()|	マッチするコマンド補完リストを返す
+|getcompletion()|	コマンドライン補完のマッチのリストを返す
 |getcurpos()|		カーソルの位置を取得する
-|gettabinfo()|		タブページの情報一覧を得る
-|getwininfo()|		ウィンドウの情報一覧を得る
-|glob2regpat()|		glob パターンを正規表現に変換する
-|isnan()|		数値でないかどうかのチェック
-|job_getchannel()|	Job が使用する channel を取得する
-|job_info()|		Job の情報を取得する
-|job_setoptions()|	Job のオプションを設定する
-|job_start()|		Job を開始する
-|job_status()|		Job のステータスを取得する
-|job_stop()|		Job を停止する
-|js_decode()|		JSONの文字列をVimの型にデコードする
-|js_encode()|		式をJSONの文字列にエンコードする
-|json_decode()|		JSONの文字列をVimの型にデコードする
-|json_encode()|		式をJSONの文字列にエンコードする
-|matchaddpos()|		強調表示する位置のリストを定義する
-|matchstrpos()|		文字列の中でパターンにマッチした文字列と位置
-|perleval()|		Perlの式を評価する
-|reltimefloat()|	reltime()の結果を浮動小数点に変換する
-|setcharsearch()|	文字検索情報を設定する
+|gettabinfo()|		タブページ情報のリストを取得する
+|getwininfo()|		ウィンドウ情報のリストを取得する
+|glob2regpat()|		glob パターンを検索パターンに変換する
+|isnan()|		非数かどうかをチェックする
+|job_getchannel()|	ジョブが使用するチャネルを取得する
+|job_info()|		ジョブについての情報を取得する
+|job_setoptions()|	ジョブのオプションを設定する
+|job_start()|		ジョブを開始する
+|job_status()|		ジョブの状態を取得する
+|job_stop()|		ジョブを停止する
+|js_decode()|		JSON 文字列を Vim の型にデコードする
+|js_encode()|		式を JSON 文字列にエンコードする
+|json_decode()|		JSON 文字列を Vim の型にデコードする
+|json_encode()|		式を JSON 文字列にエンコードする
+|matchaddpos()|		ハイライトする位置のリストを定義する
+|matchstrpos()|		文字列中のパターンのマッチおよび位置
+|perleval()|		Perl 式を評価する
+|reltimefloat()|	reltime() の結果を浮動小数点数に変換する
+|setcharsearch()|	文字検索の情報を設定する
 |setfperm()|		ファイルのパーミッションを設定する
-|strcharpart()|		文字のインデックスで指定された部分文字列を得る
-|strgetchar()|		文字のインデックスで指定された文字コードを得る
-|systemlist()|		シェルコマンドを実行し、その結果をリストで得る
-|test_alloc_fail()|	メモリの確保を失敗させる
-|test_autochdir()|	'autochdir' 機能をテストする
-|test_garbagecollect_now()| 直ちにメモリを解放する
+|strcharpart()|		文字インデックスを使用して文字列の一部を取得する
+|strgetchar()|		文字インデックスを使用して文字列から文字を取得する
+|systemlist()|		シェルコマンドの結果をリストとして取得する
+|test_alloc_fail()|	メモリ割り当てを失敗させる
+|test_autochdir()|	'autochdir' の機能をテストする
+|test_garbagecollect_now()| 今すぐメモリを解放する
 |test_null_channel()|	null のチャネルを返す
 |test_null_dict()|	null の辞書を返す
-|test_null_job()|	null の Job を返す
+|test_null_job()|	null のジョブを返す
 |test_null_list()|	null のリストを返す
-|test_null_partial()|	null の部分適用を返す
+|test_null_partial()|	null の Partial 関数を返す
 |test_null_string()|	null の文字列を返す
-|test_settime()|	Vim が内部的に使用する時間を設定する
-|timer_info()|		タイマーの情報を得る
-|timer_pause()|		タイマーを一時停止もしくは再開する
-|timer_start()|		タイマーを作る
-|timer_stop()|		タイマーを止める
-|timer_stopall()|	全てのタイマーを止める
-|uniq()|		隣接して繰り返される項目のコピーを削除する
-|win_findbuf()|		バッファが含まれるウィンドウを探す
-|win_getid()|		ウィンドウのウィンドウIDを得る
-|win_gotoid()|		IDで指定されたウィンドウへ移動する
-|win_id2tabwin()|	IDで指定されたタブとウィンドウの番号を得る
-|win_id2win()|		IDで指定されたウィンドウの番号を得る
-|wordcount()|		バッファ内のバイト数/単語数/文字数などを得る
+|test_settime()|	Vim が内部で使用する時刻を設定する
+|timer_info()|		タイマーについての情報を取得する
+|timer_pause()|		タイマーを一時停止または再開する
+|timer_start()|		タイマーを作成する
+|timer_stop()|		タイマーを停止する
+|timer_stopall()|	すべてのタイマーを停止する
+|uniq()|		隣接して繰り返される項目の複製を削除する
+|win_findbuf()|		バッファを含むウィンドウを見つける
+|win_getid()|		ウィンドウのウィンドウ ID を取得する
+|win_gotoid()|		ID のウィンドウへ移動する
+|win_id2tabwin()|	ウィンドウ ID からタブおよびウィンドウ番号を取得する
+|win_id2win()|		ウィンドウ ID からウィンドウ番号を取得する
+|wordcount()|		バッファのバイト/単語/文字の数を取得する
 
 
 新しい Vim 変数: ~
 
-|v:beval_winid|		マウスポインタがあるウィンドウのウィンドウID
-|v:completed_item|	最も最近補完された単語用の補完項目
-|v:errors|		assert 関数によって見つかったエラー
-|v:false|		数値0
-|v:hlsearch|		検索による強調表示がオンになっているかどうかを示す
-|v:mouse_winid|		|getchar()|でマウスクリックイベントが発生したときのウィ
-			ンドウ番号
-|v:none|		空の文字列、JSONで使われる
-|v:null|		空の文字列、JSONで使われる
-|v:option_new|		オプションに設定された新しい値。|OptionSet| で使われる
-|v:option_old|		オプションの以前の値。|OptionSet| で使われる
-|v:option_oldlocal|	ローカルオプションの以前の値。|OptionSet| で使われる
-|v:option_oldglobal|	グローバルオプションの以前の値。|OptionSet| で使われる
-|v:option_type|		set コマンドのスコープ。|OptionSet| で使われる
-|v:option_command|	オプションの設定に使われたコマンド。|OptionSet| で使わ
-			れる
-|v:progpath|		Vim を起動したときのコマンド
-|v:t_bool|		真偽値型の値
+|v:beval_winid|		マウスポインタがあるウィンドウのウィンドウ ID
+|v:completed_item|	最も最近補完された単語の補完項目
+|v:errors|		アサート関数によって見つかったエラー
+|v:false|		値が 0 の数値
+|v:hlsearch|		検索ハイライトがオンかどうかを示す
+|v:mouse_winid|		|getchar()| で取得したマウスクリックのウィンドウ ID
+|v:none|		空の文字列、JSON に使用される
+|v:null|		空の文字列、JSON に使用される
+|v:option_new|		オプションの新しい値、|OptionSet| で使用される
+|v:option_old|		オプションの古い値、|OptionSet| で使用される
+|v:option_oldlocal|	オプションの古いローカル値、|OptionSet| で使用される
+|v:option_oldglobal|	オプションの古いグローバル値、|OptionSet| で使用される
+|v:option_type|		set コマンドのスコープ、|OptionSet| で使用される
+|v:option_command|	オプションの設定に使用されたコマンド、|OptionSet| で使用される
+|v:progpath|		Vim を起動したコマンド
+|v:t_bool|		Boolean 型の値
 |v:t_channel|		チャネル型の値
 |v:t_dict|		辞書型の値
 |v:t_float|		浮動小数点数型の値
-|v:t_func|		Funcref型の値
+|v:t_func|		Funcref 型の値
 |v:t_job|		ジョブ型の値
 |v:t_list|		リスト型の値
-|v:t_none|		特殊値型の値
+|v:t_none|		None 型の値
 |v:t_number|		数値型の値
 |v:t_string|		文字列型の値
-|v:testing|		`test_garbagecollect_now()` を使う前に設定する必要がある
-|v:true|		数値1
-|v:vim_did_enter|	VimEnter 自動コマンドが実行される直前にセットされる
+|v:testing|		`test_garbagecollect_now()` を使用する前に設定しなければならない
+|v:true|		値が 1 の数値
+|v:vim_did_enter|	VimEnter 自動コマンドが発生する直前に設定される
 
 
 新しい自動コマンドイベント: ~
 
-|CmdUndefined|		呼び出そうとしたユーザー定義コマンドが定義されていな
-			かったとき
-|OptionSet|		オプションが設定された後
+|CmdUndefined|		ユーザーコマンドが使用されたが、それが定義されていない
+|OptionSet|		任意のオプションを設定した後
 |TabClosed|		タブページを閉じた後
 |TabNew|		新しいタブページを作成した後
-|TextChanged|		ノーマルモードでテキストが変更された後
-|TextChangedI|		挿入モードでテキストが変更された後
+|TextChanged|		ノーマルモードでテキストに変更が加えられた後
+|TextChangedI|		挿入モードでテキストに変更が加えられた後
 |WinNew|		新しいウィンドウを作成した後
 
 
 新しいハイライトグループ: ~
 
-EndOfBuffer		バッファ中で最終行以降の領域を埋めるための行 (~)。
+EndOfBuffer		バッファの最終行の後ろのフィラー行 (~)。
 			|hl-EndOfBuffer|
 
 
-検索パターンにおける新項目: ~
+検索パターンの新しい項目: ~
 
-|/\%C|	\%C		すべての合成文字にマッチする
+|/\%C|	\%C		任意の合成文字にマッチする
 
 
 新しい Syntax/Indent/FTplugin ファイル: ~
 
-AVR Assembler (Avra) syntax
-Arduino syntax
-Bazel syntax and indent and ftplugin
-Dockerfile syntax and ftplugin
+AVR Assembler (Avra) 構文
+Arduino 構文
+Bazel 構文およびインデントおよび ftplugin
+Dockerfile 構文および ftplugin
 Eiffel ftplugin
-Euphoria 3 and 4 syntax
-Go syntax and indent and ftplugin
-Godoc syntax
+Euphoria 3 および 4 構文
+Go 構文およびインデントおよび ftplugin
+Godoc 構文
 Groovy ftplugin
 HGcommit ftplugin
-Hog indent and ftplugin
-Innovation Data Processing upstream.pt syntax
-J syntax and indent and ftplugin
+Hog インデントおよび ftplugin
+Innovation Data Processing upstream.pt 構文
+J 構文およびインデントおよび ftplugin
 Jproperties ftplugin
-Json syntax and indent and ftplugin
-Kivy syntax
-Less syntax and indent
-Mix syntax
-Motorola S-Record syntax
+Json 構文およびインデントおよび ftplugin
+Kivy 構文
+Less 構文およびインデント
+Mix 構文
+Motorola S-Record 構文
 R ftplugin
-ReStructuredText syntax and indent and ftplugin
+ReStructuredText 構文およびインデントおよび ftplugin
 Registry ftplugin
-Rhelp indent and ftplugin
-Rmd (markdown with R code chunks) syntax and indent
+Rhelp インデントおよび ftplugin
+Rmd (R コードチャンク付きの markdown) 構文およびインデント
 Rmd ftplugin
 Rnoweb ftplugin
-Rnoweb indent
-Scala syntax and indent and ftplugin
-SystemVerilog syntax and indent and ftplugin
-Systemd syntax and indent and ftplugin
-Teraterm (TTL) syntax and indent
+Rnoweb インデント
+Scala 構文およびインデントおよび ftplugin
+SystemVerilog 構文およびインデントおよび ftplugin
+Systemd 構文およびインデントおよび ftplugin
+Teraterm (TTL) 構文およびインデント
 Text ftplugin
-Vroom syntax and indent and ftplugin
+Vroom 構文およびインデントおよび ftplugin
 
 
 新しいキーマップ: ~
 
-Armenian eastern and western
-Russian jcukenwintype
-Vietnamese telex and vni
+アルメニア語の東部および西部
+ロシア語 jcukenwintype
+ベトナム語 telex および vni
 
 ==============================================================================
-非互換な変更					*incompatible-8*
+☆互換性のない変更				*incompatible-8*
 
-これらの変更は以前のリリースとは互換性がない。もしもあなたが Vim 7.4 か
-ら 8.0 に更新した際に問題が起きた場合、この一覧を確認すること。
-
-
-vimrc が無いときのより良い既定値 ~
-
-vimrc ファイルが見つからないとき、新規ユーザーのためにより有用な既定値を設定す
-るために |defaults.vim| がロードされる。これは 'nocompatible' の設定も含んでい
-る。したがって、Vim はもはや Vi 互換モードで起動しない。それを望む場合は、
-"set compatible" を行う .vimrc ファイルを作成するか、"vim -C" で Vim を起動す
-る。
+これらの変更は以前のリリースと互換性がない。Vim 7.4 から 8.0 にアップグレード
+する時に問題に遭遇した場合は、この一覧を確認すること。
 
 
-対応の削除 ~
+vimrc がない場合のより良いデフォルト ~
 
-MS-DOS 対応は削除された。それは、(Vim がメモリに収まらないため) しばらく動いて
-いなかった。削除によりコードが少しきれいになった。
+vimrc ファイルが見つからない場合、新しいユーザーのためにより便利なデフォルト値
+を設定するために、|defaults.vim| スクリプトが読み込まれる。それには
+'nocompatible' の設定も含まれる。そのため、Vim はもはや Vi 互換モードでは起動
+しない。本当にそれを望む場合は、"set compatible" を行う .vimrc ファイルを作成
+するか、または "vim -C" で Vim を起動すること。
 
-Windows 16 bit (Windows 95 とそれ以前) の対応は削除された。
 
-OS/2 の対応は削除された。それはしばらく誰も使っていなかったため、おそらく動い
+削除されたサポート ~
+
+MS-DOS のサポートは削除された。それはしばらくの間動作しておらず (Vim がメモリ
+に収まらない)、それを削除することでコードがかなり整理される。
+
+Windows 16 ビット (Windows 95 およびそれ以前) のサポートは削除された。
+
+OS/2 のサポートは削除された。誰も使っていないので、おそらくしばらくの間動作し
 ていなかった。
 
-SNiFF+ 対応は削除された。
+SNiFF+ サポートは削除された。
 
 
-小さな非互換点 ~
+小さな非互換: ~
 
-おそらく……
-
-==============================================================================
-改善点							*improvements-8*
-
-既存の blowfish 暗号化は想定よりも弱かったことが判明した。それを修正するため、
-blowfish2 方式が追加された。Note これは依然として最先端の暗号化ではないことに
-注意。しかし、たいていの用途には十分だろう。'cryptmethod' を参照。
-
+おそらく...
 
 ==============================================================================
-コンパイル時の変更					*compile-changes-8*
+☆改良							*improvements-8*
 
-Vim のリポジトリは、Google code が閉鎖されたため、Google code から github に移
-動した。リポジトリは https://github.com/vim/vim にある。
+既存の blowfish 暗号化は、想定されていたよりもずっと弱いことが判明した。それを
+修正するために blowfish2 方式が追加された。Note これはまだ最先端の暗号化ではな
+いが、ほとんどの用途には十分であることに注意。'cryptmethod' を参照。
 
-ANSI-C 関数宣言を使用するようになった。最低でも C-89 互換のコンパイラが要求さ
-れる。
-
-常に |+visual| 機能が含まれるようになった。
 
 ==============================================================================
-パッチ						*patches-8* *bug-fixes-8*
+☆コンパイル時の変更					*compile-changes-8*
 
-7.4.0 以降に取り込まれたパッチのリストである。これはすべての新機能を含んでいる
-が、ランタイムファイルの変更 (シンタックス、インデント、ヘルプなど) は含んでい
-ない。
+Google code が閉鎖されたため、Vim のリポジトリは Google code から github へ移
+動された。現在は https://github.com/vim/vim で見つけることができる。
+
+関数は ANSI-C 宣言を使用するようになった。少なくとも C-89 互換のコンパイラが必
+要である。
+
+|+visual| 機能は常に含まれるようになった。
+
+==============================================================================
+☆パッチ					*patches-8* *bug-fixes-8*
+
+7.4.0 以降に取り込まれたパッチの一覧。これはすべての新機能を含むが、ランタイム
+ファイルの変更 (構文、インデント、ヘルプ、など) は含まない
 
 Patch 7.4.001
 Problem:    Character classes such as [a-z] do not react to 'ignorecase'.
@@ -14533,69 +14528,69 @@ Files:      src/testdir/runtest.vim
 
 
 ==============================================================================
-バージョン 8.1				*version-8.1* *version8.1* *vim-8.1*
+☆バージョン 8.1			*version-8.1* *version8.1* *vim-8.1*
 
-このセクションでは、バージョン 8.0 と 8.1 の間の改善点について説明する。
+この節は、バージョン 8.0 と 8.1 の間に行われた改良についてである。
 
-このリリースには何百ものバグ修正、新機能、多くのマイナーな改善点が含まれる。
+このリリースには数百のバグ修正があり、新しい機能が 1 つあり、多くの小さな改良
+がある。
 
 
 端末ウィンドウ					*new-terminal-window*
 --------------
 
-端末として機能するウィンドウを開くことができるようになった。
-以下の用途に使用できる:
-- 他のウィンドウで編集中に "make" などのコマンドを実行する
-- シェルを実行していくつかのコマンドを実行する
-- ターミナルデバッガ (|terminal-debugger|) プラグインを使用する
+端末として機能するウィンドウを開けるようになった。それを以下のために使用できる:
+- 他のウィンドウで編集しながら、"make" のようなコマンドを実行する
+- シェルを実行し、いくつかのコマンドを実行する
+- 端末デバッガプラグインを使用する。|terminal-debugger| を参照
 
-これらは、リモート (ssh) 接続のような簡単に多くの端末を開くことができない環境
-で Vim を実行する場合に特に便利である。
+これらはすべて、Vim をリモート (ssh) 接続で実行している時、より多くの端末を簡
+単に開けない時に特に便利である。
 
-詳細は |terminal-window| を参照。
-
-
-変更点							*changed-8.1*
-------
-
-内部的変更: C99 のいくつかの機能 ("//" ダブルスラッシュのコメント、enum で最後
-の要素の後にコンマを付けるなど) が許可されるようになった。
-詳細は |assumptions-C-compiler| を参照。
-
-パッチ 8.0.0029 では古い MS-Windows システムのサポートが削除された。
-MS-Windows XP 以降のみがサポートされる。
+詳しい情報については |terminal-window| を参照。
 
 
-追加要素						*added-8.1*
---------
+変更							*changed-8.1*
+----
 
-さまざまなシンタックス、インデント、その他プラグインが追加された。
+内部: // コメントおよび最後の enum エントリの後のコンマのような、いくつかの
+C99 の機能が許されるようになった。|assumptions-C-compiler| を参照。
 
-Quickfix の改善 (by Yegappan Lakshmanan): ~
-	quickfix/locationリストのスタックに含まれる、あらゆるリストを変更する
-	機能が追加された。
-	すべてのquickfix/locationリストに固有識別子が追加された。
-	任意の Vim の型をコンテキスト情報としてquickfix/locationリストに関連付
-	ける機能が追加された。
-	getqflist(), getloclist(), setqflist() および setloclist() が拡張され、
-	quickfix/locationリストのさまざまな属性情報の取得、設定が可能になった。
-	quickfixウィンドウの現在行を強調する QuickFixLine ハイライトグループが
-	追加された。
-	quickfixリストのバッファの b:changedtick 変数が、そのリストが変更され
-	るたびにインクリメントされる。
-	quickfix/locationリストに changedtick 変数が追加され、そのリストが変更
-	されるたびにインクリメントされる。
-	quickfixリストを新しく作成せずに、'errorformat' を利用してテキストを解
-	析する機能が追加された。
-	quickfixエントリに "module" 項目が追加され、長いファイル名の代わりに表
-	示名として使用できる。
-	quickfix/locationリストのスタックに含まれる、すべてのリストを解放する
-	機能が追加された。
-	:copen/:cwindow コマンドでquickfixウィンドウを開く場合に、分割修飾子が
-	適用される。
+パッチ 8.0.0029 で古い MS-Windows システムのサポートが削除されたため、
+MS-Windows XP 以降だけがサポートされる。
 
-関数: ~
-	全ての term_ 関数。
+
+追加							*added-8.1*
+----
+
+さまざまな構文、インデントおよびその他のプラグインが追加された。
+
+Quickfix 改良 (Yegappan Lakshmanan による):
+	quickfix スタック内の任意の quickfix/location リストを変更するためのサ
+	ポートを追加した。
+	すべての quickfix/location リストに一意の識別子を追加した。
+	任意の Vim の型をコンテキスト情報として quickfix/location リストに関連
+	付けるためのサポートを追加した。
+	さまざまな quickfix/location リストの属性を取得および設定するために、
+	getqflist()、getloclist()、setqflist() および setloclist() 関数を拡張
+	した。
+	quickfix ウィンドウ内の現在行をハイライトするために、QuickFixLine ハイ
+	ライトグループを追加した。
+	quickfix バッファの b:changedtick 変数は、含まれる quickfix リストへの
+	変更ごとに増加する。
+	quickfix/location リストに、リストが変更された時に増加する changedtick
+	変数を追加した。
+	新しい quickfix リストを作成せずに、'errorformat' を使用してテキストを
+	解析するためのサポートを追加した。
+	長いファイル名の代わりに表示目的で使用できる、quickfix エントリの
+	"module" 項目のサポートを追加した。
+	quickfix/location スタック内のすべてのリストを解放するためのサポートを
+	追加した。
+	:copen/:cwindow コマンドを使用して quickfix ウィンドウを開く時、与えら
+	れた分割修飾子が使用される。
+
+関数:
+	すべての term_ 関数。
 
 	|assert_beeps()|
 	|assert_equalfile()|
@@ -14614,7 +14609,7 @@ Quickfix の改善 (by Yegappan Lakshmanan): ~
 	|trim()|
 	|win_screenpos()|
 
-自動コマンドイベント: ~
+自動コマンド:
 	|CmdlineChanged|
 	|CmdlineEnter|
 	|CmdlineLeave|
@@ -14625,7 +14620,7 @@ Quickfix の改善 (by Yegappan Lakshmanan): ~
 	|TextChangedP|
 	|TextYankPost|
 
-Ex コマンド: ~
+コマンド:
 	|:pyx|
 	|:pythonx|
 	|:pyxdo|
@@ -14636,7 +14631,7 @@ Ex コマンド: ~
 	|:tnoremap|
 	|:tunmap|
 
-オプション: ~
+オプション:
 	'balloonevalterm'
 	'imstyle'
 	'mzschemedll'
@@ -25807,130 +25802,131 @@ Files:      src/terminal.c
 
 
 ==============================================================================
-バージョン 8.2				*version-8.2* *version8.2* *vim-8.2*
+☆バージョン 8.2			*version-8.2* *version8.2* *vim-8.2*
 
-このセクションでは、バージョン 8.1 と 8.2 の間の改善点について説明する。
+この節は、バージョン 8.1 と 8.2 の間に行われた改良についてである。
 
-このリリースには何百ものバグ修正、いくつかの新機能、多くのマイナーな改善点が含
-まれる。
+このリリースには数百のバグ修正があり、いくつかの新機能があり、多くの小さな改良
+がある。
 
 
-ボップアップウィンドウ				*new-popup-window*
+ポップアップウィンドウ				*new-popup-window*
 ----------------------
 
-ポップアップウィンドウは他のウィンドウの上にテキストを表示するために使える。
-これは、「ビルドが正常に終了しました」のような単純なメッセージを表示したり、関
-数呼び出しを編集中に関数プロトタイプを表示したり、柔軟なポップアップメニューや
-他の多くの用途に使える。|popup-window| を参照。
+ポップアップウィンドウは、他のウィンドウの上にテキストを表示するために使用でき
+る。これは、"Build finished successfully" のような単純なメッセージ、関数呼び出
+しを編集している間の関数プロトタイプの表示、柔軟なポップアップメニュー、および
+その他の多くの目的のために使用できる。|popup-window| を参照。
 
-ポップアップウィンドウはとても柔軟である: テキストとの相対位置に配置したり、絶
-対位置に配置したり、あるいは単に画面の中央に配置することができる。サイズは固定
-することもテキストに合わせることもできる。"zindex" の値はどのポップアップウィ
-ンドウを他のものの上に持ってくるかを指定する。
+ポップアップウィンドウは非常に柔軟である: テキストに対する相対位置、絶対位置、
+または単に画面の中央に配置できる。サイズは固定にできるか、またはテキストに合わ
+せて調整される。"zindex" の値は、どのポップアップウィンドウが他のものの上にな
+るかを指定する。
 
-新しい 'wincolor' オプションはポップアップウィンドウ全体の色を設定することがで
-きる。これは通常のウィンドウにも作用する。
+新しい 'wincolor' オプションは、ポップアップウィンドウ全体の色を設定できるよう
+にする。これは通常のウィンドウでも動作する。
 
 
 テキストプロパティ				*new-text-properties*
 ------------------
 
-テキストプロパティは、プラグインの作者に何をハイライトするかについての柔軟性を
-与える。これは、外部の非同期パーサーによってシンタックスハイライトを行うために
-使うことができる。あるいは、ポップアップウィンドウのテキストをハイライトするの
-にも使う。テキストプロパティは文字が削除や挿入されたときでもテキストにくっつい
-て離れず、これによりテキストマーカーとしても役立つ。|text-properties| を参照。
+テキストプロパティは、何をハイライトするかについてプラグイン作者に柔軟性を与え
+る。これは外部の非同期パーサーと共に使用して構文ハイライトを行うことができる。
+または、ポップアップウィンドウ内のテキストをハイライトするために。テキストプロ
+パティは、文字が削除または挿入された時にテキストにくっついたままになるので、テ
+キストマーカーとしても便利である。|text-properties| を参照。
 
-ハイライトを動的に更新したり、シンタックスエラーなどをマークしたりできるよう
-に、テキストの変更をサーバーに通知するためのリスナー関数が追加された。
+サーバーがハイライトを動的に更新し、構文エラーにマークを付けるなどができるよう
+に、テキストの変更をサーバーに報告するリスナー関数が追加された。
 |listener_add()| を参照。
 
 
-Vim script の改良点				*new-vimscript-8.2*
--------------------
+Vim script の改良				*new-vimscript-8.2*
+-----------------
 
-関数は、"->" を使って連鎖で呼び出すことができるようになった: >
+関数を "->" を使用してチェーンで呼び出せるようになった: >
 	mylist->filter(filterexpr)->map(mapexpr)->sort()->join()
-連鎖が結果を持たない場合には新しい `:eval` コマンドが使える。
+新しい `:eval` コマンドは、チェーンが結果を持たない場合に使用できる。
 
-関数引数はデフォルト値を渡すことでオプショナルにすることができる
+関数の引数は、デフォルト値を与えることで省略可能にできる
 |optional-function-argument|: >
 	function Something(key, value = 10)
 
-後方互換性の無い変更を許可するために `:scriptversion` コマンドが追加された。例:
-"." を一貫して辞書メンバーへのアクセスに使えるようにするため、文字列結合には
-".." のみを使用する。
+後方互換性のない変更を可能にするために、`:scriptversion` コマンドが追加された。
+例えば、文字列の連結に ".." だけを使用し、"." を一貫して辞書のメンバーへのアク
+セスに使用できるようにするため。
 
-変更できない変数を宣言できるようにするため `:const` が追加された: >
+変更できない変数を宣言できるようにするために、`:const` が追加された: >
 	const TIMER_DELAY = 400
 
-行のリストを引用符や行継続を使わずに簡単に変数に代入できるようにするため、
-heredoc スタイルの代入が追加された: >
+クォートまたは行継続なしで行のリストを変数に簡単に代入するために、ヒアドキュメ
+ント形式の代入が追加された: >
 	let lines =<< trim END
 	   line one
 	   line two
 	END
 
-|Blob| 型が追加された。これはバイナリデータを扱いやすくする。
+|Blob| 型が追加された。これによりバイナリデータを簡単に扱える。
 
-/= と %= の代入演算子が追加された。
+/= および %= 代入演算子が追加された。
 
-辞書は #{} を使ってリテラルキーで定義できるようになった。これでたくさんの引用
-符を使うことを避けられる: >
+#{} を使用して、リテラルキーで辞書を定義できる。これにより、多くのクォートを使
+用する必要がなくなる: >
 	let options = #{width: 30, height: 24}
 
 
-その他の改良点						*new-other-8.2*
---------------
+その他の改良						*new-other-8.2*
+------------
 
-- 'incsearch' がセットされているとき `:substitute` にも適用される。
-- より多くのキーの組み合わせがマッピングできるように |modifyOtherKeys| が追加
-  された。
-- Windows 10 用に ConPTY 対応が追加され、端末でフルカラーをサポートした。
-- MS-Windows インストーラは翻訳やサイレントインストールに対応し、見栄えもよく
-  なった。
+- 'incsearch' が設定されている場合、それは `:substitute` にも適用される。
+- より多くのキーの組み合わせをマッピングできるようにするために、
+  |modifyOtherKeys| が追加された。
+- Windows 10 向けに ConPTY サポートが追加された。端末でフルカラーをサポートす
+  る。
+- MS-Windows インストーラは翻訳およびサイレントインストールをサポートし、見た
+  目がずっと良くなった。
 
 
-変更点							*changed-8.2*
-------
+変更							*changed-8.2*
+----
 
-外部 diff プログラムの必要を避け、差分の更新をより高速化するために、xdiff ライ
-ブラリが取り込まれた。
+外部の diff プログラムを不要にし、diff の更新をずっと高速にするために、xdiff
+ライブラリが組み込まれた。
 
-コードは、// コメントのようなさらにいくつかの現代的な C の機能を使っている。
+コードは、// コメントのような、いくつかのより現代的な C の機能を使用している。
 
-古いコンパイラの対応が削除された: Borland C++, MSVC 2008
+古いコンパイラのサポートは削除された: Borland C++、MSVC 2008。
 
-ハングル入力対応が削除された。実際はもはや動いていなかった。
+ハングル入力サポートは削除された。実際にはもう動作していなかった。
 
-古い Amiga コンパイラ向けのメイクファイルが削除された: Dice, Manx と SAS
+古い Amiga コンパイラ用の Makefile は削除された: Dice、Manx および SAS。
 
-変更のないスワップファイルが見つかったときは自動的に削除される。
+変更のないスワップファイルが見つかった場合、それは自動的に削除される。
 
-FEAT_TAG_OLDSTATIC コードは削除された。それはタグの検索を遅くしていた。
-FEAT_TAG_ANYWHITE コードは削除された。それはどのビルドでも有効化されていなかっ
+FEAT_TAG_OLDSTATIC コードは削除された。それはタグ検索を遅くしていた。
+FEAT_TAG_ANYWHITE コードは削除された。それはどのビルドでも有効になっていなかっ
 た。
 UNICODE16 コードは削除された。それは有用ではなかった。
-Workshop 対応は削除された。誰もそれを使っていなかった。
-Aap ビルドファイルは削除された。それらは古くなっていた。
-ペルシア語対応は削除された。それは古くなり使われていなかった。
+Workshop サポートは削除された。誰もそれを使っていなかった。
+Aap ビルドファイルは削除された。それらは時代遅れだった。
+ペルシア語サポートは削除された。それは時代遅れで、使われていなかった。
 
-VIMDLL は再実装された。これはインストールサイズを減らすために vim と gvim
-の共通部分を 1 つにまとめる。
+VIMDLL は再実装された。これは vim と gvim の間で共通部分を共有し、インストール
+の合計サイズを削減する。
 
-以下の機能は今では全てのバージョンに含まれている: |+multi_byte|,
-|+virtualedit|, |+vreplace|, |+localmap|, |+cmdline_hist|, |+cmdline_compl|,
-|+insert_expand|, |+modify_fname|, |+comments|
+以下の機能はすべてのバージョンに含まれるようになった: |+multi_byte|、
+|+virtualedit|、|+vreplace|、|+localmap|、|+cmdline_hist|、|+cmdline_compl|、
+|+insert_expand|、|+modify_fname|、|+comments|
 
 
-追加要素						*added-8.2*
---------
+追加							*added-8.2*
+----
 
 追加された関数:
-	全ての popup_ 関数。
-	全ての prop_ 関数。
-	全ての sign_ 関数。
-	全ての sound_ 関数。
+	すべての popup_ 関数。
+	すべての prop_ 関数。
+	すべての sign_ 関数。
+	すべての sound_ 関数。
 
 	|appendbufline()|
 	|balloon_gettext()|
@@ -25991,7 +25987,7 @@ VIMDLL は再実装された。これはインストールサイズを減らす�
 	|TerminalWinOpen|
 
 追加されたコマンド:
-    カーソル位置からの相対位置でエラーにジャンプする:
+    カーソル位置に対して相対的にエラーへジャンプする:
 	`:cabove`
 	`:cafter`
 	`:cbefore`
@@ -26031,7 +26027,7 @@ VIMDLL は再実装された。これはインストールサイズを減らす�
 パッチ							*patches-8.2*
 ------
 
-これらのパッチは 8.1 リリースの後に適用され、8.2 リリースに含まれている。
+これらのパッチは 8.1 のリリースの後に適用され、8.2 のリリースに含まれている。
 
 Patch 8.1.0001
 Problem:    The netrw plugin does not work.
@@ -41148,7 +41144,7 @@ Files:	    src/os_win32.c
 
 ==============================================================================
 
-パッチ 8.2.0001 以降は |patches-after-8.2| にある。
+パッチ 8.2.0001 以降は |patches-after-8.2| で見つけることができる。
 
 
  vim:tw=78:ts=8:noet:ft=help:norl:
