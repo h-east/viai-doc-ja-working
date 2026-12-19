@@ -20,7 +20,6 @@ rm -f ${outf}.presort
 
 # 除外ファイル
 exclude_files_str='
-hebrew.txt
 todo.txt
 version5.txt
 version6.txt
