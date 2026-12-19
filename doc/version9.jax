@@ -6,107 +6,106 @@
 
 				*vim-9.0* *vim-9* *version-9.0* *version9.0*
 Vim 9 へようこそ! 前回のリリースから数年が経過した。
-多数のバグが修正され、多くの優れた機能が追加され、Vim9 script 構文が完成した!
-このファイルには Vim 8.2.0 以降のすべての新機能と既存の機能の変更点が記載され
-ている。Vim 8.2 までのパッチはここで見つかる: |vim-8.2|
+非常に多くのバグが修正され、多くの素晴らしい機能が追加され、Vim9 script 構文が
+登場した! このファイルには、Vim 8.2.0 以降のすべての新しい事項および既存の機能
+への変更が記されている。Vim 8.2 までのパッチはここにある: |vim-8.2|。
 
-このコマンドを使用して、あなたが使用している Vim プログラムの完全なバージョン
-と機能情報を見ることができる: >
+使用している Vim プログラムの完全なバージョンおよび機能の情報を見るには、この
+コマンドを使用する: >
 	:version
 
 新機能						|new-9|
    Vim script の拡張				|new-vim-script-9|
-   ポップアップメニュー内でのコマンドライン補完	|new-popup-compl|
-   カラースキームの更新				|new-colorschemes-9|
+   ポップアップメニューでのコマンドライン補完	|new-popup-compl|
+   更新されたカラースキーム			|new-colorschemes-9|
    さまざまな新しい項目				|new-items-9|
 
-非互換な変更					|incompatible-9|
+互換性のない変更				|incompatible-9|
 
-改善点						|improvements-9|
+改良点						|improvements-9|
 
 コンパイル時の変更				|compile-changes-9|
 
 パッチ						|patches-9|
 
 バージョン 9.1					|version-9.1|
-   変更点					|changed-9.1|
-   追加要素					|added-9.1|
+   変更						|changed-9.1|
+   追加						|added-9.1|
    パッチ					|patches-9.1|
 
 バージョン 9.2					|version-9.2|
-   変更点					|changed-9.2|
-   追加要素					|added-9.2|
+   変更						|changed-9.2|
+   追加						|added-9.2|
    パッチ					|patches-9.2|
 
 バージョン 9.3					|version-9.3|
-   変更点					|changed-9.3|
-   追加要素					|added-9.3|
+   変更						|changed-9.3|
+   追加						|added-9.3|
    パッチ					|patches-9.3|
 
 
-Vi と Vim 9.0 の違いの概要については |vi_diff.txt| を参照。
-Vim のバージョン間の違いについては |version4.txt|, |version5.txt|,
-|version6.txt|, |version7.txt|, |version8.txt| を参照。
+Vi と Vim 9.0 の相違点の概要については |vi_diff.txt| を参照。
+Vim のバージョン間の相違点については |version4.txt|、|version5.txt|、
+|version6.txt|、|version7.txt|、および |version8.txt| を参照。
 
-このサイトで(Martin Tournoijによる)最重要な変更の概要を見付けることができる:
+最も重要な変更の概要 (Martin Tournoij によれば) は、このサイトで見られる:
 https://www.arp242.net/vimlog/
 
 							*Sven-Guckes*
-Vim version 9.0 は、リリース準備中の2022年2月に亡くなられた Sven Guckes 氏に捧
-げる。Sven は長年にわたって Vim をサポートしてきた。彼は vim.org ドメインを登
-録し、最初の Vim の Web サイトを作成した。私たちは彼を忘れない!
+Vim バージョン 9.0 は、リリースの準備中だった 2022年2月に亡くなった Sven
+Guckes に捧げられる。Sven は Vim の長年の支持者だった。彼は vim.org ドメインを
+登録し、最初の Vim の Web サイトを作った。私たちは彼のことを忘れない!
 
 						 *Bram* *Moolenaar* *Bram-Moolenaar*
-Vim version 9.1 は、2023年8月3日に Vim のフルタイム開発に従事していたさなか他
-界した Bram Moolenaar に捧げられる。Vim プロジェクトは、30 年以上にわたって
-Vim とコミュニティをリードし、発展させてきた彼の情熱なくしては存在しなかっただ
-ろう。Bram はまた、ウガンダの子供たちを支援するための ICCF 財団にも情熱を注い
-でいた。もしあなたが Vim を楽しんで使っているのであれば、ぜひ寄付をご検討くだ
-さい! 彼の指導、情熱、リーダーシップが失われることを寂しく思う。
+Vim バージョン 9.1 は、2023年8月3日に、まだ Vim にフルタイムで取り組んでいる最
+中に亡くなった Bram Moolenaar に捧げられる。30 年以上にわたって Vim およびコ
+ミュニティを率い、発展させ続けた彼の情熱がなければ、Vim プロジェクトは存在しな
+かっただろう。Bram は、ウガンダの子どもたちを支援する彼の ICCF 財団にも情熱を
+注いでいた。Vim を使用するのを楽しんでいる場合、寄付を検討してほしい! 私たちは
+彼の指導、情熱、およびリーダーシップを惜しむだろう。
 
-訃報記事: https://github.com/vim/vim/discussions/12742
-別れを惜しむ: https://github.com/vim/vim/discussions/12737
+追悼記事: https://github.com/vim/vim/discussions/12742
+別れを告げる: https://github.com/vim/vim/discussions/12737
 
 ==============================================================================
-☆新機能							*new-9*
+☆新機能						*new-9*
 
-初めに、より興味深い新機能の概要を示す。包括的な一覧は下にある。
+まず、より興味深い新機能の概要。包括的な一覧は以下にある。
 
 
 Vim9 script ~
 							*new-vim-script-9*
-Vim script 言語は長年の間、後方互換性を保持しながら段階的に変更されてきた。
-初期の頃行われたいくつかの選択がより良い動作の妨げになった。
-同時に、Vim script は、使用されるプラグインが非常に多いため、以前よりも頻繁に
-使用されている。
+Vim script 言語は、後方互換性を保ちながら、長年にわたって少しずつ変更されてき
+た。初期に行われたいくつかの選択が、それをよりよく動作させる妨げになっていた。
+同時に、使用されているプラグインが非常に多いので、Vim script はずっと頻繁に使
+用されるようになっている。
 
-Vim9 script は他の言語に非常に似た構文を提供する。言い換えれば:
-"奇妙さが少ない"。コンパイル済み関数が導入されており、大幅な速度向上が期待でき
-る。実行速度は約 10 倍、あるいはそれ以上になることが期待できる。代償として、
-Vim9 script は後方互換性がない。しかし心配しないでほしい、旧来のスクリプトは引
-き続き使用できる。新しいスクリプト言語が追加されたが、旧来のスクリプトを置き換
-えるものではない。
+Vim9 script は、他の言語にずっと似た構文を提供する。言い換えれば:
+"奇妙さが少ない"。大幅な速度向上を可能にする、コンパイルされた関数が導入され
+た。約 10 倍、またはそれ以上の高速な実行が期待できる。支払う代償は、Vim9
+script が後方互換ではないことである。しかし心配はいらない。あなたの古いスクリ
+プトは引き続き使用できる。新しいスクリプト言語は追加されたものであり、旧来のス
+クリプトを置き換えるものではない。
 
-Vim9 script に関する情報は、|Vim9| ヘルプファイルにある。
+Vim9 script についての情報は |Vim9| ヘルプファイルにある。
 
 
-ポップアップメニュー内でのコマンドライン補完 ~
+ポップアップメニューでのコマンドライン補完 ~
 							*new-popup-compl*
-以前は、ステータスラインの上の 1 行のスペースを使用してマッチを表示する
-'wildmenu' オプションがあった。そこに収まるマッチはほんのわずかだった。
+以前は 'wildmenu' オプションがあり、これはステータスラインの上の 1 行の空間を
+使ってマッチを表示する。そこには少数のマッチしか収まらない。
 
-'wildoptions' を "pum" に設定することで、ポップアップメニューが使用できるよう
-になった。これにより、より多くのマッチを表示できる。これには、より多くの表示を
-再描画する必要があるが、コンピューターは十分に高速であるため、問題にはならな
-い。
+現在は、'wildoptions' を "pum" に設定することでポップアップメニューを使用でき
+る。これにより、ずっと多くのマッチを表示できる。これは画面のより多くの部分の再
+描画を必要とするが、コンピュータは十分に高速なので、それは問題ではない。
 
 
-カラースームの更新 ~
+更新されたカラースキーム ~
 							*new-colorschemes-9*
-https://github.com/vim/colorschemes のカラースキームが収録されている。これら
-は、多くの種類の端末で一貫して動作するように作られている。一般的には改善されて
-いるが、個人的な好みが多く含まれている。必要に応じて、いつでも古いバージョンを
-入手できる。こちらを参照:
+https://github.com/vim/colorschemes のカラースキームが取り込まれた。それらは多
+くの種類の端末で一貫して動作するように作られた。全般的には改善であるが、個人の
+好みが大きく関わる。古いバージョンのほうが好みの場合、いつでもそれを入手でき
+る。ここを見ること:
 https://github.com/vim/colorschemes/blob/master/legacy_colors/
 
 
@@ -115,383 +114,390 @@ https://github.com/vim/colorschemes/blob/master/legacy_colors/
 オプション: ~
 
 'autoshelldir'		シェルのカレントディレクトリにディレクトリを変更する
-'cdhome'		":cd" 時にホームディレクトリにディレクトリを変更する
-'cinscopedecls'		'cino-g' の対象として認識される単語
-'guiligatures'		GTK GUI: 変形に使える ASCII 文字
-'mousemoveevent'	<MouseMove> でマウスの移動を取り扱う
-'quickfixtextfunc'	quickfix ウィンドウのテキスト用関数
+'cdhome'		":cd" でホームディレクトリにディレクトリを変更する
+'cinscopedecls'		'cino-g' で認識される単語
+'guiligatures'		GTK GUI: 形状を形成できる ASCII 文字
+'mousemoveevent'	<MouseMove> でマウスの移動を報告する
+'quickfixtextfunc'	quickfix ウィンドウのテキストのための関数
 'spelloptions'		スペルチェックのオプション
-'thesaurusfunc'		同義語補完に使う関数
-'xtermcodes'		xterm から端末コードを要求
+'thesaurusfunc'		類語補完に使用される関数
+'xtermcodes'		xterm に端末コードを要求する
 
 
 Ex コマンド: ~
 
 |:abstract|		(将来の使用のために予約)
-|:argdedupe|		引数リストから重複を削除
-|:balt|			":badd" と同様だが代替ファイルを設定する
+|:argdedupe|		引数リストから重複を削除する
+|:balt|			":badd" と同様だが、オルタネートファイルも設定する
 |:class|		(将来の使用のために予約)
-|:def|			Vim9 のユーザー関数を定義する
-|:defcompile|		現在のスクリプト内の Vim9 のユーザー関数をコンパイルす
-			る
-|:disassemble|		Vim9 のユーザー関数を逆アセンブルする
-|:echoconsole|		:echomsg と同様だが、出力を stdout に行う
+|:def|			Vim9 ユーザー関数を定義する
+|:defcompile|		現在のスクリプトの Vim9 ユーザー関数をコンパイルする
+|:disassemble|		Vim9 ユーザー関数を逆アセンブルする
+|:echoconsole|		:echomsg と同様だが、stdout に書き込む
 |:endinterface|		(将来の使用のために予約)
 |:endclass|		(将来の使用のために予約)
-|:enddef|		:def で始まるユーザー関数の終了
+|:enddef|		:def で開始したユーザー関数の終わり
 |:endenum|		(将来の使用のために予約)
 |:enum|			(将来の使用のために予約)
-|:eval|			式の評価と結果の破棄
+|:eval|			式を評価し、結果を破棄する
 |:export|		Vim9: スクリプトから項目をエクスポートする
-|:final|		Vim9 で不変変数を宣言する
-|:import|		Vim9: 他のスクリプトから項目をインポートする
+|:final|		Vim9 で変更不可の変数を宣言する
+|:import|		Vim9: 別のスクリプトから項目をインポートする
 |:interface|		(将来の使用のために予約)
 |:static|		(将来の使用のために予約)
 |:type|			(将来の使用のために予約)
-|:var|			Vim9 で変数を宣言する
+|:var|			Vim9 での変数宣言
 |:vim9script|		Vim9 script ファイルであることを示す
 
 
 Ex コマンド修飾子: ~
 
-|:legacy|		以降のコマンドで旧来の script の文法を使用する
-|:vim9cmd|		以降のコマンドで Vim9 script の文法を使用する
+|:legacy|		後続のコマンドに旧来のスクリプト構文を使用させる
+|:vim9cmd|		後続のコマンドに Vim9 script 構文を使用させる
 
 
-新規および拡張された関数: ~
+新しい関数と拡張された関数: ~
 
-|assert_nobeep()|	コマンドがビープ音を鳴らさないことをテストする
-|autocmd_add()|		自動コマンドとグループのリストの追加
-|autocmd_delete()|	自動コマンドとグループのリストの削除
-|autocmd_get()|		自動コマンドリストを返す
-|blob2list()|		Blobから数値のリストを取得する
+|assert_nobeep()|	コマンドがビープを発生させないことをアサートする
+|autocmd_add()|		自動コマンドおよびグループのリストを追加する
+|autocmd_delete()|	自動コマンドおよびグループのリストを削除する
+|autocmd_get()|		自動コマンドのリストを返す
+|blob2list()|		blob から数値のリストを取得する
 |charclass()|		文字のクラス
-|charcol()|		カーソルかマークの文字カラム番号
-|charidx()|		文字列のあるバイトの文字インデックス
-|digraph_get()|		ダイグラフの取得
-|digraph_getlist()|	全ダイグラフの取得
-|digraph_set()|		ダイグラフの登録
-|digraph_setlist()|	複数ダイグラフの登録
-|echoraw()|		文字そのままでの出力
-|exists_compiled()|	exists() と同様だがコンパイル時にチェックする
-|extendnew()|		項目を追加した新しい辞書を作る
-|flatten()|		リストの平坦化
-|flattennew()|		平坦化したコピーのリスト
-|fullcommand()|		完全なコマンド名を取得
-|getcharpos()|		カーソル、マーク他の文字位置の取得
-|getcharstr()|		ユーザーから1文字を文字列として取得
-|getcmdcompltype()|	現在のコマンドラインの補完タイプを返す
-|getcmdscreenpos()|	現在のコマンドラインのカーソル位置を返す
-|getcursorcharpos()|	カーソル位置の文字の取得
-|getmarklist()|		グローバル/ローカルのマークのリスト
-|getreginfo()|		レジスタ情報の取得
-|gettext()|		翻訳メッセージの検索
-|hlget()|		highlight group の属性を取得
-|hlset()|		highlight group の属性を設定
-|isabsolutepath()|	絶対パスかをチェックする
-|list2blob()|		数値のリストからBlobを取得する
-|maplist()|		全マッピングについてそれぞれを辞書としたリストを返す
-|mapnew()|		変更した項目の新しいリストを作る
-|mapset()|		マッピングの復元
-|matchfuzzy()|		文字列のリストに文字列でファジーマッチ
-|matchfuzzypos()|	文字列のリストに文字列でファジーマッチ
-|menu_info()|		メニューの項目情報を取得
-|popup_list()|		全ポップアップウィンドウのIDのリストを取得
-|prompt_getprompt()|	バッファのプロンプトテキストを取得
-|prop_add_list()|	複数箇所へプロパティを付加
-|prop_find()|		プロパティの検索
-|readblob()|		ファイルをBlobに読み出し
-|readdirex()|		ディレクトリの情報のリストの取得
-|reduce()|		リストの値の畳み込み
-|searchcount()|		カーソルの前後のマッチ数取得
-|setcellwidths()|	文字のセル幅の上書き設定
-|setcharpos()|		カーソル、マークなどの位置を文字インデックスで設定
-|setcursorcharpos()|	カーソル位置を文字インデックスで設定
-|slice()|		リストのスライス取得
-|strcharlen()|		文字列の文字数
+|charcol()|		カーソルまたはマークの文字番号
+|charidx()|		文字列中のバイトの文字インデックス
+|digraph_get()|		ダイグラフを取得する
+|digraph_getlist()|	すべてのダイグラフを取得する
+|digraph_set()|		ダイグラフを登録する
+|digraph_setlist()|	複数のダイグラフを登録する
+|echoraw()|		文字をそのまま出力する
+|exists_compiled()|	exists() と同様だが、コンパイル時にチェックする
+|extendnew()|		新しい辞書を作り、項目を追加する
+|flatten()|		リストを平坦化する
+|flattennew()|		リストのコピーを平坦化する
+|fullcommand()|		完全なコマンド名を取得する
+|getcharpos()|		カーソル、マークなどの文字位置を取得する
+|getcharstr()|		ユーザーから文字を文字列として取得する
+|getcmdcompltype()|	現在のコマンドライン補完の種類を返す
+|getcmdscreenpos()|	コマンドライン内の現在のカーソル位置を返す
+|getcursorcharpos()|	カーソルの文字位置を取得する
+|getmarklist()|		グローバル/ローカルマークのリスト
+|getreginfo()|		レジスタについての情報を取得する
+|gettext()|		メッセージの翻訳を検索する
+|hlget()|		ハイライトグループの属性を取得する
+|hlset()|		ハイライトグループの属性を設定する
+|isabsolutepath()|	パスが絶対パスかどうかをチェックする
+|list2blob()|		数値のリストから blob を取得する
+|maplist()|		すべてのマッピングのリスト、それぞれに 1 つの辞書
+|mapnew()|		変更された項目を持つ新しいリストを作る
+|mapset()|		マッピングを復元する
+|matchfuzzy()|		文字列のリストの中で文字列をファジーマッチする
+|matchfuzzypos()|	文字列のリストの中で文字列をファジーマッチする
+|menu_info()|		メニュー項目についての情報を取得する
+|popup_list()|		すべてのポップアップウィンドウの ID のリストを取得する
+|prompt_getprompt()|	バッファの有効なプロンプトテキストを取得する
+|prop_add_list()|	複数の位置にプロパティを付加する
+|prop_find()|		プロパティを検索する
+|readblob()|		ファイルを Blob に読み込む
+|readdirex()|		ディレクトリ内のファイル情報のリストを取得する
+|reduce()|		リストを 1 つの値に縮約する
+|searchcount()|		カーソルの前/後ろのマッチの数を取得する
+|setcellwidths()|	文字のセル幅の上書きを設定する
+|setcharpos()|		カーソル、マークなどの文字位置を設定する
+|setcursorcharpos()|	カーソルの文字位置を設定する
+|slice()|		リストのスライスを取る
+|strcharlen()|		文字単位での文字列の長さ
 |terminalprops()|	端末のプロパティ
-|test_gui_event()|	テストのための GUI イベント生成
+|test_gui_event()|	テスト用の GUI イベントを生成する
 |test_null_function()|	null の Funcref を返す
-|test_srand_seed()|	srand() のシード値を設定
-|test_unknown()|	unknown型の値を返す
-|test_void()|		void型の値を返す
-|typename()|		変数の型名のテキスト
+|test_srand_seed()|	srand() のシード値を設定する
+|test_unknown()|	型が不明な値を返す
+|test_void()|		型が void の値を返す
+|typename()|		テキストとしての変数の型
 |virtcol2col()|		画面上の文字のバイトインデックス
-|win_gettype()|		ウィンドウの型を取得
-|win_move_separator()|	ウィンドウの垂直セパレータの移動
-|win_move_statusline()|	ウィンドウのステータス行の移動
-|windowsversion()|	MS-Windows のバージョン取得
+|win_gettype()|		ウィンドウの種類を取得する
+|win_move_separator()|	ウィンドウの垂直区切りを移動する
+|win_move_statusline()|	ウィンドウのステータスラインを移動する
+|windowsversion()|	MS-Windows のバージョンを取得する
 
 
 新しい Vim 変数: ~
 
 |v:numbermax|		数値の最大値
-|v:numbermin|		数値の最小値 (負数)
-|v:numbersize|		数値型のビット数
-|v:collate|		現在のロケート設定の照合順
-|v:exiting|		Vim の終了コード
-|v:colornames|		カラー名と16進文字列の割り当て辞書
+|v:numbermin|		数値の最小値 (負)
+|v:numbersize|		数値のビット数
+|v:collate|		照合順序の現在のロケール設定
+|v:exiting|		vim の終了コード
+|v:colornames|		色名を 16 進の色の文字列にマップする辞書
 |v:sizeofint|		int のバイト数
 |v:sizeoflong|		long のバイト数
-|v:sizeofpointer|	pointer のバイト数
-|v:maxcol|		最大行数
+|v:sizeofpointer|	ポインタのバイト数
+|v:maxcol|		行の長さの最大値
 
 
 新しい自動コマンドイベント: ~
 
-|CompleteDonePre|	挿入モード補完が完了して、情報がクリアされる前
+|CompleteDonePre|	挿入モード補完の完了後、情報をクリアする前
 |DirChangedPre|		作業ディレクトリが変更される前
-|InsertLeavePre|	挿入モードを離れる前
-|ModeChanged|		モード変更後
-|SigUSR1|		SIGUSR1 シグナルを検知した後
+|InsertLeavePre|	挿入モードを抜ける直前
+|ModeChanged|		モードを変更した後
+|SigUSR1|		SIGUSR1 シグナルが検出された後
 |WinClosed|		ウィンドウを閉じた後
-|WinScrolled|		スクロール後もしくはウィンドウのリサイズ後
-|VimSuspend|		Vim がサスペンドした時
-|VimResume|		Vim がサスペンド後の復帰時
+|WinScrolled|		ウィンドウをスクロールまたはサイズ変更した後
+|VimSuspend|		Vim をサスペンドする時
+|VimResume|		サスペンドされた後に Vim が再開される時
 
 
 新しい演算子: ~
 
 |>>|			ビット単位の右シフト
 |<<|			ビット単位の左シフト
-|??|			Falsy 演算子
+|??|			falsy 演算子
 
-新しい runtime ファイル: ~
+新しいランタイムファイル: ~
 
-ここにリストするには多すぎる。
+多すぎてここには列挙できない。
 
 ==============================================================================
-☆非互換な変更						*incompatible-9*
+☆互換性のない変更				*incompatible-9*
 
-ここにある唯一の変更は以前のリリースとは互換性がない:
+以前のリリースと互換性のない変更は 1 つだけである:
 
-- Lua の配列は今は 1 ベースである。以前は 0 ベースであった。
+- Lua の配列は 1 始まりになった。以前は 0 始まりだった。
 
-Note |Vim9| script を使用する時にはいくつかの動作が異なることに注意、
+Note |Vim9| script を使用する場合、いくつかのことが異なる動作をすることに注意。
 |vim9-differences| を参照。
 
 ==============================================================================
-☆改善点							*improvements-9*
+☆改良点						*improvements-9*
 
-Vim 8.2 から多数の小さくて便利な改善がなされた。ここに概要を示す。
+Vim 8.2 以降、さまざまな小さくて便利な改良が行われた。ここにその要約を示す。
 
-多くのメモリリーク、不正なメモリアクセスとクラッシュを修正。
-以下のパッチリストを参照: |bug-fixes-9|.
+多くのメモリリーク、不正なメモリアクセス、およびクラッシュが修正された。
+以下のパッチの一覧を参照: |bug-fixes-9|。
 
-文字列内の Vim の式を評価をサポート。|interpolated-string|
-heredoc内での Vim の式を評価をサポート。|:let-heredoc|
+文字列内での Vim の式の評価のサポート。|interpolated-string| heredoc 内での
+Vim の式の評価のサポート。|:let-heredoc|
 
 ファジーマッチのサポート:
-- リストされた文字列群の文字列で。|fuzzy-matching|
-- 'wildoptions' を使うことでコマンドラインの補完での補完サポート。
-- |:vimgrep| にて。
+- 文字列のリスト内の文字列。|fuzzy-matching|
+- 'wildoptions' を使用した、コマンドライン補完のための補完サポート。
+- |:vimgrep| 用。
 
-|Haiku| OS のサポート追加。
+|Haiku| OS のサポートが追加された。
 
-"lsp" チャネルモードでのシンプルな LSP サーバーの RPC 通信のサポート
-|language-server-protocol|。|channel| での Unix ドメインソケット利用のサポー
-ト。チャネルのアドレス(|channel-address|)での IPv6 サポート。
+LSP サーバーの RPC 通信を簡素化するための "lsp" チャネルモードのサポート
+|language-server-protocol|。|channel| で Unix ドメインソケットを使用するサポー
+ト。チャネルでの IPv6 サポート |channel-address|。
 
-現在のバッファの行からの source のサポート。|:source-range|
+カレントバッファから行を読み込むサポート。|:source-range|
 
-端末ウィンドウの改善:
-- 端末ウィンドウをポップアップで開くのをサポート。|popup-terminal|
-- 端末内の下線でカラー設定を受け付けるように。
-- 端末内でフォーカスイベントの検知(|FocusGained| および |FocusLost|)。
-- 端末内でのベルのサポート追加。('belloff')
-- 端末ウィンドウ内でのマウスでの左右スクロールのサポート。
+端末ウィンドウの改良:
+- ポップアップウィンドウで端末を開くサポート。|popup-terminal|
+- 端末で下線色の設定を可能にする。
+- 端末でフォーカスイベントを検出する (|FocusGained| および |FocusLost|)。
+- 端末ウィンドウにベルサポートを追加する。('belloff')
+- 端末ウィンドウでマウスによる左右スクロールをサポートする。
 
-Vim script のプロファイリングの停止: `:profile stop` およびレポートのファイル
-へのダンプ: `:profile dump` のサポート。|:profile|
+Vim script のプロファイリングを停止するサポート: `:profile stop`、およびレポー
+トをファイルにダンプするサポート: `:profile dump`。|:profile|
 
-補完の改善:
-- |:breakadd|, |:breakdel|, |:diffget|, |:diffput|, |:profile|, |:profdel|,
-  |:scriptnames| コマンドでの引数の補完をサポート。
-- 補完関数にて user_data で任意の Vim の型の使用をサポート(|complete-items|)。
-- 挿入モードの補完をテキスト変更なしでの停止(|i_CTRL-X_CTRL-Z|)。
-- コマンドライン引数を返す "cmdline" オプションを |getcompletion()| に追加。
+補完の改良:
+- |:breakadd|、|:breakdel|、|:diffget|、|:diffput|、|:profile|、|:profdel|、お
+  よび |:scriptnames| コマンドの引数補完のサポート。
+- 補完関数で user_data に任意の Vim の型を使用するサポート (|complete-items|)。
+- テキストを変更せずに挿入モード補完を停止する (|i_CTRL-X_CTRL-Z|)。
+- コマンドラインの引数を返すために |getcompletion()| に "cmdline" オプションを
+  追加する。
 
-'foldtext', 'completefunc', 'omnifunc', 'operatorfunc', 'thesaurusfunc',
-'quickfixtextfunc', 'tagfunc', 'imactivatefunc', 'imstatusfunc'、これらのオプ
-ションにて関数への参照、ラムダ関数、スクリプトローカル関数の設定をサポート。
+'foldtext'、'completefunc'、'omnifunc'、'operatorfunc'、'thesaurusfunc'、
+'quickfixtextfunc'、'tagfunc'、'imactivatefunc'、および 'imstatusfunc' オプショ
+ンに、関数参照またはラムダ関数またはスクリプトローカル関数を設定するサポート。
 
-'balloonexpr', 'charconvert' 'foldexpr', 'formatexpr', 'includeexpr',
-'printexpr', 'patchexpr', 'indentexpr', 'modelineexpr', 'diffexpr','printexpr'
-これらのオプションにてスクリプトローカル関数の直接設定をサポート。
+'balloonexpr'、'charconvert' 'foldexpr'、'formatexpr'、'includeexpr'、
+'printexpr'、'patchexpr'、'indentexpr'、'modelineexpr'、'diffexpr'、および
+'printexpr' オプションにスクリプトローカル関数を直接設定するサポート。
 
-'fillchars' の改善:
-- 折り畳みの開始部分、閉じた折り畳み表示、折り畳み分割表示についてマークとして
-  使用する文字について 'fillchars' 内の "foldopen", "foldclose", "foldsep" を
-  使用して反映させる設定のサポート。
-- 'fillchars' 内の "eob" を使用して行がないことを表す文字の設定のサポート。
-- 'fillchars' オプション内の "stl", "stlnc", "foldopen", "foldclose",
-  "foldsep" 項目についてマルチバイトの使用のサポート。
+'fillchars' の改良:
+- 'fillchars' の "foldopen"、"foldclose"、および "foldsep" をそれぞれ使用して、
+  折り畳みの始まりを示すのに使用される文字、閉じた折り畳みを表示する文字、およ
+  び折り畳み区切りを表示する文字を設定するサポート。
+- 'fillchars' の "eob" を使用して、存在しない行に表示される文字を設定するサポー
+  ト。
+- 'fillchars' オプションの "stl"、"stlnc"、"foldopen"、"foldclose"、および
+  "foldsep" 項目でマルチバイトの項目を使用するサポート。
 
-XChaCha20 暗号化メソッドのサポート。 'cryptmethod'
+XChaCha20 暗号化方式のサポート。'cryptmethod'
 
 スペルチェック:
-- 'spell' がオフでもカレントの単語を |z=| でスペルチェック。
-- 'spellsuggest' でのスペルサジェストの検索時間の制限として "timeout" を追加。
-- 'spelloptions' に "camel" を追加することでキャメルケースな(CamelCased)単語で
-  のスペルチェックのサポートを追加。
+- 'spell' がオフの場合でも、|z=| で現在の単語をスペルチェックする。
+- スペル修正候補の検索時間を制限するために 'spellsuggest' に "timeout" を追加
+  する。
+- 'spelloptions' に "camel" を追加することで、CamelCase の単語をスペルチェック
+  するサポートを追加する。
 
-|<Cmd>| と |<ScriptCmd>| を使用することで現在のモードを変更せずに map 内で Ex
-コマンドを実行するのをサポート。
+現在のモードを変更せずにマップ内で Ex コマンドを実行するサポート |<Cmd>| およ
+び |<ScriptCmd>|。
 
-|:cquit| にオプショナルなエラーコードを追加。
+|:cquit| に省略可能なエラーコードを追加する。
 
-'nrformats' に "unsigned" が設定されているときの符号無しな数値の評価。
+'nrformats' に "unsigned" が設定されている場合、数値を符号なしとして認識する。
 
-expand('<SID>') を使用してスクリプトIDを expand('<script>') を使用してスクリプ
-ト名を展開する。|expand()|
+expand('<SID>') を使用してスクリプト ID を、expand('<script>') を使用してスク
+リプト名を展開する。|expand()|
 
-|g<Tab>| を使用して最後にアクセスしたタブページへのジャンプと |:tabnext| およ
-びその他の内で最後にアクセスしたタブページのサポート。
+|g<Tab>| を使用して最後にアクセスしたタブページにジャンプし、|:tabnext| などで
+最後にアクセスしたタブページを使用するサポート。
 
-|:sort| および |sort()| を使ったロケール依存なソート。
+|:sort| および |sort()| を使用した、ロケールを考慮したソート。
 
-|:sleep!| 使用でのスリープ時のカーソル非表示。
+|:sleep!| を使用して、スリープ中にカーソルを隠す。
 
-'listchars' に "multispace" を追加し2以上のスペースがどこにあっても表示。
-'listchars' に "leadmultispace" を追加し2以上の行頭のスペースを表示。
-'listchars' に "lead" を追加し行頭のスペースに設定した文字を使用して表示。
-'listchars' で文字を指定するのに16進記法の使用をサポート(\x, \u, \U)。
+'listchars' に "multispace" を追加し、2 つ以上の空白を、それがどこに現れても表
+示する。'listchars' に "leadmultispace" を追加し、2 つ以上の行頭の空白を表示す
+る。'listchars' に "lead" を追加し、行頭の空白の表示に使用する文字を設定する。
+'listchars' で 16 進表記を使用して文字を指定するサポート (\x、\u、および \U)。
 
-'listchars', 'virtualedit', 'thesaurusfunc' オプションはグローバルローカルに
-なった。
+'listchars'、'virtualedit'、および 'thesaurusfunc' をグローバル/ローカルオプ
+ションにする。
 
-`:for` を使用した文字列のループ処理のサポート。
+`:for` を使用して文字列をループするサポート。
 
-'diffopt' 内に "followwrap" 設定時は diff ウィンドウで 'wrap' をリセットしな
-い。
+'diffopt' に "followwrap" が設定されている場合、diff ウィンドウの 'wrap' をリ
+セットしない。
 
-'statusline' の式がステータスラインフォーマットの文字列(%{% expr %})なら再評価
-を行うのをサポート。
+'statusline' の式をステータスライン書式文字列として再評価するサポート
+(%{% expr %})
 
-末尾空白を追加しないブロックモードで貼り付けをする |zp| および |zP| を追加。
-末尾空白なしのブロックモードでコピーする |zy| を追加。
+行末の空白を追加せずに矩形モードで貼り付ける |zp| および |zP| を追加する。矩形
+モードで行末の空白なしでヤンクする |zy| を追加する。
 
-ビジュアルモード内で削除テキストを無名レジスタに追加しないでテキストを貼り付け
-る 'P' コマンドをビジュアルモードに追加。|put-Visual-mode|
+削除されたテキストを無名レジスタにヤンクせずにビジュアルモードでテキストを貼り
+付けるための、ビジュアルモードの 'P' コマンドを追加する。|put-Visual-mode|
 
-現在カーソルがいる行を基準にマッチする \%.l, \%<.l, \%>.l アトムを追加。
+カーソルが現在ある行にマッチする \%.l、\%<.l、および \%>.l アトムを追加する。
 詳細は |/\%l| を参照。
 
-番号付きあるいは箇条書きのリストに追加分のインデントを追加する "list" を
-'breakindentopt' に追加。特定の桁のソフト折り返しでインデントする "column" を
-'breakindentopt' に追加。
+'breakindentopt' に "list" を追加し、番号付きまたは箇条書きのリストにマッチす
+る行に追加のインデントを加える。'breakindentopt' に "column" を追加し、ソフト
+ラップされた行を特定の桁でインデントする。
 
-'cursorline' において目印のハイライトを調整するデフォルトのハイライトグループ
-|hl-CursorLineSign| と |hl-CursorLineFold| を追加。
+'cursorline' の目印ハイライトを調整するための |hl-CursorLineSign| および
+|hl-CursorLineFold| デフォルトハイライトグループを追加する。
 
-現在の検索でマッチのデフォルトのハイライトグループ |hl-CurSearch| を追加。
+現在の検索マッチのための |hl-CurSearch| デフォルトハイライトグループを追加す
+る。
 
-Vim 起動時のログ取得のサポートを追加(|--log|)。
+Vim の起動時のログ記録のサポートを追加する (|--log|)。
 
-'quickfixtextfunc' を使用して quickfix バッファの内容のカスタマイズサポートを
-追加。|errorformat| にて "note" エラー種別(%t)をサポート。
-'errorformat' の使用で終端行番号(%e)と終端桁番号(%k)のパースサポートを追加。
+'quickfixtextfunc' を使用して quickfix バッファの内容をカスタマイズするサポー
+トを追加する。|errorformat| での "note" エラーの種類 (%t) のサポート。
+'errorformat' を使用して終了行番号 (%e) および終了桁番号 (%k) を解析するサポー
+トを追加する。
 
-|settagstack()| を使用してのタグのスタックの切り詰めをサポート。
+|settagstack()| を使用してタグスタックを切り詰めるサポート。
 
-! を設定した |:set| 利用時に各オプションを別の行に表示。
+|:set| で "!" が使用された場合、各オプションを別々の行に表示する。
 
-|CTRL-W| および |CTRL-U| でも挿入の先頭でバックスペースが使用できるよう
-'backspace' に "nostop" を追加。
+'backspace' に "nostop" を追加し、|CTRL-W| および |CTRL-U| でも挿入の開始位置
+を越えてバックスペースできるようにする。
 
-'fsync' が設定された場合にアンドゥファイルを同期。
+'fsync' が設定されている場合、undo ファイルを同期する。
 
-'sessionoptions' 内に "skiprtp" ありで使用すると、セッションファイルから
-'runtimepath' および 'packpath' オプションを除外するのをサポート。
+'sessionoptions' の "skiprtp" を使用して、セッションファイルから 'runtimepath'
+および 'packpath' オプションを除外するサポート。
 
-|getbufinfo()| を使用してバッファの行数(行カウント)の取得をサポート。
+|getbufinfo()| を使用してバッファの行の数 (行数) を取得するサポート。
 
-|filter()| および |map()| での blob と文字列型のサポート。
+blob および文字列型に対する |filter()| および |map()| のサポート。
 
-タグ種別でのマルチバイト文字利用のサポート。|tags-file-format|
+タグの種類にマルチバイト文字を使用するサポート。|tags-file-format|
 
-|exists()| を使用して関数名が有効かチェックするためのサポートを追加。
+|exists()| を使用して関数名が有効かどうかをチェックするサポートを追加する。
 
-xdiff を version 2.33 へ更新。ibvterm を revision 789 へ更新。
+xdiff をバージョン 2.33 に更新する。libvterm をリビジョン 789 に更新する。
 
-Python/Lua/Perl/Tcl/Ruby/MzScheme インターフェイスの heredoc で 'trim' をサポー
-ト。
+Python/Lua/Perl/Tcl/Ruby/MzScheme インターフェイスの heredoc での 'trim' のサ
+ポート。
 
-下線および波下線用の termcap のコード |t_AU| と |t_8u| を追加。フォーカスイベ
-ント検知の termcap のコード t_fd と t_fe を追加。
+下線および波線のための |t_AU| および |t_8u| termcap コードを追加する。フォーカ
+スイベントを検出するための t_fd および t_fe termcap コードを追加する。
 
-通常のコード同様のCプラグマのインデントのサポート。(|cino-P|)
+C の pragma を通常のコードのようにインデントするサポート。(|cino-P|)
 
-構文の折り畳みレベルの定義サポートの追加。(|:syn-foldlevel|)
+構文の折り畳みレベルを定義するサポートを追加する。(|:syn-foldlevel|)
 
-\<*xxx> を使って文字列内で文字の前に修飾子を追加することのサポートを追加。
+文字列中で \<*xxx> を使用して文字に修飾子を前置するサポートを追加する。
 (|expr-quote|)
 
-|trim()| 使用して文字列の開始もしくは終了の文字削除サポートの追加。
+|trim()| を使用して文字列の先頭または末尾の文字を削除するサポートを追加する。
 
-":verbose pwd" にてディレクトリのスコープ表示を行う。|:pwd-verbose|
+":verbose pwd" がディレクトリのスコープを表示するようにする。|:pwd-verbose|
 
-明確な8進数の記法として "0o" を追加。|scriptversion-4|
+8 進数を指定するための "0o" 表記を追加する。|scriptversion-4|
 
-"tcd -" および "lcd -" を使用してタブローカルおよびウィンドウローカルでの直前
-のディレクトリに変更するのをサポート。(|:tcd-| および |:lcd-|)
+"tcd -" および "lcd -" コマンドを使用して、前のタブローカルおよびウィンドウロー
+カルのディレクトリに変更するサポート。(|:tcd-| および |:lcd-|)
 
-|search()| の使用でスキップする式のサポートを追加。
+|search()| を使用して式をスキップするサポートを追加する。
 
-関数 |readdir()| および 関数 |readdirex()| で大文字小文字でのソートしたディレ
-クトリ内容を返すサポートを追加。
+|readdir()| および |readdirex()| 関数が返すディレクトリの内容を、大文字小文字
+に従ってソートするサポートを追加する。
 
-レジスタが行継続な内容での実行(|:@|)のサポート追加。
+行継続を含むレジスタを実行する (|:@|) サポートを追加する。
 
 Lua サポート:
-- Lua から Vim の関数の呼び出し(vim.call() および vim.fn())。
-- Lua 関数およびクロージャを Vim の関数への参照に変換し Vim script からアクセ
-  スできるように(|lua-funcref|)。
-- 非後方互換性: Lua の配列を1ベースに。
-- Vim のリストで関数 table.insert() と関数 table.remove() の使用サポートを追
-  加。
-- vim.command() の使用で複数の Ex モードコマンドの実行をサポート。
-- vim.lua_version での Lua バージョン取得の追加。
-- Lua から Vim の名前空間辞書へのアクセスのサポート追加(|lua-vim-variables|)。
+- Lua から Vim 関数を呼び出す (vim.call() および vim.fn())。
+- Lua 関数およびクロージャを Vim の funcref に変換し、Vim script 内でアクセス
+  できるようにする (|lua-funcref|)。
+- 後方互換ではない: Lua の配列を 1 始まりにする。
+- Vim のリストで table.insert() および table.remove() 関数を使用するサポートを
+  追加する。
+- vim.command() を使用して複数の Ex モードコマンドを実行するサポート。
+- Lua のバージョンを取得するための vim.lua_version を追加する。
+- Lua から Vim の名前空間辞書にアクセスするサポートを追加する
+  (|lua-vim-variables|)。
 
-Unicode release 13 から新しい UTF-8 文字のサポート。
+Unicode リリース 13 の新しい UTF-8 文字のサポート。
 
-|:command| あるいは |:autocmd| での定義時にコマンドブロック(|:command-repl|)の
-使用サポート。
+|:command| または |:autocmd| を定義する時に、コマンドブロック (|:command-repl|)
+を使用するサポート。
 
-|:z!| を使用して、Vim カレントウィンドウの高さの代わりに画面の高さ使用のサポー
+カレントウィンドウの高さの代わりに Vim の表示の高さを使用する |:z!| を使用する
+サポート。
+
+":delcommand -buffer {cmd}" を使用してバッファローカルコマンドを削除するサポー
 ト。
 
-":delcommand -buffer {cmd}" を使用してバッファローカルなコマンドの削除をサポー
-ト。
+文の後ろの // コメントを整形する時に、行コメントの開始位置を見つけ、コメント
+リーダーを挿入し、コメントを適切にインデントする (|fo-/|)。
 
-文の後ろにある // コメントのフォーマット時、行コメントの開始を検索して、コメン
-ト開始文字列を挿入しコメントとしてインデントを行う(|fo-/|)。
+目印が置かれた行の行番号に別のハイライトグループを使用するための "numhl" 引数
+を `:sign define` に追加する。|:sign-define|
 
-目印がされた行の行番号でハイライトグループを分離するのに使用する
-`:sign define` の引数 "numhl" を追加。
-
-$SHELL が "nologin" か "false" で終わる場合、Vim を制限モードで開始する。
+$SHELL が "nologin" または "false" で終わる場合、制限モードで Vim を開始する。
 
 TermDebug の拡張:
-- 逆アセンブルコードを分割ウィンドウで表示するのをサポート。
+- 逆アセンブルされたコードを別のウィンドウに表示するサポート。
 - GDB の until コマンドのサポート。
-- 目印で分割したグループの使用。
+- 目印に別のグループを使用する。
 
-xxd: 10進数でのオフセット表示(-d)のサポート。
+xxd: オフセットを 10 進数として表示するサポート (-d)。
 
-C オムニ補完プラグイン(|ft-c-omni|)の、ファイルタイプ検知スクリプト(ft.vim)と
-構文メニュー生成スクリプト(makemenu.vim)が Vim9 script を使用して書き直された。
+C のオムニ補完プラグイン (|ft-c-omni|)、ファイルタイプ検出スクリプト (ft.vim)、
+および構文メニュー生成スクリプト (makemenu.vim) が Vim9 script の構文を使用し
+て書き直された。
 
-Vim の機能を検証する多数のテストが追加された。多くの旧来スタイルのテストは新し
-いスタイルの関数 assert_* を使用する新しいテストに変換された。
+Vim の機能を検証するために多数のテストが追加された。古いスタイルのテストのほと
+んどは、新しいスタイルの assert_* 関数を使用した新しいスタイルのテストに変換さ
+れた。
 
-多数の Coverity の静的解析のワーニングを修正。
+Coverity の多くの静的解析の警告が修正された。
 
 ==============================================================================
 ☆コンパイル時の変更					*compile-changes-9*
 
-すべてのビルドで以下の機能が有効になった:
+以下の機能は、現在すべてのビルドで有効になっている:
   |+cindent|
   |+jumplist|
   |+lispindent|
@@ -500,31 +506,29 @@ Vim の機能を検証する多数のテストが追加された。多くの旧�
   |+tag_binary|
   |+title|
 
-以下の機能は削除された。これらは廃れたか動作しないため:
-  - Athena および neXTaw GUI のサポート (代わりに Motif を使用する)
-  - EBCDIC サポート
+以下の機能は削除された。それらは廃止されたか、または正しく動作しなかった:
+  - Athena および neXTaw GUI のサポート (代わりに Motif を使用)
+  - EBCDIC のサポート
   - Atari MiNT および BeOS
-  - Mac Carbon GUI (代わりに MacVim を使用する)
+  - Mac Carbon GUI (代わりに MacVim を使用)
 
 rgb.txt ファイルは含まれなくなった。代わりに colors/lists/default.vim を使用す
-る。
+ること。
 
-いくつかの巨大なソースファイルは分割され、主にコードカバレッジ情報の検査をする
-のが容易になった。ソースファイルはメンテナンス性のためのリファクタリングもおこ
-なわれた。
+主にコードカバレッジ情報を調べやすくするために、いくつかの大きなソースファイル
+が分割された。ソースファイルは保守性のためにリファクタリングもされた。
 
-MS-Windows で Mingw64 clang コンパイラでの Vim のビルドがサポートされた。
+MS-Windows で Mingw64 clang コンパイラを使用して Vim をビルドするサポート。
 
-Python 3.10, Lua 5.4.4, Perl 5.34, Ruby 3.1.0 と合せた Vim のビルドがサポート
-された。
+Python 3.10、Lua 5.4.4、Perl 5.34、および Ruby 3.1.0 を使用して Vim をビルドす
+るサポート。
 
 ==============================================================================
 ☆パッチ					*patches-9* *bug-fixes-9*
 						*patches-after-8.2*
 
-8.2.0 以降に取り込まれたパッチのリストである。これはすべての新機能を含んでいる
-が、ランタイムファイルの変更 (シンタックス、インデント、ヘルプなど) は含んでい
-ない。
+8.2.0 以降に取り込まれたパッチの一覧。これはすべての新機能を含むが、ランタイム
+ファイルの変更 (構文、インデント、ヘルプ、など) は含まない
 
 Patch 8.2.0001
 Problem:    #endif comments do not reflect corresponding #ifdef.
@@ -31687,204 +31691,201 @@ Files:      runtime/makemenu.vim
 ==============================================================================
 ☆バージョン 9.1			*version-9.1* *version9.1* *vim-9.1*
 
-このセクションでは、バージョン 9.0 と 9.1 の間の改善点について説明する。
-リリース 9.1 は Vim の慈悲深い終身独裁者 |Bram-Moolenaar| 氏に捧げられる。
+この節は、バージョン 9.0 と 9.1 の間に行われた改良についてである。
+リリース 9.1 は、Vim の慈悲深い終身独裁者 |Bram-Moolenaar| に捧げられる。
 
-このリリースでは何百ものバグが修正され、いくつかの新機能が追加され、多くの細か
-い改良が加えられている。
+このリリースには数百のバグ修正があり、いくつかの新機能があり、多くの小さな改良
+がある。
 
 Vim9 クラス ~
 -----------
-Vim9 script のクラスとオブジェクトのサポートが追加された。これについては
-|vim9-class| で説明されている。次の機能がサポートされている。
-    - クラスの定義とオブジェクトのインスタンス化
+Vim9 script でのクラスおよびオブジェクトのサポートが追加された。これは
+|vim9-class| で説明されている。以下の機能がサポートされている:
+    - クラスの定義およびオブジェクトのインスタンス化
     - 複数のコンストラクタ
-    - クラス変数とメソッド
-    - オブジェクト変数とメソッド
-    - 変数とメソッドに対する public および protected アクセス
-    - 定数および最終オブジェクト/クラス変数
+    - クラス変数およびメソッド
+    - オブジェクト変数およびメソッド
+    - 変数およびメソッドに対する public および protected アクセス
+    - 定数および final のオブジェクト/クラス変数
     - クラスの拡張 (単一継承)
     - インターフェイス
     - 抽象クラス
     - クラスのエクスポート
 
-既存の型の型エイリアスを作成するサポートが追加された。
+既存の型に対する型エイリアスを作成するサポートが追加された。
 
 仮想テキスト ~
 ------------
-|virtual-text| の追加のサポートがバッファに追加された。これは言語サーバー機
-能 (インレイヒントなど) に役立つ。
+バッファに |virtual-text| を追加するサポートが追加された。これは言語サーバーの
+機能 (例: インレイヒント) に役立つ
 
 スムーズスクロール ~
 ------------------
-ファイル行の代わりにスクリーン行を使用したテキストのスクロールのサポートが追加
-された。'smoothscroll' オプションを参照。
+ファイル行の代わりに画面行を使用してテキストをスクロールするサポートが追加され
+た。'smoothscroll' オプションを参照。
 
-EditorConfig (|editorconfig-install|) プラグインと JSON フォーマット
-(|ft-json-plugin|) プラグインが含まれた。
+EditorConfig (|editorconfig-install|) および JSON 整形 (|ft-json-plugin|) のプ
+ラグインが含まれている。
 
 OpenVMS x86_64 プラットフォームへの移植: http://www.polarhome.com/vim/
 
 						*new-other-9.1*
-その他の改良点 ~
---------------
-- 下波線 (|t_Ce|)、二重下線 (|t_Us|)、点線下線 (|t_ds|)、破線下線 (|t_Ds|) の
-  termcap エントリとハイライトモード (|highlight-term|) のサポート。
-- 'fillchars' オプションはグローバルローカルオプションになり、ウィンドウの最後
-  の行に使用される文字を指定できるようになった。
-- |:vertical| および |:horizontal| 修飾子を ":wincmd =" コマンドと共に使用する
-  と、ウィンドウを垂直方向または水平方向に均等化できる。
-- 関数が終了するまで関数の実行を延期する |:defer| コマンド。
-- マウスの中ボタンを使用してタブページを閉じるためのサポート。
-- MacOS でのサウンドのサポート。
-- |prop_remove()| 関数で複数のテキストプロパティを削除できるようになった。
-- |items()| 関数はリストまたは文字列引数をサポートするようになった。
-- |repeat()| 関数は blob のリピートをサポートするようになった。
-- |:runtime| のコマンドのコマンドライン補完サポート。
+その他の改良 ~
+------------
+- 波線の下線 (|t_Ce|)、二重下線 (|t_Us|)、点線の下線 (|t_ds|)、および破線の下
+  線 (|t_Ds|) の termcap エントリおよびハイライトモード (|highlight-term|) の
+  サポート。
+- 'fillchars' オプションが global-local オプションになり、ウィンドウの最終行に
+  使用される文字を指定できるようになった。
+- |:vertical| および |:horizontal| 修飾子を ":wincmd =" コマンドと共に使用し
+  て、ウィンドウを垂直または水平に均等化できる。
+- 関数の実行を関数の終わりまで遅延する |:defer| コマンド。
+- マウスの中ボタンを使用してタブページを閉じるサポート。
+- MacOS でのサウンドサポート。
+- |prop_remove()| 関数が複数のテキストプロパティを削除できるようになった。
+- |items()| 関数がリストまたは文字列の引数をサポートするようになった。
+- |repeat()| 関数が Blob の繰り返しをサポートするようになった。
+- |:runtime| コマンドのコマンドライン補完サポート。
 - |getcompletion()| を使用したカスタム補完のサポート。
-- オプション値のコマンドライン補完のサポート。
+- オプション値のコマンドライン補完サポート。
 - 'statusline' での複数の "%=" 項目のサポート。
 - PmenuKind、PmenuKindSel、PmenuExtra、および PmenuExtraSel ハイライトグループ
   のサポート。
-- テキストのプロパティは 'cursorline' のハイライトをオーバーライドできる。
-- ポップアップウィンドウ |:echowindow| でのメッセージのエコーのサポート。
-- ウィンドウ 'splitkeep' を分割するときのスクロール動作を制御する。
+- テキストプロパティが 'cursorline' ハイライトを上書きできる。
+- ポップアップウィンドウでメッセージをエコーするサポート |:echowindow|。
+- ウィンドウを分割する時のスクロールの振る舞いを制御する 'splitkeep'。
 - MS-Windows コンソールでのマウススクロールのサポート。
-- 異なるキーボードプロトコル 'keyprotocol' の使用のサポート (xterm
-  |modifyOtherKeys| および Kitty ターミナルプロトコル (CSI u) のサポート)。
+- 異なるキーボードプロトコルを使用するサポート 'keyprotocol' (xterm
+  |modifyOtherKeys| および Kitty 端末プロトコル (CSI u) のサポート)。
 - UTF-16 文字列インデックスのサポート。
-
-- Quickfix リストの項目には、カスタムユーザーデータを関連付けることができる。
-- |reverse()| は文字列の反転をサポートする。
-- 'switchbuf' はより多くのコマンドで使用される。
-- |undotree()| は任意のバッファで使用できる。
-- |printf()| は位置引数をサポートする。
-- |col()|, |charcol()| および |virtcol()| はさまざまなウィンドウで使用できる。
-- Python3 stable ABI (|python-stable|) のサポート。
+- quickfix リストの項目は、関連付けられたカスタムユーザーデータを持つことがで
+  きる。
+- |reverse()| が文字列の反転をサポートする。
+- 'switchbuf' がより多くのコマンドで使用される。
+- |undotree()| を任意のバッファで使用できる。
+- |printf()| が位置指定引数をサポートする。
+- |col()|、|charcol()|、および |virtcol()| を異なるウィンドウで使用できる。
+- Python3 安定 ABI のサポート (|python-stable|)。
 - |jumplist| をスタックのように使用する 'jumpoptions'。
 - Linux での拡張属性の書き込みのサポート (|xattr|)。
-- 'errorformat' はバッファ番号 ("%b") の解析をサポートする。
-- Python 3.12 を使用した Python インターフェイスの構築のサポート。
-- |matchaddpos()| は 8 ポジションに制限されなくなった。
-- |readblob()| はファイルの一部を読み取ることができる。
-- 'shortmess' を使用すると、"scanning" メッセージを抑制できる。
-- 'cryptmethod' に XChaCha20v2 暗号化方式「cryptmethod」を追加。
-- 構文ファイルのテストのサポートを追加する。
-- globstar 設定を使用した bash でのファイル名展開に "**" をサポートした。
-- 4' を使った 4 重プライムのダイグラフを追加する。
-- Windows での高 dpi サポートの向上。
+- 'errorformat' がバッファ番号 ("%b") の解析をサポートする。
+- Python 3.12 を使用した python インターフェイスのビルドのサポート。
+- |matchaddpos()| が 8 個の位置に制限されなくなった。
+- |readblob()| はファイルの一部を読み込むことができる。
+- 'shortmess' で "scanning" メッセージを抑制できる。
+- XChaCha20v2 暗号化方式 'cryptmethod' を追加。
+- 構文ファイルのテストのサポートを追加。
+- globstar 設定を使用した bash でのファイル名展開での "**" のサポート。
+- 4' を使用する四重プライムのダイグラフを追加。
+- Windows でのより良い高 dpi サポート。
 - 安全でないメモリアクセス、メモリリーク、バッファオーバーフロー、および潜在的
-  なクラッシュに対するさまざまな修正。
-- Termdebug: 変数ウィンドウ (|termdebug_variables_window|) のサポート、スタッ
-  クフレームの上下の移動 (|termdebug-frames|)、および一時的なブレークポイント
-  の設定 (|:Tbreak|)。
-- xxd: 16進ダンプ出力でのカラーの使用サポート (xxd -R)。
-- xxd: ビットダンプを反転する (xxd -r)。
-- xxd: C インクルード出力で使用される変数名をカスタマイズする (xxd -n)。
+  なクラッシュに対する様々な修正。
+- Termdebug: 変数ウィンドウ (|termdebug_variables_window|)、スタックフレームの
+  上下移動 (|termdebug-frames|)、および一時ブレークポイントの設定 (|:Tbreak|)
+  のサポート。
+- xxd: 16 進ダンプ出力で色を使用するサポート (xxd -R)。
+- xxd: ビットダンプの逆変換 (xxd -r)。
+- xxd: C インクルード出力で使用される変数名のカスタマイズ (xxd -n)。
 
 							*changed-9.1*
-変更点 ~
-------
-- |++builtin_terms|, |+cmdline_info|, |+cmdwin|, |+file_in_path|, |+float|,
-  |+path_extra|, |+textobjects|, |+wildignore| の機能と |+wildmenu| すべてのビ
-  ルドで利用可能。
-- Windows-XP のサポートは終了 (v9.0.0496 以降)
-- VisVim のサポートは削除。
-- "small" および "big" ビルドは削除され、"tiny" と "huge" ビルドが優先される。
-- ":verbose map" でマッピングをリストする時に、検出された 'keyprotocol' に言及
-  する。
-- オプションの Content-Type ヘッダーが LSP メッセージから削除される。
-- |charidx()| はインデックスが最後のバイトインデックスより 1 大きい場合、文字
+変更 ~
+----
+- 機能 |++builtin_terms|、|+cmdline_info|、|+cmdwin|、|+file_in_path|、
+  |+float|、|+path_extra|、|+textobjects|、|+wildignore|、および |+wildmenu|
+  は全てのビルドで使用可能である。
+- Windows-XP のサポートは打ち切られた (v9.0.0496 以降)
+- VisVim のサポートは削除された。
+- "tiny" および "huge" ビルドを優先して、"small" および "big" ビルドは打ち切ら
+  れた。
+- マッピングを一覧表示する時、":verbose map" で、検出された 'keyprotocol' に言
+  及する。
+- 省略可能な Content-Type ヘッダーは LSP メッセージから削除された。
+- インデックスが最後のバイトインデックスより 1 大きい場合、|charidx()| は文字
   長を返す。
-- Ctrl-Q は、置換モードでは Ctrl-V と同様に機能する。
-- |popup_filter_menu()| が wrap するようになった。
-- |popup_create()| はエラー時に中止されるようになった。
-- |g<End>| は最後の非空白文字にジャンプする。
-- ハイライトグループ名でドットとハイフンがサポートされた。
-- |executable()| は MS-Windows 上のシンボリックリンクを解決する。
-- Ruby 1.8 のサポートは終了。
+- 置換モードで Ctrl-Q が Ctrl-V のように動作する。
+- |popup_filter_menu()| がラップアラウンドするようになった。
+- |popup_create()| がエラー時に中断するようになった。
+- |g<End>| が最後の非空白文字にジャンプするようになった。
+- ハイライトグループ名でドットおよびハイフンがサポートされる。
+- MS-Windows で |executable()| がシンボリックリンクを解決する。
+- Ruby 1.8 のサポートは打ち切られた。
 - 'ttyfast' は常に設定される。
-- |virtcol2col()| はマルチバイト文字の最初のバイトを返す。
-- |i_CTRL-O| は選択モードをリセットする。
-- |mode()| はさらに多くのサブモードを返す。
-- ビジュアル領域で CTRL-C を押した r は、一貫して CTRL-C の使用を置き換える。
-- matchparen プラグインは、ハードコードされた match id 3 を使用しなくなった。
-- ステータスラインは、ハードコードされた値 "^" と "=" を使用しなくなった。
-  ステータスラインのハイライトグループがクリアされる。
+- |virtcol2col()| がマルチバイト文字の最初のバイトを返す。
+- |i_CTRL-O| が選択モードをリセットする。
+- |mode()| がより多くのサブモードを返す。
+- ビジュアル領域での CTRL-C を伴う r は、一貫して CTRL-C を使用して置換する。
+- matchparen プラグインは、ハードコードされたマッチ ID 3 を使用しなくなった。
 - ステータスラインのハイライトグループがクリアされている場合、ステータスライン
-  ではハードコードされた値 "^" および "=" が使用されなくなった。
-- 'maxfuncdepth' 設定は、最大コールバック深さにも使用される。
+  はハードコードされた値 "^" および "=" を使用しなくなった。
+- 'maxfuncdepth' の設定は、コールバックの最大深さにも使用される。
 - autoconf 2.71 に移行。
-- C99 機能の使用を開始する (for ループで変数を宣言)。
+- C99 機能の使用を開始 (for ループ内での変数の宣言)。
 
 						*added-9.1*
-追加要素 ~
---------
+追加 ~
+----
 
-様々なシンタックス、インデント、その他のプラグインが追加された。
+様々な構文、インデント、およびその他のプラグインが追加された。
 
 関数: ~
 
-|err_teapot()|		エラー 418 または 503 を発生させる
-|getbufoneline()|	指定されたバッファから単一行を取得
-|getcellwidths()|	オーバーライドした文字セル幅を取得
-|getmouseshape()|	現在のマウス形状名を取得
-|getscriptinfo()|	読み込まれた Vim script のリストを取得
-|indexof()|		真の式のリストまたは Blob 内のインデックス
-|instanceof()|		変数が指定されたクラスのインスタンスかチェックする
+|err_teapot()|		エラー 418 または 503 を生成する
+|getbufoneline()|	指定されたバッファから 1 行を取得する
+|getcellwidths()|	文字セル幅の上書き設定を取得する
+|getmouseshape()|	現在のマウス形状の名前を取得する
+|getscriptinfo()|	読み込まれた Vim script のリストを取得する
+|indexof()|		リストまたは Blob 内で式が真になるインデックス
+|instanceof()|		変数が指定されたクラスのインスタンスかどうかを調べる
 |keytrans()|		内部キーコードを |:map| で使用できるように変換する
-|popup_findecho()|	|:echowindow| で使われるポップアップのウィンドウIDを取
-			得する
-|setcmdline()|		カレントコマンドラインを設定する
-|strutf16len()|		文字列の UTF-16 コード単位数
+|popup_findecho()|	|:echowindow| で使用されるポップアップのウィンドウ ID を取得する
+|setcmdline()|		現在のコマンドラインを設定する
+|strutf16len()|		文字列内の UTF-16 コード単位の数
 |swapfilelist()|	'directory' 内に存在するスワップファイルのリスト
-|test_mswin_event()|	テスト用に MS-Windows のイベントを生成する
-|utf16idx()|		文字列の UTF-16 バイトインデックス
+|test_mswin_event()|	テスト用に MS-Windows イベントを生成する
+|utf16idx()|		文字列内のバイトの UTF-16 インデックス
 
 
 自動コマンド: ~
 
-|TextChangedT|		端末モードでテキストに変更を加えた後
-|WinResized|		カレントタブページ内のウィンドウがリサイズされた後
+|TextChangedT|		端末モードでテキストに変更が加えられた後
+|WinResized|		現在のタブページ内のウィンドウのサイズが変更された後
 
 
 コマンド: ~
 
 |:abstract|		Vim9 抽象クラスを宣言する
-|:class|		クラス宣言の始まり
-|:defer|		現在の関数が終了したら関数を呼び出す
-|:echowindow|		:echomsg と同じ。但し、ポップアップウィンドウを使う
-|:endinterface|		インターフェイス宣言の終わり
-|:endclass|		クラス宣言の終わり
-|:horizontal|		以下のウィンドウコマンドは水平方向に作用する
-|:interface|		インターフェイス宣言の始まり
-|:public|		クラスまたはオブジェクトのメンバの接頭辞
-|:static|		クラスメンバまたは関数の接頭辞
-|:this|			オブジェクトメンバの接頭辞
-|:type|			型エイリアスを生成する
+|:class|		クラス宣言の開始
+|:defer|		現在の関数が終了した時に関数を呼び出す
+|:echowindow|		:echomsg と同じだが、ポップアップウィンドウを使用する
+|:endinterface|		インターフェイス宣言の終了
+|:endclass|		クラス宣言の終了
+|:horizontal|		後続のウィンドウコマンドが水平に動作する
+|:interface|		インターフェイス宣言の開始
+|:public|		クラスまたはオブジェクトのメンバーのプリフィックス
+|:static|		クラスメンバーまたは関数のプリフィックス
+|:this|			オブジェクトメンバーのプリフィックス
+|:type|			型エイリアスを作成する
 
 
 オプション: ~
 
-'endoffile'		ファイルの最後に CTRL-Z を書き込む
+'endoffile'		ファイルの末尾に CTRL-Z を書き込む
 'jumpoptions'		ジャンプの方法を指定する
-'keyprotocol'		どの端末でどのキーボードプロトコルを使うか
-'lispoptions'		Lisp のインデント方法を変更する
-'showcmdloc'		(部分) コマンドを表示する場所
-'smoothscroll'		'wrap' が設定されている場合、スクリーン行単位でスクロー
-			ルする
-'splitkeep'		ウィンドウ分割時のスクロール動作を決定する
+'keyprotocol'		どの端末にどのキーボードプロトコルを使用するか
+'lispoptions'		Lisp のインデントの方法を変更する
+'showcmdloc'		(部分的な) コマンドを表示する場所
+'smoothscroll'		'wrap' が設定されている時に画面行単位でスクロールする
+'splitkeep'		分割ウィンドウのスクロールの振る舞いを決定する
 
 ==============================================================================
 ☆パッチ					*patches-9.1* *bug-fixes-9.1*
 						*patches-after-9.0*
 
-9.0.0 以降に取り込まれたパッチのリストである。これはすべての新機能を含んでいる
-が、ランタイムファイルの変更 (シンタックス、インデント、ファイルタイププラグイ
-ン、ドキュメントなど) は含んでいない。
+9.0.0 以降に取り込まれたパッチの一覧。これはすべての新機能を含むが、ランタイム
+ファイルの変更 (構文、インデント、ftplugin、ドキュメント、など) は含まない
 
-Note: 作成者と変更されたファイルのリストは省略され、各コミットの `git log` を
-通じてのみ表示される。
+Note: authorship and the list of changed files is left out and only visible
+through `git log` for each commit.
 
 Patch 9.0.0001
 Problem:    Travis CI is no longer used.
@@ -41543,419 +41544,410 @@ Solution:   re-generate them
 ==============================================================================
 ☆バージョン 9.2			*version-9.2* *version9.2* *vim-9.2*
 
-このセクションでは、バージョン 9.1 と 9.2 の間の改善点について説明している。
+この節は、バージョン 9.1 と 9.2 の間に行われた改良についてである。
 
 Vim9 script ~
 -----------
-vim9 オブジェクトによる内部組み込み関数のサポートを追加。
-|builtin-object-methods| を参照。
+vim9 オブジェクトでの内部組み込み関数のサポートを追加。
+|builtin-object-methods| を参照
 
 Vim9 script の列挙型サポート |:enum|
 
-Vim9 script のジェネリック関数のサポート |generic-functions|
+Vim9 script のジェネリック関数サポート |generic-functions|
 
-protected _new() メソッドのサポート
+protected な _new() メソッドのサポート
 
-|:defcompile| を使用した Vim9 クラスのすべてのメソッドのコンパイルのサポート。
+|:defcompile| を使用した、Vim9 クラス内の全てのメソッドのコンパイルのサポート。
 
-変数データ型として object<{type}> のサポートを追加 |vim9-types|
+変数のデータ型として object<{type}> のサポートを追加 |vim9-types|
 
 Vim script および Vim9 script での |Tuple| データ型のサポート。
 
-差分モード~
------------
-'diffopt' 設定に "linematch" アルゴリズムを含める。これにより、類似の行のバッ
-ファ間の変更が揃えられ、Vim での diff のハイライトが改善される
+差分モード ~
+----------
+'diffopt' 設定用の "linematch" アルゴリズムを含める。これはバッファ間の変更を
+類似した行に揃え、Vim での差分ハイライトを改善する
 
-行内の変更の差分ハイライトを改善する。'diffopt' 設定の "inline" サブオプション
-値を使用して構成可能で、"inline:simple" がデフォルトの "diffopt" 値に追加され
-る (ただし、これは差分モードの動作を変更しない)。
+行内の変更に対する差分ハイライトを改善。'diffopt' 設定の "inline" サブオプショ
+ン値を使用して設定可能で、"inline:simple" がデフォルトの "diffopt" 値に追加さ
+れている (ただし、これは差分モードの動作を変えない)。
 
-'diffanchors' オプションは、バッファ内のアドレスをコンマ区切りで指定する。これ
-らのアドレスは、バッファセクションを分割し、個別に差分をとるためのアンカーポイ
-ントとして機能し、差分のアライメントを改善する。このオプションは、'diffopt' に
-"anchor" が含まれており、かつ、指定されたアドレスがすべてのバッファで解決され
-る場合にのみ使用される。そうでない場合、アンカーは無視される。
+'diffanchors' オプションは、バッファのセクションを分割して独立に diff を取るた
+めのアンカーポイントとして機能する、バッファ内のアドレスのコンマ区切りリストを
+指定し、diff の位置合わせを改善する。これは 'diffopt' が "anchor" を含む場合に
+のみ使用され、指定された全てのアドレスは全てのバッファで解決できなければなら
+ず、そうでない場合はアンカーは無視される。
 
 補完~
 ----
-- 新しい挿入モード補完: |i_CTRL-X_CTRL-R| でレジスタから単語を補完する。
-- 'wildchar' は、|/|、|?|、|:g|、|:v|、|:vimgrep| コマンドを使用した検索コンテ
-  キストでの補完を有効にする
-- |getcompletion()| に "filetypecmd" 補完タイプを追加
-- ":filetype" コマンド補完と |getcompletion()| の "filetypecmd" 補完タイプが追
-  加された。
+- 新しい挿入モード補完: レジスタから単語を補完する |i_CTRL-X_CTRL-R|。
+- 'wildchar' を使用した、|/|、|?|、|:g|、|:v|、および |:vimgrep| コマンドを使
+  用する検索コンテキストでの補完
+- ":filetype" コマンドの補完、および |getcompletion()| の "filetypecmd" 補完の
+  種類が含まれた。
 - 'keymap' オプション値のコマンドライン補完のサポート。
-- 'completeopt' 設定の "fuzzy" 値を使用した |ins-completion| 時の
-  |fuzzy-matching| をサポート
-- |:command-complete| と |getcmdcomplpat()| を使った新しい shellcmdline 補完タ
-  イプを使用して、シェルコマンドとファイルを補完できるようにする
+- 'completeopt' 設定の "fuzzy" 値による、|ins-completion| 中の
+  |fuzzy-matching| のサポート。
+- |:command-complete| および |getcmdcomplpat()| を使用して、新しい
+  shellcmdline 補完の種類でシェルコマンドおよびファイルを補完できるようにした
 - 'wildmode' の新しいオプション値:
-	"noselect"	- wildmenu のエントリを自動選択しない
-	"exacttext"	- 検索補完で、wildmenu に完全一致の候補を表示する
+	"noselect"	- ワイルドメニューでエントリを自動選択しない
+	"exacttext"	- 検索補完で完全一致をワイルドメニューに表示する
 - 'complete' の新しいフラグ:
-	"F{func}"	- 与えられた関数を使って補完する
-	"F"		- 'completefunc' を使って補完する
-	"o"		- 'omnifunc' を使って補完する
+	"F{func}"	- 指定された関数を使用して補完する
+	"F"		- 'completefunc' を使用して補完する
+	"o"		- 'omnifunc' を使用して補完する
 - 'completeopt' の新しいオプション値:
 	"nosort"	- 補完結果をソートしない
-	"preinsert"	- 挿入する値をハイライトする
-	"nearest"	- カーソルまでの距離で補完結果をソートする
-- ワイルドカード展開をトリガーする新しい関数 |wildtrigger()|
+	"preinsert"	- 挿入される値をハイライトする
+	"nearest"	- カーソルからの距離で補完結果をソートする
+- ワイルドカード展開を開始する新しい関数 |wildtrigger()|
 - 自動補完のサポートが追加された |ins-autocompletion|
 
 プラットフォーム固有~
 --------------------
-- Wayland UI のサポートと Wayland クリップボードのサポートが追加された
+- Wayland UI のサポートおよび Wayland クリップボードのサポートが追加された
   |wayland|。
 
-- XDG デスクトップ仕様 |xdg-base-dir| のサポートが追加され、環境変数
-  |$MYVIMDIR|は、ユーザーの個人ランタイムディレクトリ (Linux では$HOME/.vim ま
-  たは$HOME/.config/vim、Windows では $HOME/vimfiles) に設定される。
+- XDG Desktop Specification |xdg-base-dir| のサポートが追加され、環境変数
+  |$MYVIMDIR| がユーザーの個人用ランタイムディレクトリ (Linux では $HOME/.vim
+  または $HOME/.config/vim、Windows では $HOME/vimfiles) に設定される。
 
-- OpenVMS での Python3 のサポート。
+- OpenVMS での Python3 サポートが使用可能になった。
 
-- Win32 GUI には、より優れたツールバーアイコンが付属している。
+- Win32 GUI により良いツールバーアイコンが付属する。
 
-- Haiku |os_haiku.txt| のフルスクリーンサポートが向上した。
+- Haiku のより良いフルスクリーンサポート |os_haiku.txt|。
 
 							*new-other-9.2*
 その他の新機能 ~
 --------------
-- <D-Key> を使用した GTK でのスーパーキーマッピングのサポート。
+- <D-Key> を使用した、GTK での Super キーマッピングのサポート。
 
-- 新しいオプショナルなパッケージ |package-comment|、|package-nohlsearch|,
-  |package-hlyank|、|help-TOC|、|package-helpcurwin| および |package-osc52| を
-  同梱。
+- 新しい任意のパッケージ |package-comment|、|package-nohlsearch|、
+  |package-hlyank|、|help-TOC|、|package-helpcurwin|、および |package-osc52|
+  が含まれた。
 
-- 対話型チュータープラグイン |vim-tutor-mode| が含まれており、|:Tutor| から起
-  動できる。
+- 対話的なチュートリアルプラグインが含まれ |vim-tutor-mode|、|:Tutor| で開始で
+  きる。
 
-- |gettext()| および |bindtextdomain()| 関数を使用して Vim script プラグインで
-  メッセージを翻訳するためのサポートが追加された。
+- |gettext()| および |bindtextdomain()| 関数を使用した、Vim script プラグイン
+  でのメッセージ翻訳のサポートが含まれた。
 
-- |ins-completion-menu| で、挿入モード補完とコマンドライン補完の一致したテキス
-  トと補完の種類のハイライトをサポートする。|complete-items| を参照。
+- |ins-completion-menu| での、挿入モード補完およびコマンドライン補完の、マッチ
+  したテキストおよび補完の種類のハイライトのサポート。|complete-items| を参照。
 
-- 垂直の 'tabline' である新しい垂直の |tabpanel| ウィンドウが追加された。
+- 縦の 'tabline' である、新しい縦の |tabpanel| ウィンドウが含まれた。
 
 - |dist#vim9#Launch()| および |dist#vim9#Open()| 関数が |vim-script-library|
-  に追加され、|netrw| から分離された。
+  に追加され、|netrw| から切り離された。
 
-- ".=" を使用した新しいダイグラフ "APPROACHES THE LIMIT" が追加された。
+- ".=" を使用する新しいダイグラフ "APPROACHES THE LIMIT" が追加された。
 
-- 構文スクリプトで使用するための新しいデフォルトのハイライトグループ "Bold"、
-  "Italic" および "BoldItalic" を追加した。
+- 構文スクリプトで使用するための、新しいデフォルトのハイライトグループ "Bold"、
+  "Italic"、および "BoldItalic" を追加。
 
-- |items()| 関数は Blob をサポートするようになった。
+- |items()| 関数が Blob をサポートするようになった。
 
 - クリップボードプロバイダ機能が追加された |clipboard-providers|。
 
 							*changed-9.2*
-変更点~
-------
+変更~
+----
 
 デフォルト値: ~
-- デフォルトの 'history' オプションの値が 200 に増加され、|defaults.vim| から
-  削除された
-- Vim のデフォルトの 'backspace' オプションは "indent,eol,start" に設定され、
+- 'history' オプションのデフォルト値が 200 に増やされ、|defaults.vim| から削除
+  された
+- Vim の 'backspace' オプションのデフォルトが "indent,eol,start" に設定され、
   |defaults.vim| から削除された
-- Vim (Windows および Unix) の GTK ビルドのデフォルトのフォントサイズが、最近
-  の高 dpi モニターに対応するために 12pt に増やされた。
-- 'keyprotocol' オプションのデフォルト値は、ghostty 端末エミュレータ (kitty プ
-  ロトコルを使用) のサポートにより更新された
-- ビジュアルモードのハイライトの改善 |hl-Visual|
-- 非互換モードを使用する場合、'showcmd' のデフォルト値は常に有効になる (以前
-  は、UNIX システムではオフだった)。そのため、|defaults.vim| から削除された。
+- 現代の高 dpi モニターに対応するため、Vim の GTK ビルド (Windows および Unix)
+  のデフォルトのフォントサイズが 12pt に増やされた
+- 'keyprotocol' オプションのデフォルト値が更新され、ghostty 端末エミュレータ
+  (kitty プロトコルを使用) のサポートが追加された
+- ビジュアルハイライトを改善 |hl-Visual|
+- 'showcmd' のデフォルト値は、非互換モードを使用する場合は常に有効で (以前は
+  UNIX システムではオフだった)、その結果 |defaults.vim| から削除された
 - 'diffopt' のデフォルト値を
-  "internal,filler,closeoff,indent-heuristic,inline:char" に更新して、差分モー
-  ドの体験を改善する。
-- 'ruler' オプションの値は非互換モードを使用する場合に常に有効になり、
-  |defaults.vim| から削除される。
+  "internal,filler,closeoff,indent-heuristic,inline:char" に更新することで、差
+  分モードの使い勝手を改善。
+- 'ruler' オプションの値は、非互換モードを使用する場合は常に有効で、
+  |defaults.vim| から削除された
 
 補完: ~
-- |:cd| や同様のコマンドで 'cdpath' からディレクトリを補完できるように、
-  |:command-complete| や |getcompletion()| 等に "cd_in_path" 補完タイプを追加
-  する
-- 補完メニューで追加の属性を指定できるようにする (LSP サーバーから非推奨の属性
-  をマークできるようにする) |complete-items|
-- |CompleteDone| 自動コマンドを処理するとき、|v:event| 辞書に補完した単語と補
-  完のタイプが提供される。
-- |complete_info()| は、"matches" キーを介してポップアップメニューに表示される
-  マッチのリストを返す
-- 複数行の補完項目を期待通りに処理する
-- |:hi| コマンドのコマンドライン補完が改善された
-- "{flag}^<limit>" 表記を使用して、 'complete' のソースのマッチ数を制限できる
-  ようにする
-- 'smartcase' は補完のフィルタリングに適用される
+- |:cd| および類似のコマンドで 'cdpath' からディレクトリを補完できるようにし、
+  例えば |:command-complete| および |getcompletion()| 用の "cd_in_path" 補完の
+  種類を追加
+- 補完メニューで追加の属性を指定できるようにした (LSP サーバーからの非推奨の属
+  性に印を付けることができる) |complete-items|
+- |CompleteDone| 自動コマンドを処理する時に、補完された単語および補完の種類が
+  |v:event| 辞書で提供される
+- |complete_info()| が "matches" キーで、ポップアップメニューに表示されたマッ
+  チのリストを返す
+- 複数行の補完項目を期待どおりに扱う
+- |:hi| コマンドのコマンドライン補完を改善
+- "{flag}^<limit>" 表記を使用して、'complete' のソースのマッチを制限できるよう
+  にした
+- 'smartcase' が補完の絞り込みに適用される
 
 オプション: ~
-- 'commentstring' はすべてのビルドで使用できるようになり、|+folding| 機能は不
-  要になった。
-- 'commentstring' のデフォルトには、自動コメントの見栄えを良くするための空白の
-  パディングを含んでいる |comment-install|
-- 'completeopt' は |global-local| オプションになった。
-- いくつかの (伝統的な) vi の動作/不整合を無効にするために、'cpoptions' にフラ
-  グ "z" |cpo-z| を追加する (|d-special| および |cw| を参照)。
-- |:cd| コマンドでのシンボリックリンクの解決を無効にするために、'cpoptions' に
-  フラグ "~" |cpo-~| を追加。
+- 'commentstring' が全てのビルドで使用可能になり、|+folding| 機能を必要としな
+  くなった
+- 自動コメントの見た目を良くするため、'commentstring' のデフォルトは空白のパ
+  ディングを含む |comment-install|
+- 'completeopt' が |global-local| オプションになった。
+- 一部の (伝統的な) vi の振る舞い/不整合を無効にするための 'cpoptions' フラグ
+  "z" |cpo-z| を追加 (|d-special| および |cw| を参照)。
+- |:cd| コマンドでシンボリックリンクの解決を無効にする 'cpoptions' フラグ "~"
+  |cpo-~| を追加
 - 'fillchars' の新しいオプション値:
-	"trunc"		- 切り詰め表示を設定する、'pummaxwidth'
-	"truncrl"	- "trunc" に似ているが 'rl' モード用 'pummaxwidth'
-	"tpl_vert"	- 'tabpanel' の垂直セパレーター
-	"foldinner"	- ネストされた折り畳みレベルの 'foldcolumn' 内で使用さ
-			  れる文字
-- 'grepformat' は |global-local| オプションになった。
-- GTK3 でマウスカーソルの一部が表示されない問題を修正 'mouseshape'
-- 'nrformats' は、マイナス記号の前の空白に基づいて符号付きか符号なしの数値かを
-  決定する新しい "blank" サブオプションを受け付ける。
-- 'rulerformat' は |stl-%!| 項目をサポートするようになった
-- ページ単位のスクロールには CTRL-F / CTRL-B で、また、半ページ単位のスクロー
-  ルには CTRL-D / CTRL-U で 'smoothscroll' ロジックを使用する。
-- モードラインで 'nowrap' を設定すると、長い行が画面外に隠れてしまう可能性があ
-  る。これを表示するには、listchars の "extend" サブオプションをデフォルトで
-  ">" に設定し、ウィンドウ幅を超えるテキストを表示する。
-- 'guioptions': Windows 11 のタイトル/キャプションバーのスタイルを設定するため
-  の新しい値 |'go-C'| (以下のプラットフォーム固有の変更も参照)。
-- 'guioptions': |'go-d'| を使用して、MS-Windows のメニューとタイトルバーのダー
-  クモードをサポートする (以下のプラットフォーム固有の変更も参照)。
-- 新しい値 |'go-s'| は MS-Windows GUI でフルスクリーンをサポートする (以下のプ
-  ラットフォーム固有の変更も参照)。
-- 'completepopup': ポップアップウィンドウのスタイルに値を追加する。
-- 'fsync' は |global-local| オプションになった。
+	"trunc"		- 切り詰めの表示を設定する、'pummaxwidth'
+	"truncrl"	- "trunc" と同様だが 'rl' モード用、'pummaxwidth'
+	"tpl_vert"	- 'tabpanel' の縦の区切り
+	"foldinner"	- 入れ子の折り畳みレベルのために 'foldcolumn' の内側で
+			  使用される文字
+- 'grepformat' が |global-local| オプションになった。
+- GTK3 で一部のマウスカーソルが削除されたことへの対応 'mouseshape'
+- 'nrformats' が新しい "blank" サブオプションを受け付け、マイナス記号の前の空
+  白に基づいて符号付きまたは符号なしの数を判定する。
+- 'rulerformat' が |stl-%!| 項目をサポートするようになった
+- ページ単位のスクロールの CTRL-F / CTRL-B および半ページ単位のスクロールの
+  CTRL-D / CTRL-U に 'smoothscroll' のロジックを使用する
+- モードラインでの 'nowrap' の設定により、長い行が画面外に隠れてしまう可能性が
+  あった。これを見えるようにするため、listchars の "extend" サブオプションはデ
+  フォルトで ">" に設定され、ウィンドウ幅を超えて伸びるテキストを示す。
+- 'guioptions': Windows 11 でタイトル/キャプションバーをスタイル設定する新しい
+  値 |'go-C'| (以下のプラットフォーム固有の変更も参照)。
+- 'guioptions': |'go-d'| を使用した、MS-Windows でのメニューおよびタイトルバー
+  のダークモードのサポート (以下のプラットフォーム固有の変更も参照)。
+- 'guioptions': MS-Windows GUI でフルスクリーンをサポートする新しい値 |'go-s'|
+  (以下のプラットフォーム固有の変更も参照)。
+- 'completepopup': ポップアップウィンドウをスタイル設定するための値をさらに追
+  加。
+- 'fsync' が |global-local| オプションになった。
 
 Ex コマンド: ~
-- 新しい目印を定義するときに優先順位を指定できるようにする |:sign-define|
-- |:bwipe| はジャンプリストとタグスタックのデータも消去する
-- |:bnext| や同様のコマンドを使用してバッファリスト内を移動すると、ドキュメン
-  トどおりに動作し、ヘルプバッファをスキップする (ヘルプバッファから実行されて
-  いない場合。そうでない場合は、次/前のヘルプバッファに移動する)。
-- |:keeppatterns| は、|:s| と共に使用された場合、最後の置換パターンを保持する
-- |:retab| は、インデントされた行の空白のみを変更する新しいオプションパラメー
-  タ -indentonly を受け付ける
+- 新しい目印を定義する時に優先度を指定できるようにした |:sign-define|
+- |:bwipe| はジャンプリストおよびタグスタックのデータも消去する
+- |:bnext| および類似のコマンドを使用したバッファリスト内の移動は、ドキュメン
+  トどおりに振る舞い、ヘルプバッファをスキップする (ヘルプバッファから実行され
+  ていない場合、そうでない場合は次/前のヘルプバッファに移動する)。
+- |:keeppatterns| は、|:s| と共に使用された時に最後の置換パターンを保持する
+- |:retab| は、インデントされた行の空白だけを変更する新しい省略可能なパラメー
+  タ -indentonly を受け付ける。
 
 関数: ~
-- get(function, "arity") 関数を使用して関数の引数に関する情報を提供する
-  |get()-func|
-- |setqflist()| と |setloclist()| は、オプションで "u" アクションを使用し、
-  quickfix リスト内の現在の選択を保持しようとすることができる。
-- ローカルの Vim script 変数を Python インタープリターに渡すことができる
+- get(func, "arity") 関数で関数の引数についての情報を提供する |get()-func|
+- |setqflist()| および |setloclist()| は、"u" アクションで、quickfix リストの
+  現在の選択を任意で保持しようと試みることができる。
+- python インタープリタにローカルの Vim script 変数を渡せるようにした
   |py3eval()|
-- |getwininfo()| はウィンドウの "leftcol" および "status_height" プロパティも
+- |getwininfo()| がウィンドウの "leftcol" および "status_height" プロパティも
   返すようになった
-- |v:stacktrace| 最後にキャッチされて終了していない例外のスタックトレース
-- オプションの {opts} |Dict| 引数を |getchar()| に追加して、カーソルの動作、戻
-  り値の型、返されるキーを簡略化するかどうかを制御する
-- |chdir()| はオプションでスコープ引数を指定できる
-- |matchfuzzy()| と |matchfuzzypos()| は改良されたファジーマッチングアルゴリズ
-  ム (fzy と同じ) を使用する。
-- |sha256()| は引数として |Blob| も受け入れる。
-- |listener_add()| を使用すると、バッファリングされないリスナーを登録できるた
-  め、変更が発生するとすぐに処理される。
-- |redraw_listener_add()| と |redraw_listener_remove()| は再描画イベントのコー
-  ルバックを追加/削除する。
+- |v:stacktrace| 最も最近捕捉され、終了していない例外のスタックトレース
+- |getchar()| に、以下を制御するための省略可能な {opts} |Dict| 引数を追加: カー
+  ソルの振る舞い、戻り値の型、および返されるキーを単純化するかどうか
+- |chdir()| で任意でスコープ引数を指定できるようにした
+- |matchfuzzy()| および |matchfuzzypos()| が改良されたファジーマッチのアルゴリ
+  ズム (fzy と同じ) を使用する。
+- |sha256()| が引数として |Blob| も受け付ける。
+- |listener_add()| でバッファリングされないリスナーを登録でき、変更は発生した
+  時点ですぐに処理される。
+- |redraw_listener_add()| および |redraw_listener_remove()| が再描画イベントの
+  ためのコールバックを追加/削除する。
 
 プラグイン~
-- |zip| プラグインは PowerShell Core でも動作する。
+- |zip| プラグインが PowerShell Core で動作する。
 
 プラットフォーム固有 ~
-- MS-Windows: "\Windows" や "/Windows" などのパスは、相対パスではなく (カレン
-  トドライブへの) 絶対パスとして扱われるようになった。
-- MS-Windows: タイトルバーは |'go-C'| によって、|hl-TitleBar| および
-  |hl-TitleBarNC| のハイライトグループ |gui-w32-title-bar| に従う。
-- MS-Windows: |'go-d'| を使用してメニューとタイトルバーのダークモードをサポー
-  トする。
-- MS-Windows: Vim は外部コマンドを実行するときに、カレントディレクトリで実行可
-  能ファイルを検索しなくなった。以前の動作
-  (|$NoDefaultCurrentDirectoryInExePath|) が必要な場合は、相対パスまたは絶対パ
-  スをプリフィックスとして付けること。
-- MS-Windows: 新しい値 |'go-s'| は MS-Windows GUI でフルスクリーンをサポートす
-  る。
+- MS-Winodws: "\Windows" および "/Windows" のようなパスは、(現在のドライブに対
+  する) 絶対パスと見なされるようになり、相対パスではなくなった。
+- MS-Windows: タイトルバーが |'go-C'| で、|hl-TitleBar| および |hl-TitleBarNC|
+  ハイライトグループ |gui-w32-title-bar| に従う
+- MS-Windows: |'go-d'| を使用したメニューおよびタイトルバーのダークモードのサ
+  ポート
+- MS-Windows: Vim は外部コマンドを実行する時に、カレントディレクトリから実行可
+  能ファイルを検索しなくなった。以前の振る舞いを望む場合は、相対パスまたは絶対
+  パスを前に付けること |$NoDefaultCurrentDirectoryInExePath|。
+- MS-Windows: MS-Windows GUI でフルスクリーンをサポートする新しい値 |'go-s'|
 
-- macOS: デフォルトのスケジューラ優先度を TASK_DEFAULT_APPLICATION に引き上げ
-  た。
+- macOS: デフォルトのスケジューラ優先度を TASK_DEFAULT_APPLICATION に上げた。
 
 その他: ~
-- 正規表現エンジンは、大文字小文字を区別しないマルチバイト文字に正しくマッチす
-  る (適切な大文字小文字の変換を適用する)
-- putty 端末は |defaults.vim| の |TermResponse| 自動コマンドを使用して検出さ
-  れ、Vim は暗い背景に切り替わる
-- |vimtutor| を改良し、より高度なヒントを記載した第 2 章を追加する。
-- configure スクリプトは、GUI ツールキットを自動検出するときに、GTK2 よりも
-  GTK3 の使用を優先する。
-- |gv| はオペレータ待機モードで動作し、中断しない。
-- GUI 以外の 'tabline' に表示される閉じるボタンは、'mouse' オプションに "a" ま
-  たはフラグ "n"、"v"、"i" のいずれかが含まれている場合にのみ表示される。
-- |C-indenting| は複合リテラルを処理する。
-- ダイグラフ "</" (LEFT-POINTING ANGLE BRACKET) と ">/" (RIGHT-POINTING ANGLE
-  BRACKET) は、Unicode 16 のその他の技術コード表に合わせて、LEFT ANGLE BRACKET
-  と RIGHT ANGLE BRACKET を表すように変更された。
-- ダイグラフが 2 つ追加された：LEFT ANGLE BRACKET "<[" と RIGHT ANGLE BRACKET
-  "]>"。
-- クライアントサーバー機能に Unix ドメインソケットのサポートが追加された。
+- 正規表現エンジンが、大文字小文字を区別しないマルチバイト文字に正しくマッチす
+  る (そして適切なケースフォールディングを適用する)
+- putty 端末は |defaults.vim| 内の |TermResponse| 自動コマンドを使用して検出さ
+  れ、Vim は暗い背景に切り替える
+- |vimtutor| を改善し、より高度なヒントのための第 2 章を追加
+- configure スクリプトは、GUI ツールキットを自動検出する時に GTK2 より GTK3 を
+  優先して使用する
+- |gv| はオペレータ待機モードで動作し、中断しない
+- 非 GUI の 'tabline' に表示される閉じるボタンは、'mouse' オプションが "a"、ま
+  たはフラグ "n"、"v"、または "i" のいずれかを含む場合にのみ表示される。
+- |C-indenting| が複合リテラルを扱う。
+- ダイグラフ "</" (LEFT-POINTING ANGLE BRACKET) および ">/" (RIGHT-POINTING
+  ANGLE BRACKET) は、Unicode 16 の Unicode Miscellaneous Technical コード表に
+  合わせるため、LEFT ANGLE BRACKET および RIGHT ANGLE BRACKET を表すように変更
+  された。
+- 2 つのダイグラフが追加された: LEFT ANGLE BRACKET "<[" および RIGHT ANGLE
+  BRACKET "]>"。
+- clientserver 機能に Unix ドメインソケットのサポートが追加された。
   |socketserver-clientserver| を参照。
-- |CmdlineLeave| は、|v:char| をコマンドラインからの終了の原因となった文字に設
-  定する。
-- |min()|/|max()| はすべての比較可能なデータ型を処理できる。
-- Vim は、すべてのターミナル OSC 値に対して |TermResponseAll| 自動コマンドをト
-  リガーする。
-- |more-prompt| で CTRL-B と CTRL-F をサポートする。
+- |CmdlineLeave| は |v:char| を、コマンドラインを抜ける原因となった文字に設定
+  する。
+- |min()|/|max()| が全ての比較可能なデータ型を扱える。
+- Vim は任意の端末 OSC 値に対して |TermResponseAll| 自動コマンドを発生させる。
+- |more-prompt| で CTRL-B および CTRL-F をサポート。
 
 
-Vim 関連ではないもの~
-- スポンサーシップに関する文書を更新し、ICCF への言及を、Vim の指定慈善団体である
-  Kuwasha International Development Society (Kuwasha 国際開発協会) に置き換えた。
+Vim と無関係~
+- Vim の指定慈善団体として、ICCF への言及を Kuwasha International Development
+  Society に置き換えるように、スポンサーシップのドキュメントを更新した。
 
 							*added-9.2*
-追加要素 ~
---------
-様々なシンタックス、インデント、その他のプラグインが追加された。
+追加 ~
+----
+様々な構文、インデント、およびその他のプラグインが追加された。
 
 関数: ~
 
 |base64_decode()|	base64 文字列を blob にデコードする
 |base64_encode()|	blob を base64 文字列にエンコードする
 |blob2str()|		blob を文字列のリストに変換する
-|bindtextdomain()|	メッセージの翻訳検索のベースパスを設定する
-|cmdcomplete_info()|	現在のコマンドラインの補完情報を取得
-|diff()|		２ つの文字列のリストの差分
-|filecopy()|		ファイル {from} を {to} にコピー
-|foreach()|		リストの項目に関数を適用
+|bindtextdomain()|	メッセージ検索の翻訳のベースパスを設定する
+|cmdcomplete_info()|	現在のコマンドライン補完の情報を取得する
+|diff()|		文字列の 2 つのリストの diff を取る
+|filecopy()|		ファイル {from} を {to} にコピーする
+|foreach()|		リストの要素に関数を適用する
 |getcellpixels()|	端末のセルのピクセルサイズのリストを取得する
-|getcmdcomplpat()|	シェルコマンドライン補完
-|getcmdprompt()|	input()/confirm() のプロンプトを取得
-|getcompletiontype()|	コマンドライン補完の種類を取得
-|getregion()|		バッファからテキストの領域を取得
-|getregionpos()|	領域の位置をリストで取得
+|getcmdcomplpat()|	シェルのコマンドライン補完
+|getcmdprompt()|	input()/confirm() のプロンプトを取得する
+|getcompletiontype()|	コマンドライン補完の種類を取得する
+|getregion()|		バッファからテキストの領域を取得する
+|getregionpos()|	領域の位置のリストを取得する
 |getstacktrace()|	Vim script の現在のスタックトレースを取得する
-|id()|			Dict、List、Object、Channel、または Blob 変数の一意の
-			識別子を取得
-|list2tuple()|		項目のリストを Tuple に変換する
-|listener_add()|	変更を監視するためのコールバックを追加する
-|matchbufline()|	バッファ内のすべてのパターンのマッチ
-|matchstrlist()|	文字列のリスト内のすべてのパターンのマッチ
-|ngettext()|		単一/複数の翻訳メッセージの検索
-|popup_setbuf()|	ポップアップを別のバッファに切り替える
-|preinserted()|		補完中に事前挿入テキストが挿入されたかどうか
+|id()|			辞書、リスト、オブジェクト、チャネル、または Blob 変数
+			の一意な識別子を取得する
+|list2tuple()|		項目のリストをタプルに変換する
+|listener_add()|	変更を監視するコールバックを追加する
+|matchbufline()|	バッファ内のパターンの全てのマッチ
+|matchstrlist()|	文字列のリスト内のパターンの全てのマッチ
+|ngettext()|		単数/複数のメッセージの翻訳を検索する
+|popup_setbuf()|	ポップアップ内で別のバッファに切り替える
+|preinserted()|		補完中に事前挿入されたテキストが挿入されたかどうか
 			('completeopt' を参照)
-|redraw_listener_add()|	再描画を監視するためのコールバックを追加する
+|redraw_listener_add()|	再描画を監視するコールバックを追加する
 |redraw_listener_remove()|  再描画リスナーを削除する
 |str2blob()|		文字列のリストを blob に変換する
-|test_null_tuple()|	null の tuple を返す
-|tuple2list()|		Tuple の項目をリストに変換する
+|test_null_tuple()|	null タプルを返す
+|tuple2list()|		項目のタプルをリストに変換する
 |uri_decode()|		文字列を URI デコードする
 |uri_encode()|		文字列を URI エンコードする
-|wildtrigger()|		ワイルドカード展開をトリガーする
+|wildtrigger()|		ワイルドカード展開を開始する
 
 
 自動コマンド: ~
 
-|CursorMovedC|		コマンドラインでカーソルが移動された後
-|CmdlineLeavePre|	コマンドラインから抜ける準備の前
+|CmdlineLeavePre|	コマンドラインを抜ける準備をする前
+|CursorMovedC|		コマンドラインでカーソルが移動した後
 |KeyInputPre|		任意のモードで任意のキーイベントを処理する前
-|SessionWritePost|	セッションファイルを書き込んだ後 |:mksession|
-|TabClosedPre|		|tabpage| を閉じる前
-|TermResponseAll|	't_RV' 等に対する端末応答を受信した後
+|SessionWritePost|	セッションファイル |:mksession| を書き込んだ後
+|TabClosedPre|		|tabpage| を閉じる前。
+|TermResponseAll|	|t_RV| などに対する端末応答を受信した後
 |WinNewPre|		新しいウィンドウを作成する前
 
 
 ハイライト: ~
 
-|hl-ComplMatchIns|	現在挿入されている補完にマッチするテキスト
-|hl-DiffTextAdd|	変更された行に追加されたテキスト
-|hl-MsgArea|		コマンドラインとメッセージ領域のハイライト
-|hl-PmenuBorder|	ポップアップメニュー: ポップアップのボーダー文字のハイ
-			ライト
+|hl-ComplMatchIns|	現在挿入された補完のマッチしたテキスト
+|hl-DiffTextAdd|	変更された行内の追加されたテキスト
+|hl-MsgArea|		コマンドラインおよびメッセージ領域のハイライト
+|hl-PmenuBorder|	ポップアップメニュー: ポップアップのボーダー文字のハイライト
 |hl-PmenuMatch|		ポップアップメニュー: マッチしたテキストのハイライト
 |hl-PmenuMatchSel|	ポップアップメニュー: 選択された行のマッチしたテキスト
 			のハイライト
-|hl-PmenuShadow|	ポップアップメニュー: ポップアップの影のハイライト
-|hl-Popup|		ポップアップウィンドウ: 本体、デフォルトのリンク
-			|hl-Pmenu|
-|hl-PopupBorder|	ポップアップウィンドウ: ボーダー文字、デフォルトのリン
-			ク |hl-Pmenu|
-|hl-PopupTitle|		ポップアップウィンドウ: タイトル、デフォルトのリンク
-			|hl-Pmenu|
-|hl-PreInsert|		補完前に挿入されたテキストのためのハイライト表示
-|hl-TabPanel|		|tabpanel|: アクティブではないタブページラベル
-|hl-TabPanelFill|	|tabpanel|: 詰め用スペース
-|hl-TabPanelSel|	|tabpanel|: アクティブなタブページラベル
-|hl-TitleBarNC|		MS-Windows 11で非アクティブなタイトル/バーを設定する
-|hl-TitleBar|		MS-Windows 11でアクティブなタイトル/バーを設定する
+|hl-PmenuShadow|	ポップアップメニュー: ポップアップ影のハイライト
+|hl-Popup|		ポップアップウィンドウ: 本体、デフォルトのリンク |hl-Pmenu|
+|hl-PopupBorder|	ポップアップウィンドウ: ボーダー文字、デフォルトのリンク |hl-Pmenu|
+|hl-PopupTitle|		ポップアップウィンドウ: タイトル、デフォルトのリンク |hl-Pmenu|
+|hl-PreInsert|		補完の事前挿入されたテキストのハイライト
+|hl-TabPanel|		|tabpanel|: アクティブでないタブページのラベル
+|hl-TabPanelFill|	|tabpanel|: 埋め草の空白
+|hl-TabPanelSel|	|tabpanel|: アクティブなタブページのラベル
+|hl-TitleBarNC|		MS-Windows 11 で非アクティブなタイトル/バーを設定する
+|hl-TitleBar|		MS-Windows 11 でアクティブなタイトル/バーを設定する
 
 コマンド: ~
 
-|[r| および |]r|	カーソルを前/次の稀な単語に移動する
+|[r| and |]r|		前/次のまれな単語にカーソルを移動する
 
 Ex コマンド: ~
 
-|:clipreset|		クリップボードにアクセスするための新しいメソッドを選択
-			する
-|:iput|			|:put| と似ているが、インデントを調整する
-|:pbuffer|		バッファリストからバッファ [N] をプレビューウィンドウ
-			で編集する
-|:redrawtabpanel|	'tabpanel' を強制的に更新する。
-|:uniq|			カレントバッファのテキストの重複を排除する。
-|:wlrestore|		Wayland コンポジタ接続を再初期化する
+|:clipreset|		クリップボードにアクセスする新しい方法を選択する
+|:iput|			|:put| と同様だがインデントを調整する
+|:pbuffer|		バッファリストのバッファ [N] をプレビューウィンドウで
+			編集する
+|:redrawtabpanel|	'tabpanel' の更新を強制する。
+|:uniq|			カレントバッファ内のテキストの重複を除去する。
+|:wlrestore|		wayland コンポジタとの接続を再初期化する
 
 オプション: ~
 
 'autocomplete'		自動補完を有効にする |ins-autocompletion|
-'autocompletedelay'	入力後にメニューが表示されるまでの遅延 (msec)
+'autocompletedelay'	入力後にメニューが表示されるまでのミリ秒単位の遅延
 'autocompletetimeout'	自動補完アルゴリズムの初期減衰タイムアウト
 'chistory'		quickfix スタックのサイズ |quickfix-stack|
-'clipmethod'		クリップボードにアクセスする方法
-'completeitemalign'	挿入モード補完ポップアップでの |complete-items| の順序
-'completetimeout'	CTRL-N と CTRL-P の初期減衰タイムアウト
-'diffanchors'		差分の同期を強制する {address} のリスト
+'clipmethod'		クリップボードへのアクセス方法
+'completeitemalign'	挿入モード補完のポップアップでの |complete-items| の順
+			序
+'completetimeout'	CTRL-N および CTRL-P の初期減衰タイムアウト
+'diffanchors'		diff の同期を強制する {address} のリスト
 'eventignorewin'	ウィンドウ内で無視される自動コマンドイベント
-'findfunc'		|:find| コマンドの結果を取得するための Vim の関数
-'lhistory'		location リストスタックのサイズ |quickfix-stack|
-'maxsearchcount'	検索ステータスの最大数を設定する |shm-S|
-'messagesopt'		|:messages| と |hit-enter| プロンプトを設定する
-'osctimeoutlen'		OSC 終端受信タイムアウト
-'pumborder'		ポップアップのボーダーと装飾を定義する
+'findfunc'		|:find| コマンドの結果を取得する Vim 関数
+'lhistory'		location リストのスタックのサイズ |quickfix-stack|
+'maxsearchcount'	search-stat の最大数を設定する |shm-S|
+'messagesopt'		|:messages| および |hit-enter| プロンプトを設定する
+'osctimeoutlen'		OSC 終端子の受信タイムアウト
+'pumborder'		ポップアップのボーダーおよび装飾を定義する
 'pummaxwidth'		補完ポップアップメニューの最大幅
-'showtabpanel'		|tabpanel| をいつ表示するか
-'tabclose'		タブページを閉じた後にフォーカスするタブページ
-'tabpanel'		タブページを表示するためのオプションの垂直パネル
+'showtabpanel'		|tabpanel| を表示するタイミング
+'tabclose'		タブページを閉じた後にどのタブページにフォーカスするか
+'tabpanel'		タブページを表示するための省略可能な縦のパネル
 			|tabpanel|
-'tabpanelopt'		|tabpanel| のオプション設定
-'t_CF'			代替フォントハイライトの端末コードのサポート
-'t_xo'			端末は XON/XOFF ハンドシェイクを使用する (例: vt420)
-'winfixbuf'		ウィンドウ内でバッファをフォーカスしたままにする
-'wlseat'		|wayland| 機能に使用する Wayland シートを指定する
-'wlsteal'		フォーカスを奪って |wayland| クリップボードにアクセス
-			する
-'wltimeoutlen'		|wayland| コンポジタの接続タイムアウトを指定する
+'tabpanelopt'		|tabpanel| の省略可能な設定
+'t_CF'			代替フォントのハイライトの端末コードのサポート
+'t_xo'			端末が XON/XOFF ハンドシェイクを使用する (例: vt420)
+'winfixbuf'		ウィンドウ内でバッファをフォーカスされたままにする
+'wlseat'		|wayland| 機能で使用する Wayland シートを指定する
+'wlsteal'		|wayland| クリップボードにアクセスするためにフォーカスを奪う
+'wltimeoutlen'		|wayland| コンポジタへの接続のタイムアウトを指定する
 
 Vim 変数: ~
-|v:clipmethod|		カレントの 'clipmethod'.
-|v:clipproviders|	クリップボードプロバイダの構成を含む辞書
+|v:clipmethod|		現在の 'clipmethod'。
+|v:clipproviders|	クリップボードプロバイダの設定を含む辞書
 			|clipboard-providers|。
-|v:stacktrace|		最後にキャッチされた例外。
+|v:stacktrace|		最も最近捕捉された例外。
 |v:t_enum|		|enum| 型の値。
 |v:t_enumvalue|		|enumvalue| の値。
 |v:t_tuple|		|Tuple| 型の値。
-|v:termda1|		プライマリデバイス属性クエリ (DA1) に対して返されるエ
+|v:termda1|		一次デバイス属性の問い合わせ (DA1) に対して返されたエ
 			スケープシーケンス。
-|v:termosc|		最後に受信した OSC レスポンス。
-|v:vim_did_init|	Vim が起動時の初期化処理を完了したら設定される。
-|v:wayland_display|	Vim が接続されている Wayland ディスプレイの名前。
+|v:termosc|		最も最近受信した OSC 応答。
+|v:vim_did_init|	Vim が起動の初期化を終えると設定される。
+|v:wayland_display|	Vim が接続している Wayland ディスプレイの名前。
 
 Vim 引数: ~
 |-Y|			|wayland| コンポジタに接続しない。
-|--clientserver|	クライアントサーバー機能のバックエンドを指定する。
+|--clientserver|	clientserver 機能のバックエンドを指定する。
 
-構成の切り替え: ~
+configure スイッチ: ~
 --with-wayland			|wayland| 機能を有効にする。
 --enable-wayland-focus-steal	wayland-focus-steal 機能を有効にする。
 --enable-socketserver		|socketserver-clientserver| 機能を有効にする。
 
 ==============================================================================
-☆非互換な変更						*incompatible-9.2*
+☆互換性のない変更					*incompatible-9.2*
 
-改良された/異なる MS-Windows マッピングのサポート
+改善された/異なる MS-Windows マッピングサポート
 |w32-experimental-keycode-trans-strategy|
 
 ==============================================================================
@@ -41965,17 +41957,17 @@ Ruby 3.3 でのビルドのサポート。
 
 z/OS (MVS) での Vim 9 のビルドのサポート。
 
-古い MS-Windows のコードをクリーンアップ。
+古い MS-Windows コードの整理。
 
 ==============================================================================
 ☆パッチ					*patches-9.2* *bug-fixes-9.2*
 						*patches-after-9.1*
 
-9.1.0 以降に含まれるパッチのリスト。これにはすべての新機能が含まれるが、ランタ
-イムファイルの変更 (構文、インデント、ftplugin、ドキュメント等) は含まれる。
+9.1.0 以降に取り込まれたパッチの一覧。これはすべての新機能を含むが、ランタイム
+ファイルの変更 (構文、インデント、ftplugin、ドキュメント、など) は含まない
 
-Note: 作成者と変更されたファイルのリストは省略され、コミットごとに `git log`
-を通じてのみ表示される。
+Note: authorship and the list of changed files is left out and only visible
+through `git log` for each commit.
 
 Patch 9.1.0001
 Problem:  When closing the current window (or when moving it to a tabpage),
@@ -52572,218 +52564,212 @@ Solution: Limit writing to max KEYBUFLEN bytes to prevent writing out of
 ==============================================================================
 ☆バージョン 9.3			*version-9.3* *version9.3* *vim-9.3*
 
-このセクションでは、バージョン 9.2 と 9.3 の間の改善点について説明しており、現
-在作業中である。
+この節は、バージョン 9.2 と 9.3 の間に行われた改良についてであり、作業中であ
+る。
 
 GUI ~
 -----
-- GTK 4 GUI への実験的なサポートが追加された (パッチ 9.2.0501 およびそれに続く
-  多数のパッチによる)。ビルド時に `--enable-gui=gtk4` 設定スイッチで有効にする。
-- GTK UI にフルスクリーンモードのサポートを追加 |'go-s'|。
+- GTK 4 GUI の実験的なサポートを追加 (パッチ 9.2.0501 およびそれに続く多数によ
+  る)、ビルド時に `--enable-gui=gtk4` configure スイッチで有効にする。
+- GTK UI でのフルスクリーンモードのサポートを追加 |'go-s'|。
 - Pango ライブラリを使用して、GTK4 UI でネイティブの印刷ダイアログを有効にす
   る。|pango-printing| を参照。
 
 ポップアップ ~
 ------------
-- 透明性のサポートについては、|popup-opacity| を参照。
-- 'previewpopup' は 'completepopup' と同じ値をサポートする ("align" を除く)。
-- 'completepopup' オプションの "opacity" 設定をサポート。
-- テキストプロパティのポップアップのクリッピングをサポート |popup-clipwindow|。
-- 補完ポップアップメニューは、マウスまたはキーボード (|popupmenu-keys|) を使用
-  してスクロールできる。
-- cairo、GDI、kitty、または sixel バックエンドを使用したポップアップ内の画像読
-  み込みのサポート |popup-image|。
+- 透明度のサポート。|popup-opacity| を参照。
+- 'previewpopup' が 'completepopup' と同じ値をサポートする ("align" を除く)。
+- 'completepopup' オプションの "opacity" 設定のサポート。
+- テキストプロパティのポップアップのクリッピングのサポート |popup-clipwindow|。
+- 補完ポップアップメニューを、マウスで、またはキーを使用してスクロールできる
+  |popupmenu-keys|。
+- cairo、GDI、kitty、または sixel バックエンドを使用した、ポップアップでの画像
+  の読み込みのサポート |popup-image|。
 
-Diff モード ~
------------
-インラインの単語差分を使用する場合、隣接する変更間の間隔が小さい (5 バイト以下)
-場合、かつ非単語文字のみが含まれている場合は、それらの変更がマージされるように
-なった。これにより、変更箇所が空白文字や句読点のみで区切られている場合に、ハイ
-ライト表示が断片化されるのを防ぐ。
+差分モード ~
+----------
+インラインの単語 diff を使用する場合、隣接する変更は、その間の隙間が小さく (5
+バイト以下)、単語以外の文字のみを含む場合にマージされるようになった。これによ
+り、空白または句読点だけが変更を区切っている場合に、ハイライトが断片化するのを
+防ぐ。
 
 制限モード ~
 ----------
-Vim が制限モードで実行されている場合、外部 diff モードの使用や環境変数の設定は
-許可されなくなった。
+Vim が |restricted-mode| で実行されている時は、外部 diff モードの使用または環
+境変数の設定はもはや許可されない。
 
-|:cscope| の使用は許可されなくなった。
+|:cscope| の使用はもはや許可されない。
 
 コマンド ~
 --------
-- |:command-completion-customlist| は、ポップアップメニューの
-  kind/menu/info/abbr を含む辞書のリストを返すことができる。
-- ユーザーコマンドの引数処理を新しくした |:command-nargs| "-nars=_" 属性を使用
-  して、スペースを含む単一の引数の補完を期待どおりに処理する。
-- 新しい :command 属性 |:command-completeopt| は、カスタム補完のマッチにおける
-  スペースをエスケープし、単一の引数として保持する。
+- |:command-completion-customlist| は、ポップアップメニュー用の
+  kind/menu/info/abbr を持つ辞書のリストを返すことができる。
+- 空白を含む単一の引数の補完を期待どおりに扱うための、"-nars=_" 属性を使用し
+  た、ユーザーコマンドの新しい引数処理 |:command-nargs|。
+- 新しい :command 属性 |:command-completeopt| は、カスタム補完のマッチ内の空白
+  をエスケープし、それらが単一の引数として残るようにする。
 
 その他 ~
 ------
-- 完全な XDG 互換性を実現する新しい |xdg.vim| スクリプトが同梱されている。
-- |ConPTY| のサポートは、Windows 11 時点では安定していると見なされている。
-- |debug-adapter-protocol| の "dap" チャネルモードのサポート。
+- 完全な XDG 互換のための新しい |xdg.vim| スクリプトが含まれた。
+- |ConPTY| のサポートは Windows 11 時点で安定と見なされる。
+- |debug-adapter-protocol| 用の "dap" チャネルモードのサポート。
 - |status-line| は複数の行を使用できる。'statuslineopt' を参照。
-- 'listchars' 設定に新しい "leadtab" 値が追加された。
-- コンマ区切りの "キー:値" ペア (例: 'listchars'、'fillchars'、'diffopt') を個
-  別に処理する際の、|:set+=|、|:set^=|、|:set-=| の処理を改善した。
-- |:TOhtml| コマンドは Vim9 script で完全に書き直され、パフォーマンスと保守性
-  が向上した。
-- |system()| および |systemlist()| 関数は、最初の引数としてリストを受け取り、
-  シェルを完全にバイパスする。
-- |stl-%[FuncName]| アトムを使用して、'statusline'、'tabline'、'tabpanel' でマ
-  ウスでクリック可能な領域を設定できる。
+- 'listchars' 設定の新しい "leadtab" 値。
+- コンマ区切りの "key:value" の組を個別に扱う、|:set+=|、|:set^=|、および
+  |:set-=| の処理を改善 (例: 'listchars'、'fillchars'、'diffopt')。
+- |:TOhtml| コマンドが Vim9 script で完全に書き直され、パフォーマンスおよび保
+  守性が向上した。
+- |system()| および |systemlist()| 関数が最初の引数としてリストを受け付け、シェ
+  ルを完全に迂回する。
+- |stl-%[FuncName]| アトムを使用して、'statusline'、'tabline'、および
+  'tabpanel' でマウスでクリック可能な領域を許可する。
 - |:terminal| でリフローのサポートを有効にする。
-- タブページのリストが画面の表示高さを超えた場合にタブパネルをスクロールできる
-  ように、'tabpanelopt' に "scrollbar" サブオプションを追加した。
-- タブページのリストが画面の高さを超えた場合に、タブパネルのスクロールを有効に
-  した。また、'tabpanelopt' に "scrollbar" サブオプションを追加した。
-- 'completeopt' オプションとの対称性を保つため、'wildmode' オプションに
-  "noinsert" 値を追加した。
-- チャネルは |Blob| メッセージを処理できる |channel-open-options|。
-- 'shortmess' に "u" フラグを追加して、undo/redo メッセージを非表示にする:
-  |shm-u|
-- |C-indenting| はコメントをより正確に検出する。
-- |%| コマンドは、'comments' が C スタイルの "//" または "/*" コメントを定義し
-  ている場合、コメント内の括弧をスキップする。
-- |package-hlyank| は、オプションで最後の貼り付け領域もハイライト表示できるよ
-  うになった。
-- 'statusline' で %0{} をサポートし、式の結果をそのまま挿入して先頭のスペース
-  を削除しないようにする |stl-%0{|。
-- 生成されたセッションファイルとビューファイルは Vim9 script で記述される。
-  |:mksession|、|:mkview|、|:mkvimrc| を参照。
-- term_start() の "term_finish" オプションは、"noclose" という値をサポートする。
-- 標準入力/標準出力を使用したチャネル経由で Vim を制御する |channel-stdio|。
-- 'tagfunc' は、:tag の補完にも使用されるようになった。
-- 'completeopt' に新しい値 "pathopt" が追加された。これを指定すると、ファイル
-  名の補完において 'path' オプションが参照されるようになる |i_CTRL-X_CTRL-F|。
-- |:find| および |:cd| の補完は、'path' および 'cdpath' の "**N" 深さ制限を扱
-  うようになった。
+- タブページリストが画面の高さを超える場合に、タブパネルのスクロールを有効にし
+  た。また、'tabpanelopt' に "scrollbar" サブオプションを追加した。
+- 'completeopt' オプションとの対称性のため、'wildmode' オプションに "noinsert"
+  値を追加した
+- チャネルが |Blob| メッセージを扱える |channel-open-options|。
+- undo/redo メッセージを抑制する "u" フラグを 'shortmess' に追加した: |shm-u|
+- |C-indenting| がコメントをより良く検出する。
+- 'comments' が C スタイルの "//" または "/*" コメントを定義している場合、|%|
+  コマンドはコメント内の括弧をスキップする。
+- |package-hlyank| は、最後に put された領域も任意でハイライトできるようになっ
+  た。
+- 'statusline' で %0{} をサポートし、式の結果をそのまま挿入し、先頭の空白を削
+  除しない |stl-%0{|。
+- 生成されるセッションファイルおよびビューファイルは Vim9 script で書かれる。
+  |:mksession|、|:mkview|、および |:mkvimrc| を参照
+- term_start() の "term_finish" オプションが "noclose" 値をサポートする。
+- stdin/stdout を使用してチャネル経由で Vim を制御する |channel-stdio|。
+- 'tagfunc' が :tag の補完にも使用されるようになった。
+- 'completeopt' が、ファイル名補完で 'path' オプションを参照させる新しい値
+  "pathopt" を受け付ける |i_CTRL-X_CTRL-F|。
+- |:find| および |:cd| の補完が、'path' および 'cdpath' の "**N" 深さ制限子を
+  扱うようになった。
 
 プラットフォーム固有 ~
 --------------------
-- DirectWrite (Win32) 用の 'guifont' で OpenType フォント機能をサポートする
-- MS-Windows用の strptime() のフォールバックを追加。
-- NSIS インストーラが改修された (Win32):
-  - ユーザー単位およびマシン単位でのインストールに対応する。
-  - インストールディレクトリの構成を変更する。
-  - バッチファイルを Vim ランチャーに置き換える。
-  - Vim ディレクトリを PATH に追加する機能に対応する。
-  - コマンドラインオプションによるインストールコンポーネントの選択に対応する。
-  - ソースコードを vim/vim-win32-installer リポジトリに移動する。
+- DirectWrite (Win32) の 'guifont' で OpenType フォント機能をサポート
+- MS-Windows 用の strptime() フォールバックを含める
+- NSIS インストーラが作り直された (Win32):
+  - ユーザーごとおよびマシンごとのインストールをサポート。
+  - インストールディレクトリの構造を変更。
+  - バッチファイルを Vim ランチャーに置き換え。
+  - Vim のディレクトリを PATH に追加することをサポート。
+  - コマンドラインオプションからインストールコンポーネントを選択することをサ
+    ポート。
+  - ソースコードを vim/vim-win32-installer リポジトリに移動。
 
 xxd ~
 ---
-C インクルード出力に終端ヌルバイトを追加するには、"-t" オプションを追加する
-(-i)。
+C インクルード出力 (-i) に終端の NUL バイトを追加する "-t" オプションを追加。
 
 							*changed-9.3*
-変更点 ~
-------
-- NeXTStep のサポートはパッチ v9.2.0122 で廃止された
-- |json_decode()| はより厳格になった: キーワードは小文字でなければならず、単独
+変更 ~
+----
+- NeXTStep のサポートはパッチ v9.2.0122 で打ち切られた
+- |json_decode()| がより厳格になった: キーワードは小文字でなければならず、単独
   のサロゲートは無効になった
-- |js_decode()| 単独のサロゲートを拒否する
-- 複数行の置換によって削除された行にある仮想テキストプロパティは、削除されるの
-  ではなく、結合された結果の行に移動される。
-- セキュリティ全体を向上させるため、モードラインで設定できるオプションはホワイ
-  トリストに登録されたものに限られる。詳細は 'modelinestrict' を参照。
-- Wayland のフォーカススティール機能 'wlsteal' は多くの問題を引き起こすため削
-  除した。必要に応じて、|clipboard-providers| 機能を使用して再実装できる。例に
-  ついては、|wayland-primary-selection| を参照。
-- Unix では、他のプラットフォームと同様に、単一ファイルを対象とした Ex コマン
-  ドのファイル名補完において、埋め込まれた空白文字がファイル名の一部として扱わ
-  れるようになった。
-- クライアントサーバーのソケットサーバーバックエンドを、チャネルと JSON を使用
-  するように書き換えた。
-- |complete()| によってトリガーされる補完処理中、CTRL-N と CTRL-P は挿入モード
-  のマッピングの対象となるようになった。
-- 代替ファイルレジスタ |quote#| をクリアすることが可能である。
-- |serverlist()| は、利用可能なすべてのサーバー名のリストを返すことができる。
-- 端末が色表示に対応していない場合の見た目を改善する。
-- 256 色以下の端末における diff のハイライトを改善する。
-- |listener_add()| はオプションの辞書を受け取り、変更によって生成されたテキス
-  ト |listener-text| を含めることができる。
-- |extend()| と |extendnew()| は、|Blobs| も受け付ける。
-- 'eventignore' によってイベントが無視されている間に発生した変更や操作に対し
-  て、|CursorMoved| などのイベントが後から発火することはなくなった。
-- |ch_sendexpr()| は、応答が不要な場合、"lsp" モードにおいて数値以外の "id" を
-  受け入れるため、サーバーからのリクエストに応答することが可能である。
-- |complete_info()| は、"auto" 項目を介して、手動でトリガーされた補完と自動的
-  にトリガーされた補完を区別できる。
-- fold 関数は、オプションの {winid} 引数をとる。
-- |DiffUpdated| 自動コマンドの実行中にウィンドウレイアウトを変更することは許可
-  されなくなった。
-- 'cursorline' が設定されている場合、ハイライトグループ |hl-CursorLineFold| お
-  よび |hl-CursorLineSign| が常に使用される。
-- 行の上部にある仮想テキストが、|screenpos()| および |virtcol()| でカウントさ
-  れるようになった。
-- |t_AU| および |t_8u| のデフォルト値では、|underline| や |undercurl| の色の各
-  パラメータをコロンで区切る形式が用いられている。
-- |fo-j| による行の連結は、'comments' 内の 'f' フラグ付きのコメント文字列を保
-  持する。
-- |:delete| は、レジスタおよびカウントの後の |ex-flags| を、空白なしでも受け付
-  ける。
-- Amiga: 9.2.1505 の時点で arp サポートを削除した。
+- |js_decode()| が単独のサロゲートを拒否する
+- 複数行の置換で削除された行の仮想テキストプロパティは、削除される代わりに、結
+  果として結合された行に移動される。
+- 全体的なセキュリティを向上させるため、少数のホワイトリストに載ったオプション
+  のみがモードラインで設定できる。詳細は以下を参照: 'modelinestrict'
+- 多すぎる問題を引き起こし、必要な場合は |clipboard-providers| 機能を使用して
+  再実装できるようになったため、Wayland のフォーカス奪取機能 'wlsteal' を削除
+  した。例は |wayland-primary-selection| を参照。
+- Unix で、単一ファイルの Ex コマンドのファイル名補完は、他のプラットフォーム
+  と同様に、埋め込まれた空白をファイル名の一部として扱うようになった。
+- clientserver の socketserver バックエンドを、チャネルおよび JSON を使用する
+  ように書き直した。
+- |complete()| によって開始された補完の間、CTRL-N および CTRL-P は挿入モードの
+  マッピングの対象になった。
+- 代替ファイルレジスタ |quote#| をクリアできる。
+- |serverlist()| が使用可能な全てのサーバー名のリストを返すことができる。
+- 端末が色をサポートしない場合の見た目を改善。
+- 256 色以下の端末での差分ハイライトを改善。
+- |listener_add()| がオプションの辞書を受け付け、変更の結果のテキストを含める
+  ことができる |listener-text|。
+- |extend()| および |extendnew()| が |Blobs| も受け付ける。
+- |CursorMoved| のようなイベントは、'eventignore' で無視されていた間に起きたこ
+  とに対しては発生しなくなった。
+- 応答が期待されない時、|ch_sendexpr()| は "lsp" モードで数値以外の "id" を受
+  け付けるため、サーバーからのリクエストに応答できる。
+- |complete_info()| は "auto" 項目で、手動および自動で開始された補完を区別でき
+  る。
+- 折り畳み関数は省略可能な {winid} パラメータを取る。
+- |DiffUpdated| 自動コマンドの間にウィンドウレイアウトを変更することは、もはや
+  許可されない。
+- 'cursorline' が設定されている時、ハイライトグループ |hl-CursorLineFold| およ
+  び |hl-CursorLineSign| は常に使用される。
+- 行の上の仮想テキストは、|screenpos()| および |virtcol()| で数えられるように
+  なった。
+- |t_AU| および |t_8u| のデフォルト値は、|underline| および |undercurl| の色の
+  パラメータを区切るためにコロンを使用する。
+- |fo-j| での行の連結は、'comments' 内の 'f' フラグを持つコメント文字列を保持
+  する。
+- |:delete| は、レジスタおよびカウントの後に空白なしでも |ex-flags| を受け付け
+  る。
+- Amiga: 9.2.1505 で arp のサポートを削除した。
 
 							*added-9.3*
-追加要素 ~
---------
-さまざまな構文、インデント、その他のプラグインが追加された。
+追加 ~
+----
+様々な構文、インデント、およびその他のプラグインが追加された。
 
 関数: ~
 
-|ch_listen()|		{address} でリッスンする
+|ch_listen()|		{address} で待ち受ける
 |getbgcolor()|		背景色を RGB 値として返す
 |getinfo()|		引数の定義を取得する
 |image_add()|		画像を追加し、ハンドルを返す
 |image_discard()|	画像ハンドルを破棄する
-|image_info()|		画像に関する情報を取得する
+|image_info()|		画像についての情報を取得する
 |tabpanel_getinfo()|	|tabpanel| の現在の状態を取得する
 |tabpanel_scroll()|	|tabpanel| をスクロールする
 
 自動コマンド: ~
 
 |SessionLoadPre|	|Session| ファイルを読み込む前
-|TextPutPost|		テキストが貼り付けされた後
-|TextPutPre|		テキストが貼り付けされる前
+|TextPutPost|		テキストを put した後
+|TextPutPre|		テキストを put する前
 
 オプション: ~
 
-'imageprotocol'		どの端末で画像バックエンドを使用するか
-'modelinestrict'	モードラインからは安全なオプションのみを設定できるよう
-			にする。
-'pumopt'		ポップアップメニューの追加オプション。
-'scrolloffpad'		カーソルをファイルの末尾で垂直方向に中央揃えする。
-'statuslineopt'		'statusline' の高さを設定するための、ウィンドウローカ
-			ルな追加オプション。
+'imageprotocol'		どの端末にどの画像バックエンドを使用するか
+'modelinestrict'	安全なオプションのみをモードラインから設定できるようにする。
+'pumopt'		ポップアップメニューの追加のオプション。
+'scrolloffpad'		ファイルの末尾でカーソルを垂直方向の中央に置く。
+'statuslineopt'		高さを設定するための、'statusline' 用の追加のウィンド
+			ウローカルオプション。
 't_BS'			同期更新を開始する。
 't_ES'			同期更新を終了する。
-'termresize'		端末のサイズ変更イベントを処理するメソッド。
 'tagsecure'		タグコマンドを使用してリモートファイルを開かない
-'termsync'		ターミナル DEC 2026 同期モードのサポートを有効にする。
-'winhighlight'		ウィンドウローカルのハイライトグループのマッピング
+'termresize'		端末のリサイズイベントの処理方法。
+'termsync'		端末の DEC 2026 同期モードのサポートを有効にする。
+'winhighlight'		ウィンドウローカルのハイライトグループのマッピング。
 
 ハイライト: ~
 
-|hl-VertSplitNC|	非カレントウィンドウのカラム区切り。
+|hl-VertSplitNC|	非カレントウィンドウの桁区切り。
 |hl-Popup|		ポップアップウィンドウの本体。
 |hl-PopupBorder|	ポップアップウィンドウのボーダー。
 |hl-PopupTitle|		ポップアップウィンドウのタイトル。
 
 Vim 変数: ~
 
-|v:imagebackend|	カレントの 'imageprotocol'
+|v:imagebackend|	現在の 'imageprotocol'
 
 Vim 引数: ~
 
-|--stdio-channel|	標準入力/標準出力を使用したチャネル経由で Vim を制御す
-			る |channel-stdio|
+|--stdio-channel|	stdin/stdout を使用してチャネル経由で Vim を制御する
+			|channel-stdio|
 
-構成の切り替え: ~
+configure スイッチ: ~
 
---enable-hardcopy-pango Pango |:hardcopy| バックエンドを有効にする
-			|pango-printing|
---enable-pixman		画像処理用の Pixman ライブラリを有効にする
+--enable-hardcopy-pango	Pango |:hardcopy| バックエンドを有効にする |pango-printing|
+--enable-pixman		画像処理のために Pixman ライブラリを有効にする
 
 ==============================================================================
 ☆パッチ					*patches-9.3* *bug-fixes-9.3*
