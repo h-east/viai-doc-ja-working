@@ -143,6 +143,7 @@ viai-editor/viai-doc-ja へ反映する。
 - 修飾キーの名前 (shift、control、alt、meta、command、super など) は、
   原文の大文字・小文字のままとし、訳さない (例: 「shift が押されている」、
   「Shift-a」)。
+- "(same as above)" は「(同上)」と訳す。
 - "forward"、"backward" は「前方」、「後方」と訳す。"before"、"after" は
   「前」、「後ろ」と訳し、「前方」、「後方」は使わない。
 - 記号の名前の "backtick" は「バッククォート」、"backslash" は「バック
