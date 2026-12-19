@@ -1423,20 +1423,20 @@ Note: このスクリプトで ":&" の代わりに "&" を使った場合、|E1
 >
 <							*vim9-unpack-ignore*
 アンパック代入 (分割代入) では、関数の引数を無視できるのと同様に、アンダースコ
-アを使ってリストの要素を無視できる:
+アを使ってリストの項目を無視できる:
 >vim9
 	vim9script
 	var theList: list<string> = ['A', 'M', 'Z']
-	var [first, _, last] = theList	# 2 番目の要素を無視する
+	var [first, _, last] = theList	# 2 番目の項目を無視する
 	echo $"{first} to {last}"
 <
-残りの要素を全て無視するには、"; _" を使う:
+残りの項目を全て無視するには、"; _" を使う:
 >vim9
 	vim9script
 	def GetNameCountry(): list<string>
 	  return ['Kamoga', 'Kibaale', 'Uganda', '9', 'M']
 	enddef
-	# アンパックする。2 番目および 3 番目より後の全ての要素を無視する:
+	# アンパックする。2 番目および 3 番目より後の全ての項目を無視する:
 	var [name, _, country; _] = GetNameCountry()
 	echo $"{name} lives in {country}"
 <
@@ -1452,8 +1452,8 @@ Note: このスクリプトで ":&" の代わりに "&" を使った場合、|E1
 言する方が、通常は理解しやすい。
 
 宣言された型を持たない変数の型は、それが得る値の型である。";" の後の変数は残り
-の要素を得る: リストの場合、これは同じメンバー型のリストであり、タプルの場合、
-これは残りの要素の型のタプルである:
+の項目を得る: リストの場合、これは同じメンバー型のリストであり、タプルの場合、
+これは残りの項目の型のタプルである:
 >vim9
 	vim9script
 	var [v1; v2] = [8, 9, 10]	  # v2 は型 list<number> を持つ
@@ -1464,7 +1464,7 @@ Note: このスクリプトで ":&" の代わりに "&" を使った場合、|E1
 	echo $"{v3->printf('%12S')}  {v3->typename()}"
 	echo $"{v4->printf('%12S')}  {v4->typename()}"
 <
-値が型 "any" を持つ時、要素の型は分からず、全ての変数は型 "any" を得る。
+値が型 "any" を持つ時、項目の型は分からず、全ての変数は型 "any" を得る。
 
 							*E1163*
 アンパックする時、型の不一致は E1163 が発生する。例えば、組み込み関数
@@ -1528,7 +1528,7 @@ Note: 定数は ALL_CAPS で書くのが一般的であり、このヘルプフ�
 >vim9
 	vim9script
 	final ln: list<number> = [7]
-	ln[1] = 9		# リストに要素を追加する (:final では問題ない)
+	ln[1] = 9		# リストに項目を追加する (:final では問題ない)
 	ln->add(10)		# リストに追加する別の方法
 	ln->extend([11, 12])	# リストでリストを拡張する
 	ln[0] = 8		# 値の変更も問題ない
@@ -1536,7 +1536,7 @@ Note: 定数は ALL_CAPS で書くのが一般的であり、このヘルプフ�
 	final f1125: list<any>	# E1125: Final requires a value
 <
 定数は値自体にのみ適用され、それが参照するものには適用されない。
-"females" リスト内のものを除き、全ての要素が定数/ロックされていることを示す例:
+"females" リスト内のものを除き、全ての項目が定数/ロックされていることを示す例:
 >vim9
 	vim9script
 	final females: list<string> = ['Martha']
@@ -1798,7 +1798,7 @@ Note: func 型を明示的に指定するのは冗長に見えるかもしれな
 	echowindow $"Your choice was {fruit}"
 <
 	Note: "..._" が無いと、関数は失敗する。|input()| の {completion} 引数
-	は 3 つのリストの要素 (ArgLead、CmdLine、および CursorPos) を持つ。出
+	は 3 つのリストの項目 (ArgLead、CmdLine、および CursorPos) を持つ。出
 	力リストを作るのにいずれも必要ないので、"..._" を使うのが望ましいが、
 	"...l: list<any>" でも動作する)。|:command-completion-custom| を参照。
 
@@ -1883,7 +1883,7 @@ Note: func 型を明示的に指定するのは冗長に見えるかもしれな
 	    }
 	  }
 <
-これを避けるには、辞書の "}" を最後の要素の後ろに置く:
+これを避けるには、辞書の "}" を最後の項目の後ろに置く:
 >vim9
 	vim9script
 	command WorkingNewCommand {
@@ -2277,7 +2277,7 @@ Vim9 script は空白の適切な使用を強制する。例えば、変数代�
 <
 以下では空白は許されない:
 							*E1068*
-- 辞書のキーと値のペアまたはリストの要素を区切るコンマの前 (タプルでは許され
+- 辞書のキーと値のペアまたはリストの項目を区切るコンマの前 (タプルでは許され
   る)。例:
 >vim9
 	vim9cmd echo (1 , 2)        # (1, 2)  [Note: Vim はタプルを正規化する]
@@ -2760,10 +2760,10 @@ for ループ ~
 	enddef
 	defcompile
 <
-旧来の Vim script には、リストに対する for ループが、現在の要素または前の要素
-での要素の削除を扱えるようにするいくつかの仕掛けがある。Vim9 script では、コン
+旧来の Vim script には、リストに対する for ループが、現在の項目または前の項目
+での項目の削除を扱えるようにするいくつかの仕掛けがある。Vim9 script では、コン
 パイルされないスコープで同じ仕掛けが適用される。しかし、コンパイルされる Vim9
-script のスコープでは、要素が削除された時、リストの後続の要素はスキップされ
+script のスコープでは、項目が削除された時、リストの後続の項目はスキップされ
 ("イテレータの無効化")、Python および Ruby で見られるのと同じ結果になる。以下
 のスクリプトは、コンパイルされない Vim9 script のスコープとコンパイルされる
 Vim9 script のスコープでの異なる振る舞いを示す:
@@ -4034,14 +4034,14 @@ expr オプションで :def 関数を呼ぶ ~
 <
 							*tuple-type*
 タプル型は以下の方法で宣言できる:
-tuple<number>			|Number| 型の 1 つの要素を持つタプル
-tuple<number, string>		|Number| および |String| 型の 2 つの要素を持つ
+tuple<number>			|Number| 型の 1 つの項目を持つタプル
+tuple<number, string>		|Number| および |String| 型の 2 つの項目を持つ
 				タプル
 tuple<number, float, bool>	|Number|、|Float|、および |Boolean| 型の 3 つ
-				の要素を持つタプル
-tuple<...list<number>>		|Number| 型の 0 個以上の要素を持つ可変長タプル
-tuple<number, ...list<string>>	|Number| 型の要素と、それに続く |String| 型の
-				0 個以上の要素を持つタプル
+				の項目を持つタプル
+tuple<...list<number>>		|Number| 型の 0 個以上の項目を持つ可変長タプル
+tuple<number, ...list<string>>	|Number| 型の項目と、それに続く |String| 型の
+				0 個以上の項目を持つタプル
 
 例:
 >vim9
@@ -4053,7 +4053,7 @@ tuple<number, ...list<string>>	|Number| 型の要素と、それに続く |Strin
 	var t5: tuple<number, ...list<string>> = (3, 'a', 'b', 'c', 'd')
 <
 							*variadic-tuple* *E1539*
-可変長タプルは同じ型の 0 個以上の要素を持つ。可変長タプルの型はリスト型で終わ
+可変長タプルは同じ型の 0 個以上の項目を持つ。可変長タプルの型はリスト型で終わ
 らなければならない。そうでない場合、E1539 が発生する。例:
 >vim9
 	vim9script
@@ -4365,7 +4365,7 @@ Vim は "b:two" の型を知らないため、式は list<any> になる。実�
 入の前にリストが宣言された型に一致することを検証する。
 
 							*type-casting*
-より具体的な型チェックを得るには、型キャストを使う。これは、リストの要素が宣言
+より具体的な型チェックを得るには、型キャストを使う。これは、リストの項目が宣言
 された型に一致するかどうかをチェックするのではなく、リストを構築する前に変数の
 型をチェックする。例: >
 	var l: list<number> = [1, <number>b:two]
@@ -4671,7 +4671,7 @@ Vim9 script では、これはより厳密になった。ほとんどの場所�
 	let &laststatus=v:true
 	vim9cmd &laststatus = true
 <
-1 つの帰結として、|map()| に与えられたリストまたは辞書の要素の型は、その型が宣
+1 つの帰結として、|map()| に与えられたリストまたは辞書の項目の型は、その型が宣
 言されているか、または推論されているとき、変わってはならない。例えば、このリス
 トの型は旧来の Vim script では正常に変更される:
 >vim
@@ -4722,15 +4722,15 @@ Vim9 script では、これはより厳密になった。ほとんどの場所�
 のリストは変更されないため (上記の "echo mylist" が示すように)、その型安全性は
 必要ない。
 
-要素の型が宣言されていないか、または "<any>" であると決定された場合、後ですべ
-ての要素が同じ型になったとしても、それは変わらない。しかし、`mapnew()` が使わ
+項目の型が宣言されていないか、または "<any>" であると決定された場合、後ですべ
+ての項目が同じ型になったとしても、それは変わらない。しかし、`mapnew()` が使わ
 れたとき、推論により、新しいリストは存在する型を反映する。例:
 >vim9
 	vim9script
 	# list<any>
 	var mylist = [1, '2']			# 型が混在、つまり list<any>
 	echo (mylist, mylist->typename())	# ([1, '2'], 'list<any>')
-	mylist->map((_, v) => $"item {v}")	# すべての要素が文字列になった
+	mylist->map((_, v) => $"item {v}")	# すべての項目が文字列になった
 	echo (mylist, mylist->typename())	# 両方とも文字列だが、list<any>
 	# mapnew()
 	var newlist = mylist->mapnew((_, v) => v)
@@ -4975,8 +4975,8 @@ Vim には、なじみのある null 値はない。代わりに、|null_string|
 	var j3 = null_job
 	echo (j1 == j2) == (j2 == j3)  # true (同等、区別できない)
 <
-リスト、タプル、または辞書が宣言されるとき、要素の型が指定されていない場合、そ
-れは推論できない。そのため、要素の型は既定で "any" になる:
+リスト、タプル、または辞書が宣言されるとき、項目の型が指定されていない場合、そ
+れは推論できない。そのため、項目の型は既定で "any" になる:
 >vim9
 	vim9script
 	var [t1, t2] = [(), null_tuple]
@@ -5263,7 +5263,7 @@ null_<type> と等しいが、同じインスタンスではない:
 >vim9
 	vim9script
 	def Outer(): void
-	  # リストの最初の要素またはデフォルト値のどちらかを返す
+	  # リストの最初の項目またはデフォルト値のどちらかを返す
 	  def FirstOrDefault<T, U>(lst: list<T>, default: U): any
 	    return lst->len() > 0 ? lst[0] : default
 	  enddef

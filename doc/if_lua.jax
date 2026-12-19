@@ -271,17 +271,17 @@ NOTE: パッチ 8.2.1066 で、配列のインデックスは 0 始まりから 
 
 プロパティ
 ----------
-	o "#l" はリスト "l" 内の要素数で、Vim の "len(l)" と等価である。
-	o "l[k]" は "l" 内の k 番目の要素を返す; "l" は Lua と同様に 1 始ま
-	    りである。k 番目の要素を変更するには、単に "l[k] = newitem" とする;
-	    特に、"l[k] = nil" は "l" から k 番目の要素を削除する。要素は
+	o "#l" はリスト "l" 内の項目数で、Vim の "len(l)" と等価である。
+	o "l[k]" は "l" 内の k 番目の項目を返す; "l" は Lua と同様に 1 始ま
+	    りである。k 番目の項目を変更するには、単に "l[k] = newitem" とする;
+	    特に、"l[k] = nil" は "l" から k 番目の項目を削除する。項目は
 	    "l[#l + 1] = newitem" でリストの末尾に追加できる
 	o "l()" は "l" のイテレータを返す。
-	o "table.insert(l, newitem)" はリストの末尾に要素を挿入する。(Lua
+	o "table.insert(l, newitem)" はリストの末尾に項目を挿入する。(Lua
 	    5.3 以降のみ)
-	o "table.insert(l, position, newitem)" は指定された位置に要素を挿入
+	o "table.insert(l, position, newitem)" は指定された位置に項目を挿入
 	    する。"position" は 1 始まりである。(Lua 5.3 以降のみ)
-	o "table.remove(l, position)" は指定された位置の要素を削除する。
+	o "table.remove(l, position)" は指定された位置の項目を削除する。
 	    "position" は 1 始まりである。
 
 
@@ -298,7 +298,7 @@ NOTE: パッチ 8.2.1066 で、配列のインデックスは 0 始まりから 
 	:lua l:add(vim.list())
 	:lua l[1] = math.pi
 	:echo l[0] " 3.141593
-	:lua l[1] = nil -- 最初の要素を削除
+	:lua l[1] = nil -- 最初の項目を削除
 	:lua l:insert(true, 1)
 	:lua print(l, #l, l[1], l[2])
 	:lua l[#l + 1] = 'value'
@@ -315,7 +315,7 @@ NOTE: パッチ 8.2.1066 で、配列のインデックスは 0 始まりから 
 
 プロパティ
 ----------
-	o "#d" は辞書 "d" 内の要素数で、Vim の "len(d)" と等価である。
+	o "#d" は辞書 "d" 内の項目数で、Vim の "len(d)" と等価である。
 	o "d.key" または "d['key']" は "d" 内のエントリ "key" の値を返す。
 	    このキーのエントリを変更するには、単に "d.key = newvalue" とする;
 	    特に、"d.key = nil" は "d" からエントリを削除する。
@@ -341,9 +341,9 @@ Blob userdata は vim の blob を表す。blob "b" は以下のプロパティ�
 プロパティ
 ----------
 	o "#b" は blob "b" の長さで、Vim の "len(b)" と等価である。
-	o "b[k]" は "b" 内の k 番目の要素を返す; "b" は Vim と同様に 0 始ま
+	o "b[k]" は "b" 内の k 番目の項目を返す; "b" は Vim と同様に 0 始ま
 	    りである。負の "k" は、これも Vim と同様に末尾から数えるので、
-	    "b[-1]" は最後の要素である。k 番目の要素を変更するには、単に
+	    "b[-1]" は最後の項目である。k 番目の項目を変更するには、単に
 	    "b[k] = number" とする; "b[#b] = number" で末尾にバイトを追加でき
 	    る。
 
