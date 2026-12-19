@@ -49,8 +49,10 @@ def blank(w):
 
 
 def heading(line):
-    # The text of a heading, without the tags aligned at its end.
-    return re.sub(r'\t[\t ]*(?:[*|][^*|\s]+[*|][\t ]*)+$', '', line).rstrip()
+    # The text of a heading, without the tags aligned at its end and without
+    # the "~" that marks a heading.
+    line = re.sub(r'\t[\t ]*(?:[*|][^*|\s]+[*|][\t ]*)+$', '', line).rstrip()
+    return re.sub(r'\s*~$', '', line)
 
 
 def underline(en, n, out):
