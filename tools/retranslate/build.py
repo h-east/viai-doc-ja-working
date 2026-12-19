@@ -78,6 +78,8 @@ def run_vim(path, lnums, listfile):
         # 'formatoptions' of a help file in the maintainer's Vim, plus "n".
         'setlocal formatoptions=tcqlmMn formatlistpat=^\\\\s*-\\\\+\\\\s\\\\+',
         'setlocal autoindent',
+        # No comment leaders: a paragraph may start with "%" or "#".
+        'setlocal comments=',
         'let s:off = 0',
         'let s:res = []',
         f'for s:l in {lnums}',
