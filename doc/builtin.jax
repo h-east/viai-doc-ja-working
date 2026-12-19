@@ -1,4 +1,4 @@
-*builtin.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 09
+*builtin.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI リファレンスマニュアル
@@ -1484,7 +1484,7 @@ bindtextdomain({package}, {path})			*bindtextdomain()*
 
 
 blob2list({blob})					*blob2list()*
-		Blob {blob} 内の各バイトの数値を含むリストを返す。例: >
+		|Blob| {blob} 内の各バイトの数値を含む |List| を返す。例: >
 			blob2list(0z0102.0304)	[1, 2, 3, 4] を返す
 			blob2list(0z)		[] を返す
 <		エラーの場合、空のリストを返す。|list2blob()| はその逆を行う。
@@ -1496,8 +1496,8 @@ blob2list({blob})					*blob2list()*
 
 
 blob2str({blob} [, {options}])				*blob2str()*
-		{blob} 内のバイトを文字に変換して、現在の 'encoding' の文字列
-		のリストを返す。
+		{blob} 内のバイトを文字に変換して、現在の 'encoding' の
+		|String| の |List| を返す。
 
 		blob 内の各 <NL> バイトは文字列の終わりとして解釈され、新しい
 		リストの項目が追加される。blob 内の各 <NUL> バイトは <NL> 文字
@@ -2577,7 +2577,7 @@ diff({fromlist}, {tolist} [, {options}])		*diff()*
 		{options} の省略可能な "output" 項目は、返される差分形式を指定
 		する。以下の値がサポートされている:
 		    indices	開始および終了のインデックス、および各 diff
-				hunk の文字列の数のリストを返す。
+				hunk の文字列の数の |List| を返す。
 		    unified	unified 形式の差分出力を文字列として返す。これ
 				がデフォルトである。
 
@@ -2704,7 +2704,7 @@ digraph_get({chars})					*digraph_get()* *E1214*
 
 
 digraph_getlist([{listall}])				*digraph_getlist()*
-		ダイグラフのリストを返す。引数 {listall} が与えられ、それが
+		ダイグラフの |List| を返す。引数 {listall} が与えられ、それが
 		TRUE の場合、デフォルトのダイグラフを含むすべてのダイグラフを
 		返す。そうでない場合、ユーザー定義のダイグラフだけを返す。
 
@@ -2935,15 +2935,15 @@ execute({command} [, {silent}])				*execute()*
 		デフォルトは "silent" である。Note "silent!" の場合、`:redir`
 		とは異なり、エラーメッセージは捨てられることに注意。外部コマン
 		ドを使う場合、画面が乱れるかもしれないので、代わりに
-		`system()` を使う。
+		|system()| を使う。
 							*E930*
 		{command} の中のどこでも `:redir` を使うことはできない。
 
-		行のリストを得るには、結果に `split()` を使う: >
+		行のリストを得るには、結果に |split()| を使う: >
 			execute('args')->split("\n")
 
 <		カレントウィンドウ以外のウィンドウでコマンドを実行するには、
-		`win_execute()` を使う。
+		|win_execute()| を使う。
 
 		再帰的に使われた場合、再帰呼び出しの出力は上位レベルの呼び出し
 		の出力に含まれない。
@@ -2974,7 +2974,7 @@ exists({expr})						*exists()*
 		場合は 0 である。
 
 		Note: コンパイルされた |:def| 関数の中では、評価は実行時に行わ
-		れる。式をコンパイル時に評価するには `exists_compiled()` を使
+		れる。式をコンパイル時に評価するには |exists_compiled()| を使
 		う。
 
 		サポートされている機能をチェックするには |has()| を使う。
@@ -3078,13 +3078,13 @@ exists({expr})						*exists()*
 
 
 exists_compiled({expr})					*exists_compiled()*
-		`exists()` と同様だが、コンパイル時に評価される。これは、そう
+		|exists()| と同様だが、コンパイル時に評価される。これは、そう
 		しないとエラーになる関数が使われているブロックをスキップするの
 		に便利である: >
 			if exists_compiled('*ThatFunction')
 			   ThatFunction('works')
 			endif
-<		`exists()` が使われた場合、ThatFunction() が定義されていない場
+<		|exists()| が使われた場合、ThatFunction() が定義されていない場
 		合にコンパイルエラーが出るだろう。
 
 		{expr} はリテラル文字列でなければならない。 *E1232*
@@ -4116,7 +4116,7 @@ getbufinfo([{dict}])
 getbufline({buf}, {lnum} [, {end}])			*getbufline()*
 		バッファ {buf} の {lnum} から {end} まで (両端を含む) の行を持
 		つ |List| を返す。{end} が省略された場合、行 {lnum} だけを持つ
-		|List| が返される。その行だけを取得するには `getbufoneline()`
+		|List| が返される。その行だけを取得するには |getbufoneline()|
 		を参照。
 
 		{buf} の使い方については、上記の |bufname()| を参照。
@@ -4145,7 +4145,7 @@ getbufline({buf}, {lnum} [, {end}])			*getbufline()*
 
 
 getbufoneline({buf}, {lnum})				*getbufoneline()*
-		`getbufline()` とまったく同様だが、1 行だけを取得し、それを文
+		|getbufline()| とまったく同様だが、1 行だけを取得し、それを文
 		字列として返す。
 
 		戻り値の型: |String|
@@ -4512,7 +4512,7 @@ getcmdwintype()						*getcmdwintype()*
 
 
 getcompletion({pat}, {type} [, {filtered}])		*getcompletion()*
-		コマンドライン補完のマッチのリストを返す。文字列の引数 {type}
+		コマンドライン補完のマッチの |List| を返す。文字列の引数 {type}
 		は何に対するものかを指定する。以下の補完の種類がサポートされて
 		いる:
 
@@ -5226,7 +5226,7 @@ getpos({expr})						*getpos()*
 		の桁は |v:maxcol| に等しい大きな数値である。
 		|v:maxcol| に等しい非常に大きな桁番号が返されることがあり、そ
 		の場合、それは "行末の後ろ" を意味する。
-		{expr} が無効な場合、すべてゼロのリストを返す。
+		{expr} が無効な場合、すべてゼロの |List| を返す。
 
 		これはマークの位置を保存および復元するのに使える: >
 			let save_a_mark = getpos("'a")
@@ -5422,7 +5422,7 @@ getreginfo([{regname}])					*getreginfo()*
 
 
 getregion({pos1}, {pos2} [, {opts}])			*getregion()*
-		バッファから {pos1} から {pos2} までの文字列のリストを返す。
+		バッファから {pos1} から {pos2} までの文字列の |List| を返す。
 
 		{pos1} および {pos2} はどちらも 4 つの数値を持つ |List| でなけ
 		ればならない。
@@ -5480,7 +5480,7 @@ getregion({pos1}, {pos2} [, {opts}])			*getregion()*
 
 getregionpos({pos1}, {pos2} [, {opts}])			*getregionpos()*
 		|getregion()| と同じだが、{pos1} および {pos2} によって区切ら
-		れるバッファテキストの区間を記述する位置のリストを返す。
+		れるバッファテキストの区間を記述する位置の |List| を返す。
 		区間は、各行に対する位置のペアである: >
 			[[{startpos}, {endpos}], ...]
 <
@@ -6174,10 +6174,10 @@ hlexists({name})					*hlexists()*
 
 
 hlget([{name} [, {resolve}]])				*hlget()*
-		すべてのハイライトグループの属性のリストを返す。省略可能な
+		すべてのハイライトグループの属性の |List| を返す。省略可能な
 		{name} が指定された場合、指定されたハイライトグループの属性だ
-		けを持つリストを返す。ハイライトグループ {name} が存在しない場
-		合、空のリストを返す。
+		けを持つ |List| を返す。ハイライトグループ {name} が存在しない
+		場合、空のリストを返す。
 
 		省略可能な引数 {resolve} が v:true に設定され、ハイライトグルー
 		プ {name} が別のグループにリンクされている場合、リンクは再帰的
@@ -6489,7 +6489,7 @@ image_discard({id})					*image_discard()*
 
 
 image_info([{id}])					*image_info()* *E1587*
-		読み込まれた画像についての情報を持つリストを返す。
+		読み込まれた画像についての情報を持つ |List| を返す。
 		{id} が与えられた時、この画像についての情報だけが返される。無
 		効な画像 ID を使うとエラーになる。
 
@@ -6855,7 +6855,7 @@ js_encode({expr})					*js_encode()*
 			[1,v:none,{"one":1},v:none] ~
 		は以下のようにエンコードされる:
 			[1,,{one:1},,] ~
-		一方、json_encode() は以下を生成する:
+		一方、|json_encode()| は以下を生成する:
 			[1,null,{"one":1},null] ~
 		このエンコーディングは JavaScript に対して有効である。特に省略
 		可能な項目を持つ配列を使う時、それは JSON より効率的である。
@@ -8427,8 +8427,8 @@ nr2char({expr} [, {utf8}])				*nr2char()*
 
 or({expr}, {expr})					*or()*
 		2 つの引数のビット単位の OR。引数は数値に変換される。リスト、
-		辞書または浮動小数点数の引数はエラーになる。`and()` および
-		`xor()` も参照。
+		辞書または浮動小数点数の引数はエラーになる。|and()| および
+		|xor()| も参照。
 		例: >
 			:let bits = or(bits, 0x80)
 <		|method| としても使用できる: >
@@ -8540,7 +8540,7 @@ printf({fmt} [, {expr1} ...])				*printf()*
 		|method| として使用する時、ベースは第 2 引数として渡される: >
 			Compute()->printf("result: %d")
 <
-		項目をリストとして渡すには `call()` を使うことができる。
+		項目をリストとして渡すには |call()| を使うことができる。
 
 		よく使われる項目は以下である:
 		  %s	文字列
@@ -9074,7 +9074,8 @@ readblob({fname} [, {offset} [, {size}]])		*readblob()*
 
 
 readdir({directory} [, {expr} [, {dict}]])		*readdir()*
-		{directory} 内のファイル名およびディレクトリ名のリストを返す。
+		{directory} 内のファイル名およびディレクトリ名の |List| を返
+		す。
 		マッチの数を制限するなどの複雑なことをする必要が無い場合、
 		|glob()| を使うこともできる。
 		リストは (大文字小文字を区別して) ソートされる。ソート順を変え
@@ -9136,8 +9137,8 @@ readdir({directory} [, {expr} [, {dict}]])		*readdir()*
 
 readdirex({directory} [, {expr} [, {dict}]])		*readdirex()*
 		|readdir()| の拡張版。
-		{directory} 内のファイルおよびディレクトリの情報を持つ辞書のリ
-		ストを返す。
+		{directory} 内のファイルおよびディレクトリの情報を持つ
+		|Dictionaries| の |List| を返す。
 		これは、ディレクトリのリストを得るのと同時に、ファイルおよび
 		ディレクトリの属性を得たい場合に便利である。
 		これは、特に MS-Windows では、|readdir()| を呼んだ後に各ファイ
@@ -10197,7 +10198,7 @@ server2client({clientid}, {string})			*server2client()*
 
 
 serverlist([{dict}])					*serverlist()*
-		使用可能なサーバー名のリストを 1 行に 1 つずつ返す。
+		使用可能なサーバー名を 1 行に 1 つずつ返す。
 		サーバーが無いか、または情報が使用可能でないときは、空文字列が
 		返されるか、または以下の "list" オプションが使われているときは
 		空の |List| が返される。
@@ -11111,7 +11112,7 @@ sound_playevent({name} [, {callback}])			*sound_playevent()*
 
 <		MS-Windows: この関数では {callback} は動作しない。
 
-		サウンド ID を返し、それは `sound_stop()` に渡すことができる。
+		サウンド ID を返し、それは |sound_stop()| に渡すことができる。
 		音を再生できなかった場合はゼロを返す。
 
 		|method| としても使用できる: >
@@ -11123,7 +11124,7 @@ sound_playevent({name} [, {callback}])			*sound_playevent()*
 
 
 sound_playfile({path} [, {callback}])			*sound_playfile()*
-		`sound_playevent()` と同様だが、音声ファイル {path} を再生す
+		|sound_playevent()| と同様だが、音声ファイル {path} を再生す
 		る。{path} はフルパスでなければならない。Ubuntu では、このコマ
 		ンドで再生するファイルを見つけることができる: >
 		    :!find /usr/share/sounds -type f | grep -v index.theme
@@ -11137,16 +11138,16 @@ sound_playfile({path} [, {callback}])			*sound_playfile()*
 
 
 sound_stop({id})					*sound_stop()*
-		音 {id} の再生を停止する。{id} は以前に `sound_playevent()` ま
-		たは `sound_playfile()` によって返されたものでなければならな
+		音 {id} の再生を停止する。{id} は以前に |sound_playevent()| ま
+		たは |sound_playfile()| によって返されたものでなければならな
 		い。
 
 		一部の Linux システムでは、libcanberra-pulse パッケージが必要
 		な場合がある。そうでないと、音が停止しないことがある。
 
-		MS-Windows では、これは `sound_playevent()` によって開始された
+		MS-Windows では、これは |sound_playevent()| によって開始された
 		イベント音に対しては動作しない。イベント音を停止するには、
-		`sound_clear()` を使う。
+		|sound_clear()| を使う。
 
 		|method| としても使用できる: >
 			soundid->sound_stop()
@@ -11302,7 +11303,7 @@ state([{what}])						*state()*
 			  はトップレベルで発生し、|SafeStateAgain| はメッセー
 			  ジおよびコールバックを処理した後に発生する)。
 		- SafeState または SafeStateAgain が発生し、あなたの自動コマン
-		  ドを実行するとき、作業を今行うことができるかを `state()` で
+		  ドを実行するとき、作業を今行うことができるかを |state()| で
 		  確認し、できる場合はそれをキューから取り除いて実行する。
 		  キューが空になった場合は、その自動コマンドを削除する。
 		|mode()| も参照。
@@ -11389,7 +11390,8 @@ str2float({string} [, {quoted}])			*str2float()*
 
 
 str2list({string} [, {utf8}])				*str2list()*
-		文字列 {string} の各文字を表す数値を含むリストを返す。例: >
+		|String| {string} の各文字を表す数値を含む |List| を返す。例:
+>
 			str2list(" ")		returns [32]
 			str2list("ABC")		returns [65, 66, 67]
 <		|list2str()| はその逆を行う。
@@ -11854,11 +11856,11 @@ substitute({string}, {pat}, {sub}, {flags})		*substitute()*
 
 
 swapfilelist()						*swapfilelist()*
-		"vim -r" が表示するものと同様に、スワップファイル名のリストを
-		返す。|-r| コマンド引数を参照。'directory' オプションが調べる
-		ディレクトリに使われる。カレントディレクトリ内のスワップファイ
-		ルのリストだけを得たい場合、一時的に 'directory' をドットに設
-		定する: >
+		"vim -r" が表示するものと同様に、スワップファイル名の |List|
+		を返す。|-r| コマンド引数を参照。'directory' オプションが調べ
+		るディレクトリに使われる。カレントディレクトリ内のスワップファ
+		イルのリストだけを得たい場合、一時的に 'directory' をドットに
+		設定する: >
 			let save_dir = &directory
 			let &directory = '.'
 			let swapfiles = swapfilelist()
@@ -12408,7 +12410,7 @@ test_ 関数はここで説明されている: |test-functions-details|
 
 
 timer_info([{id}])					*timer_info()*
-		タイマーについての情報を持つリストを返す。
+		タイマーについての情報を持つ |List| を返す。
 		{id} が与えられたときは、このタイマーについての情報だけが返さ
 		れる。タイマー {id} が存在しないとき、空のリストが返される。
 		{id} が省略されたときは、全てのタイマーについての情報が返され
@@ -12995,7 +12997,7 @@ wildtrigger()						*wildtrigger()*
 
 
 win_execute({id}, {command} [, {silent}])		*win_execute()*
-		`execute()` と同様だが、ウィンドウ {id} のコンテキストで実行す
+		|execute()| と同様だが、ウィンドウ {id} のコンテキストで実行す
 		る。
 		そのウィンドウは、自動コマンドの発生またはディレクトリの変更な
 		しに、一時的にカレントウィンドウにされる。{command} を実行する
@@ -13003,7 +13005,7 @@ win_execute({id}, {command} [, {silent}])		*win_execute()*
 		る。必要な場合は `:noautocmd` を使う。
 		例: >
 			call win_execute(winid, 'set syntax=python')
-<		`setwinvar()` で同じことをすると、自動コマンドは発生せず、実際
+<		|setwinvar()| で同じことをすると、自動コマンドは発生せず、実際
 		には構文ハイライトは表示されない。
 							*E994*
 		ポップアップウィンドウでは全てのコマンドが許されているわけでは
@@ -13082,8 +13084,8 @@ win_gotoid({expr})					*win_gotoid()*
 
 
 win_id2tabwin({expr})					*win_id2tabwin()*
-		ID {expr} のウィンドウのタブ番号およびウィンドウ番号を持つリス
-		トを返す: [tabnr, winnr]。
+		ID {expr} のウィンドウのタブ番号およびウィンドウ番号を持つ
+		|List| を返す: [tabnr, winnr]。
 		ウィンドウが見つからない場合、[0, 0] を返す。
 
 		|method| としても使用できる: >
@@ -13467,8 +13469,8 @@ writefile({object}, {fname} [, {flags}])		*writefile()*
 
 xor({expr}, {expr})					*xor()*
 		2 つの引数のビット単位の XOR。引数は数値に変換される。リスト、
-		辞書または浮動小数点数の引数はエラーになる。`and()` および
-		`or()` も参照。
+		辞書または浮動小数点数の引数はエラーになる。|and()| および
+		|or()| も参照。
 		例: >
 			:let bits = xor(bits, 0x80)
 <
@@ -13720,7 +13722,7 @@ socketserver		ソケットサーバー機能付きでコンパイルされてい
 sodium			より良い暗号化サポートのために libsodium 付きでコンパ
 			イルされている
 sound			サウンドサポート付きでコンパイルされている。例えば
-			`sound_playevent()`
+			|sound_playevent()|
 spell			スペルチェックのサポート付きでコンパイルされている
 			|spell|。
 startuptime		|--startuptime| サポート付きでコンパイルされている。
