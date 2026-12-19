@@ -35,7 +35,11 @@ viai-editor/viai-doc-ja へ反映する。
   を作る。どちらも同じ commit に入れる。
 - 1 つの PR では 1 つのまとまりだけを扱う。大きいファイルは章ごとに
   分けてよい。
+- 新規翻訳と原文の更新の反映は別の PR にする。両方を同時に行う時は、
+  新規翻訳の PR の上に更新の PR を積む。
 - ブランチ名は `update-{ファイル名}` にする (例: `update-viai`)。
+- 同じファイルの PR を 2 つ同時に出す時は、2 つ目のブランチ名を
+  `update-{ファイル名}-2` にする (例: `update-builtin-2`)。
 - commit メッセージは `Update {ファイル名}.{txt,jax}` にする
   (例: `Update viai.{txt,jax}`)。`.jax` しか変更していない場合は
   `Update {ファイル名}.jax` にする (例: `Update builtin.jax`)。AI を
@@ -126,6 +130,11 @@ viai-editor/viai-doc-ja へ反映する。
   「セレクション」、章題の "Introduction" は「はじめに」と訳す。
 - "fuzzy" は「ファジー」と訳す (例: 「ファジーマッチ」)。"ambiguous" の訳
   の「曖昧」と区別するため、「あいまい」は使わない。
+- "item" は「項目」と訳し、「要素」は使わない (例: 「リストの各項目」、
+  「"name" 項目」)。"syntax item" は「構文アイテム」と訳す。"element"
+  および "component" は「要素」と訳す。
+- "assert" は「アサートする」と訳す (例: 「{cmd} が失敗することをアサー
+  トする」)。
 - "forward"、"backward" は「前方」、「後方」と訳す。"before"、"after" は
   「前」、「後ろ」と訳し、「前方」、「後方」は使わない。
 - 記号の名前の "backtick" は「バッククォート」、"backslash" は「バック
