@@ -1,4 +1,4 @@
-*eval.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 22
+*eval.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 21
 
 
 		  VIAI リファレンスマニュアル
@@ -1198,7 +1198,7 @@ MY_VAR_6		viminfo ファイル
 1 つのレベル内のすべての式は左から右に解析される。
 
 スタックを使い果たしてクラッシュするのを避けるため、式の入れ子は 1000 レベルの
-深さ (MSVC でビルドされたときは 300) に制限されている。 *E1169*
+深さ (MS-Windows では 300) に制限されている。 *E1169*
 
 
 expr1				*expr1* *ternary* *falsy-operator* *??* *E109*
