@@ -1,4 +1,4 @@
-*usr_02.txt*	For ViAI バージョン 1.0.  Last change: 2026 Aug 25
+*usr_02.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 22
 
 
 		     VIAI ユーザーマニュアル
@@ -594,17 +594,22 @@ Vim エディタには、エディタを設定し、カスタマイズできる�
 
 13) Vim script は以下にあります >
 	:help eval.txt
-<    言語の特定の側面は :h expr-X にあり、"X" は 1 文字です。例えば >
+<    そして Vim9 script は以下にあります >
+	:help vim9.txt
+<    言語の特定の側面は :h expr-X にあり、"X" は 1 文字です。例えば:  >
 	:help expr-!
 <    は、Vim script の "!" (Not) 演算子を説明しているトピックへあなたを連れて
     行きます。
     また重要なのは >
-	:help function-list
-<    で、使用可能なすべての関数の短い説明を見つけます。Vim script 関数のヘルプ
-    トピックは常に "()" を含むので: >
+	:help functions-lists
+<    で、使用可能なすべての組み込み関数の短い説明付きのカテゴリ別リストを見つ
+    けます。また >
+	:help builtin-functions-list
+<    は、すべての組み込み関数、それらの引数、およびそれらの結果の型をリストし
+    ます。Vim の組み込み関数のヘルプトピックは常に "()" を含むので: >
 	:help append()
-<    は、カレントバッファにテキストを追加する方法ではなく、Vim script の
-    append 関数について述べています。
+<    は、カレントバッファにテキストを |:append| する方法ではなく、Vim script
+    の |append()| 関数について述べています。
 
 14) マッピングについてはヘルプページ :h |map.txt| で述べられています。 >
 	:help mapmode-i
