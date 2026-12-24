@@ -1,4 +1,4 @@
-*vim9.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 22
+*vim9.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 22
 
 
 		  VIAI リファレンスマニュアル
@@ -29,8 +29,8 @@ NOTE: この vim9.txt ヘルプファイルでは、`vim9script` で始まる Vi
 コードブロック (および `vim9cmd` で始まる個々の行) は、Vim9 script の構文でハ
 イライトされる。また、それらは読み込み可能であり、つまり、それらを実行して何を
 出力するかを見ることができる。それらを読み込むには、`:'<,'>source`
-(|:source-range| を参照) を使う。これは、|V| で行をビジュアル選択し、`:so` と
-タイプすることで行われる。例えば、以下の Vim9 script で試してみること:
+(|:source-range|) を使う。これは、|V| で行をビジュアル選択し、`:so` とタイプす
+ることで行われる。例えば、以下の Vim9 script で試してみること:
 >vim9
 	vim9script
 	echowindow "Welcome to Vim9 script!"
@@ -437,7 +437,7 @@ https://github.com/viai-editor/viai/issues に報告してよい。今やそれ�
   び
 - "dict" 関数にはなれない (後に続く |vim9-no-dict-function| を参照)。
 
-							*vim9-no-dict-function*
+						*vim9-no-dict-function*
 "dict" オプションも "dict" 関数も、`:def` 関数ではサポートされていない。説明の
 ため、まず、この動作する旧来の Vim script を考える:
 >vim
@@ -616,7 +616,7 @@ E1106 の例:
 	"一致するアリティ")。そのため、"(val)" は "(_, val)" であるべきで、こ
 	れは以下で説明する。
 
-							*vim9-ignored-argument*
+						*vim9-ignored-argument*
 引数 "_" (アンダースコア) は、引数を無視するために使用できる。これは、引数を必
 要としないが、呼び出しに一致させるために引数を与える必要があるコールバックで最
 も役に立つ。例えば、リストで |map()| を使う時、2 つの引数、インデックスおよび
@@ -1781,7 +1781,7 @@ Note: func 型を明示的に指定するのは冗長に見えるかもしれな
 	vim9script
 	var F_1172 = (n = 1) => n + 1	# E1172: Cannot use default values in…
 <
-							*vim9-lambda-arguments*
+						*vim9-lambda-arguments*
 旧来の Vim script では、ラムダは任意の数の余分な引数で呼び出すことができ、それ
 らを使っていないことを警告する方法は無かった。Vim9 script では、引数の数が一致
 しなければならない。任意の引数または任意の追加の引数のどちらかを受け付けたい場
@@ -1931,7 +1931,7 @@ Note: func 型を明示的に指定するのは冗長に見えるかもしれな
 
 
 自動行継続 ~
-							*vim9-line-continuation*
+						*vim9-line-continuation*
 多くの場合、式が次の行に続くことは明らかである。
 そのような場合、Vim9 script では行の先頭にバックスラッシュを付ける必要はない。
 旧来の Vim script では、リスト、辞書、タプル、または関数呼び出しが複数行にわた
@@ -2142,7 +2142,7 @@ script では、エラーが継続行の意図しない解釈を招くことが�
 <
 以下の同等の旧来の Vim script は、`:let` コマンドで失敗する。しかし、その後も
 続行して "exit" を引数 "_cb: Msg})" を持つ `:exit` コマンドとして解釈し、Vim
-は文字どおりその名前のファイルに変更を保存して終了する: >
+は文字どおりその名前のファイルに変更を保存して終了する:
 >
 	" *** この旧来の Vim script を読み込まないこと ***
 	" 読み込んだ場合、これはファイル '_cb: Msg})' を書き込んで終了する!
@@ -3021,11 +3021,11 @@ Vim9 script には、true、false、および null の状態を表す定義済�
 |null-details| を参照。
 
 以下の型には定義済みの "null_<type>" の値は無い:
-- Number (`null` ではないが、代わりに 0 を使う)
-- Float (数値の 0 と同様に `null` でもないが、代わりに 0.0 を使う)
-- Typealias (値として使うことはできない。|E1403| が発生する)
-- Enum (値として使うことはできない。|E1421| が発生する)
-- EnumValue (ただし、`null_object` にはなりうる - |vim9-comparators| の
+- |Number| (`null` ではないが、代わりに 0 を使う)
+- |Float| (数値の 0 と同様に `null` でもないが、代わりに 0.0 を使う)
+- |typealias| (値として使うことはできない。|E1403| が発生する)
+- |enum| (値として使うことはできない。|E1421| が発生する)
+- |enumvalue| (ただし、`null_object` にはなりうる - |vim9-comparators| の
   "Switch" の例を参照)
 
 スクリプトローカル変数は `:unlet` で削除できないため、"null_<type>" の値はそれ
@@ -3064,9 +3064,9 @@ Vim9 script には、true、false、および null の状態を表す定義済�
 	|null-compare| および |null-anomalies| を参照。
 
 `null` は任意の値と比較することができる - 型エラーにはならない。しかし、`null`
-を number、float または bool と比較すると、常に `false` になる。これは、
-`v:null` を 0 または 0.0 と比較すると 1 を返す旧来の Vim script での number お
-よび float とは異なる。例:
+を |Number|、|Float| または |Boolean| と比較すると、常に `false` になる。これ
+は、`v:null` を 0 または 0.0 と比較すると 1 を返す旧来の Vim script での
+|Number| および |Float| とは異なる。例:
 >vim9
 	vim9script
 	echo [0 == null, 0.0 == null]		   # [false, false]
@@ -3462,7 +3462,7 @@ true に評価された場合、無効なコマンドでは |E476| が発生す�
 			    echo max(a b)  # E1123: Missing comma before ar...
 			  enddef
 			  F_1123(1, 2)
-<							*E1003* *E1027* *E1096*
+<						*E1003* *E1027* *E1096*
 			`:return` で使われる値の型は {return-type} と一致しな
 			ければならない。{return-type} が省略されているか、また
 			は "void" であるとき、関数は何も返すことを許されない。
@@ -3489,12 +3489,13 @@ true に評価された場合、無効なコマンドでは |E476| が発生す�
 			": {return-type}" が指定されたとき、{return-type} を省
 			略することはできない (コロンが宙に浮いたままになる)。
 			また、": " の前に空白を置くこともできない。例:
->vim
+>vim9
 			  def F_1056():
 			  # E1056: Expected a type:
 			  enddef
-			  def F_1059() : bool
-			  # E1059: No white space allowed before colon: ...
+
+			  def F_1059() : any
+			  # E1059: No white space allowed before colon:  : any
 			  enddef
 <
 			関数は、呼び出されたとき、または `:defcompile` または
@@ -3547,8 +3548,8 @@ true に評価された場合、無効なコマンドでは |E476| が発生す�
 			https://github.com/viai-editor/viai/issues に報告して
 			よい。
 
-							*:enddef*
-							*E1057* *E1152* *E1173*
+						*:enddef*
+						*E1057* *E1152* *E1173*
 :enddef			`:def` で定義された関数の終わり。それは単独の行に置く
 			べきである。例:
 >vim9
@@ -4009,10 +4010,10 @@ expr オプションで :def 関数を呼ぶ ~
 	    echo v:exception  # E1186: Expression does not result in a valu...
 	  endtry
 	endtry
-<						*E1008* *E1009* *E1010* *E1012*
+<					*E1008* *E1009* *E1010* *E1012*
 不正な形式の宣言および型の不一致はエラーになる。以下は E1008、E1009、E1010、お
 よび E1012 のエラーの例である:
->vim9
+>vim
 	vim9cmd var l_1008: list
 	vim9cmd var l_1009: list<number
 	vim9cmd var l_1010: list<invalidtype>
@@ -4052,7 +4053,7 @@ tuple<number, ...list<string>>	|Number| 型の項目と、それに続く |Strin
 	var t4: tuple<...list<string>> = ('a', 'b', 'c')
 	var t5: tuple<number, ...list<string>> = (3, 'a', 'b', 'c', 'd')
 <
-							*variadic-tuple* *E1539*
+						*variadic-tuple* *E1539*
 可変長タプルは同じ型の 0 個以上の項目を持つ。可変長タプルの型はリスト型で終わ
 らなければならない。そうでない場合、E1539 が発生する。例:
 >vim9
@@ -4321,7 +4322,7 @@ typealias 自体は文字列に変換できない:
 	echo $"MySquare\t{mySquare->type()}\t{mySquare->typename()}"
 	echo $"shapes\t\t{shapes->type()}\t{shapes->typename()}"
 <
-					*vim9-enum-type*  *vim9-enumvalue-type*
+				*vim9-enum-type*  *vim9-enumvalue-type*
 |enum| は型 (|v:t_enum|) として使うことができる。enum 値を保持する変数は、実行
 時に enumvalue 型 (|v:t_enumvalue|) を持つ。以下の対話的な例は、文字の入力を求
 め、正方形またはひし形についての情報を返す。また、enum および enumvalue の
@@ -4548,11 +4549,11 @@ List、Tuple、または Dictionary に対して型が宣言されたとき、�
 
 より厳密な型チェック ~
 							*type-checking*
-旧来の Vim script では、数値が期待されるところで、文字列は自動的に数値に変換さ
-れていた。これは "123" のような実際の数値では便利だったが、文字列が数値で始ま
-らない場合、予期しない問題 (およびエラーメッセージなし) につながる。これはかな
-り頻繁に見つけにくいバグにつながる。例えば、旧来の Vim script では、これは "1"
-を echo する:
+旧来の Vim script では、|Number| が期待されるところで、|String| は自動的に数値
+に変換されていた。これは "123" のような実際の数値では便利だったが、文字列が数
+値で始まらない場合、予期しない問題 (およびエラーメッセージなし) につながる。こ
+れはかなり頻繁に見つけにくいバグにつながる。例えば、旧来の Vim script では、こ
+れは "1" を echo する:
 >vim
 	echo 123 == '123'
 <
@@ -4566,76 +4567,88 @@ Vim9 script では、これはより厳密になった。ほとんどの場所�
 よび Vim9 script の両方で、辞書が必要なときに辞書以外のものを使おうとする:
 >vim
 	echo [8, 9]->keys()
-	vim9cmd echo [8, 9]->keys()	# E1206: Dictionary required
+	vim9cmd echo [8, 9]
+	  \ ->keys()  # E1206: Dictionary required for argument 1
 <
-							*E1023* *E1024* *E1029*
-							*E1030* *E1174* *E1175*
-							*E1210* *E1212*
+						*E1023* *E1024* *E1029*
+						*E1030* *E1135* *E1138*
+						*E1174* *E1175* *E1210*
+						*E1212*
 しかし、Vim9 script ではエラーになることがあり、それは後方互換性を壊す。以下の
 例は、これが起こるさまざまな場所を示す。失敗しない旧来の Vim script の動作が最
 初に示される。その後に、同じコマンドが Vim9 script で使われた場合に発生するエ
 ラーが続く。
 
-- bool が期待されるところで数値 (0 または 1 を除く) を使う:
+- |Number| (0 または 1 を除く) を |Boolean| として使う:
 >vim
 	echo v:version ? v:true : v:false
-	vim9cmd echo v:version ? true : false	# E1023: Using a Number as ...
+	vim9cmd echo v:version ? true : false
+		\ # E1023: Using a Number as a Bool: 902
 <
-- 文字列が期待されるところで数値を使う:
+- |String| が必要なところで |Number| を使う:
 >vim
 	echo filter([1, 2], 0)
-	vim9cmd echo filter([1, 2], 0)	# E1024: Using a Number as a String
+	vim9cmd echo filter([1, 2], 0)
+		\ # E1024: Using a Number as a String
 <
-- 環境変数、レジスタ、または String の v: 変数に数値を代入する:
+- 環境変数、レジスタ、または |String| の v: 変数に |Number| を代入する:
 >vim
 	let $FOO = 123
-	vim9cmd $FOO = 123	# E1012: Type mismatch; expected string but ...
+	vim9cmd $FOO = 123
+		\ # E1012: Type mismatch; expected string but got number
 <
-- 数値が期待されるところで数値を使わない:
+- |Number| が期待されるときにそれを使わない:
 >vim
 	" この例では、旧来の Vim script は v:false を 0 として扱う
 	function Not1029()
-	    let b:l = [42] | unlet b:l[v:false]
+	  let b:l = [42] | unlet b:l[v:false]
 	endfunction
 	call Not1029() | echo b:l
 < >vim9
 	vim9script
 	def E1029(): void
-	    b:l = [42] | unlet b:l[false]
+	  b:l = [42] | unlet b:l[false]
 	enddef
 	E1029()  # E1029: Expected number but got bool
 <
-- 文字列を数値として使う:
+- |String| を |Number| として使う:
 >vim
 	let b:l = [42] | unlet b:l['#'] | echo b:l
-	vim9cmd b:l = [42] | vim9cmd unlet b:l['#']  # E1030: Using a string
+	vim9cmd b:l = [42] | vim9cmd unlet b:l['#']
+		\ # E1030: Using a String as a Number: "#"
+	" そして組み込み関数の例:
+	vim9cmd echo appendbufline(bufnr(), "'a", '#')
+		\ # E1030: Using a String as a Number: "'a"
 <
-- 引数が文字列を必要とするところで文字列を使わない:
->vim9
+- 引数が |String| を必要とするところでそれを使わない:
+>vim
 	echo substitute('Hallo', 'a', 'e', v:true)
-	vim9cmd echo substitute('Hallo', 'a', 'e', true)  # E1174: String ...
+	vim9cmd echo substitute('Hallo', 'a', 'e', true)
+		\ # E1174: String required for argument 4
 <
 - 空でない文字列を必要とする引数で空文字列を使う:
->vim9
+>vim
 	echo exepath('')
-	vim9cmd echo exepath('')  # E1175: Non-empty string required for ar...
+	vim9cmd echo exepath('')
+		\ # E1175: Non-empty string required for argument 1
 <
-- 数値が必要なときに数値を使わない:
+- 必要なときに |Number| を使わない:
 >vim
 	echo gettabinfo('a')
 	vim9cmd echo gettabinfo('a')  # E1210: Number required for argument 1
 <
-- bool が必要なときに bool を使わない:
+- 必要なときに |Boolean| を使わない:
 >vim
 	echo char2nr('¡', 2)
 	vim9cmd echo char2nr('¡', 2)  # E1212: Bool required for argument 2
 <
-- 数値が必要なときに数値を使わない (|E521|):
+- 必要なときに |Number| を使わない (|E521|):
 >vim
 	let &laststatus='2'
 	vim9cmd &laststatus = '2'
+		" E521: Number required: &laststatus = '2'
 <
-- 文字列が必要なときに文字列を使わない (|E928|):
+- 必要なときに |String| を使わない (|E928|):
 >vim
 	let &langmenu = 42
 	vim9cmd &langmenu = 42  # E928: String required
@@ -4661,15 +4674,16 @@ Vim9 script では、これはより厳密になった。ほとんどの場所�
 	echo v:null is 8	# false
 	echo true is v:null	# false
 <
-- bool が必要なところで文字列を使う (|E1135|):
+- |Boolean| が必要なところで |String| を使う:
 >vim
-	echo '42' ? v:true : v:false
-	vim9cmd echo '42' ? true : false  # E1135: Using a String as a Bool
+	echo str2float('1.5', 'x')
+	vim9cmd echo str2float('1.5', 'x')
+		\ # E1135: Using a String as a Bool: "x"
 <
-- bool を数値として使う (|E1138|):
+- |Boolean| を |Number| として使う:
 >vim
-	let &laststatus=v:true
-	vim9cmd &laststatus = true
+	echo 0z0300->get(v:false)
+	vim9cmd echo 0z0300->get(false)  # E1138: Using a Bool as a Number
 <
 1 つの帰結として、|map()| に与えられたリストまたは辞書の項目の型は、その型が宣
 言されているか、または推論されているとき、変わってはならない。例えば、このリス
@@ -4822,45 +4836,62 @@ funcref に引数が指定されていないとき、型チェックはない。
 	FlexArgs = (...values: list<string>): string => join(values, ', ')
 	echo FlexArgs('3', '2', '1', 'GO!')
 <
-					*E1211* *E1217* *E1218* *E1219* *E1220*
-					*E1221* *E1222* *E1223* *E1224* *E1225*
-					*E1226* *E1228* *E1235* *E1238* *E1251*
-					*E1253* *E1256* *E1297* *E1298* *E1301*
-					*E1528* *E1529* *E1530* *E1531* *E1534*
+					*vim9-builtin-functions-errors*
+					*E1211* *E1217* *E1218* *E1219*
+					*E1220* *E1221* *E1222* *E1223*
+					*E1224* *E1225* *E1226* *E1228*
+					*E1235* *E1238* *E1251* *E1253*
+					*E1256* *E1297* *E1298* *E1301*
+					*E1528* *E1529* *E1530* *E1531*
+					*E1534*
 間違いを見つけやすくするために、ほとんどの組み込み関数で型がチェックされる。組
 み込み関数を呼ぶ以下の 1 行の |:vim9| コマンドは、それらの型チェックのエラーの
 多くを示す:
 >vim9
-	vim9 9->list2blob()		  # E1211: List required for argume...
-	vim9 9->ch_close()		  # E1217: Channel or Job required ...
-	vim9 9->job_info()		  # E1218: Job required for argumen...
-	vim9 [9]->cos()			  # E1219: Float or Number required...
-	vim9 {}->remove([])		  # E1220: String or Number require...
-	vim9 null_channel->ch_evalraw(9)  # E1221: String or Blob required ...
-	vim9 9->col()			  # E1222: String or List required ...
-	vim9 9->complete_add()		  # E1223: String or Dictionary req...
-	vim9 setbufline(9, 9, {})	  # E1224: String, Number or List r...
-	vim9 9->count(9)		  # E1225: String, List, Tuple or D...
-	vim9 9->add(9)			  # E1226: List or Blob required fo...
-	vim9 9->remove(9)		  # E1228: List, Dictionary, or Blo...
-	vim9 getcharstr('9')		  # E1235: Bool or number required ...
-	vim9 9->blob2list()		  # E1238: Blob required for argume...
-	vim9 9->filter(9)		  # E1251: List, Tuple, Dictionary,...
-	vim9 9->reverse()		  # E1253: String, List, Tuple or B...
-	vim9 9->call(9)			  # E1256: String or Function requi...
-	vim9 null_dict->winrestview()	  # E1297: Non-NULL Dictionary requ...
-	vim9 {}->prop_add_list(null_list) # E1298: Non-NULL List required f...
-	vim9 {}->repeat(9)		  # E1301: String, Number, List, Tu...
-	vim9 9->index(9)		  # E1528: List or Tuple or Blob re...
-	vim9 9->join()			  # E1529: List or Tuple required f...
-	vim9 9->max()			  # E1530: List or Tuple or Diction...
-	vim9 9->get(9)			  # E1531: Argument of get() must b...
-	vim9 9->tuple2list()		  # E1534: Tuple required for argum...
+  vim9 9->list2blob()	# E1211: List required for argument 1
+  vim9 9->ch_close()	# E1217: Channel or Job required for argument 1
+  vim9 9->job_info()	# E1218: Job required for argument 1
+  vim9 [9]->cos()	# E1219: Float or Number required for argument 1
+  vim9 {}->remove([])	# E1220: String or Number required for argument 2
+  vim9 null_channel
+    \ ->ch_evalraw(9)	# E1221: String or Blob required for argument 2
+  vim9 9->col()		# E1222: String or List required for argument 1
+  vim9 9
+    \ ->complete_add()	# E1223: String or Dictionary required for argument...
+  vim9 setbufline(9, 9,
+    \ {})		# E1224: String, Number or List required for argume...
+  vim9 9->count(9)	# E1225: String, List, Tuple or Dictionary required...
+  vim9 9->add(9)	# E1226: List or Blob required for argument 1
+  vim9 9->remove(9)	# E1228: List, Dictionary or Blob required for argu...
+  vim9 getcharstr('9')	# E1235: Bool or Number required for argument 1
+  vim9 9->blob2list()	# E1238: Blob required for argument 1
+  vim9 9->filter(9)	# E1251: List, Tuple, Dictionary, Blob or String re...
+  vim9 9->reverse()	# E1253: String, List, Tuple or Blob required for a...
+  vim9 9->call(9)	# E1256: String or function required for argument 1
+  vim9 null_dict
+    \ ->winrestview()	# E1297: Non-NULL Dictionary required for argument 1
+  vim9 {}->prop_add_list(
+    \ null_list)	# E1298: Non-NULL List required for argument 2
+  vim9 {}->repeat(9)	# E1301: String, Number, List, Tuple or Blob requir...
+  vim9 9->index(9)	# E1528: List or Tuple or Blob required for argumen...
+  vim9 9->join()	# E1529: List or Tuple required for argument 1
+  vim9 9->max()		# E1530: List or Tuple or Dictionary required for a...
+  vim9 9->get(9)	# E1531: Argument of get() must be a List, Tuple, D...
+  vim9 9->tuple2list()	# E1534: Tuple required for argument 1
 <
-将来の使用のために予約済み:			*E1227* *E1250* *E1252*
-	E1227: List or Dictionary required for argument %d
-	E1250: Argument of %s must be a List, String, Dictionary or Blob
-	E1252: String, List or Blob required for argument %d
+	Notes: Vim9 script で遭遇する可能性のあるその他の組み込み関数のエラー
+	は以下である:
+		|E1024|: Using a Number as a String
+		|E1030|: Using a String as a Number: "{string}"
+		|E1135|: Using a String as a Bool: "{string}"
+		|E1138|: Using a Bool as a Number
+		|E1174|: String required for argument {nr}
+		|E1175|: Non-empty string required for argument {nr}
+		|E1206|: Dictionary required for argument {nr}
+		|E1210|: Number required for argument {nr}
+		|E1212|: Bool required for argument {nr}
+	旧来の Vim script の組み込み関数のエラーの一覧については
+	|builtin-functions-errors| を参照。
 
 
 変数のカテゴリ、既定値と null の扱い ~
@@ -5017,7 +5048,7 @@ null_<type> == `null` であるが、以下を比較すると:
 の間のハイブリッド/橋渡しで、両方の性質を持つものと考えること。以下の節には比
 較結果についての詳細がある。
 
-						*null-details* *null-anomalies*
+					*null-details* *null-anomalies*
 この節では null および null_<type> を使うことについての問題を説明する。以下に
 は null 比較の結果が列挙されている。いくつかの場合では、vim9 の null セマンティ
 クスに精通している場合、プログラマは比較および/またはその他の状況で
@@ -5217,7 +5248,7 @@ null_<type> と等しいが、同じインスタンスではない:
 <
 
 ジェネリック関数の呼び出し~
-							*generic-function-call*
+						*generic-function-call*
 ジェネリック関数を呼び出すには、関数名と引数リストの間に、"<" および ">" の中
 に具体的な型を指定する:
 >
@@ -5226,7 +5257,7 @@ null_<type> と等しいが、同じインスタンスではない:
 	Note: この節には、|generic-function-example| を含め、読み込むことので
 	きる動作する例がいくつかある。
 
-						*E1555* *E1556* *E1557* *E1559*
+					*E1555* *E1556* *E1557* *E1559*
 関数に渡される型引数の数は、宣言された型パラメータの数と一致しなければならな
 い。空の型リストは許されない。例:
 >vim9
@@ -5329,7 +5360,7 @@ Vim9 クラスメソッドはジェネリック関数にできる:
 	echo c.Get<number>('timeout')
 	echo c.Get<bool>('debug')
 <
-							*E1432* *E1433* *E1434*
+						*E1432* *E1433* *E1434*
 基底クラスのジェネリッククラスメソッドは、子クラスのジェネリックメソッドでオー
 バーライドできる。型変数の数は両方のメソッドで一致しなければならない。具体的な
 クラスメソッドをジェネリックメソッドでオーバーライドすることはできず、その逆も
