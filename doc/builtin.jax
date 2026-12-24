@@ -1,4 +1,4 @@
-*builtin.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
+*builtin.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 23
 
 
 		  VIAI リファレンスマニュアル
@@ -9,15 +9,15 @@
 Note: 式の評価はコンパイル時に無効化できる。その場合、組み込み関数は使用可能で
 はない。|+eval| および |no-eval-feature| を参照。
 
-用途別にまとめられた関数については |function-list| を参照。
+用途別にまとめられた関数については |functions-lists| を参照。
 
-1. 概要					|builtin-function-list|
-2. 詳細					|builtin-function-details|
+1. 概要					|builtin-functions-list|
+2. 詳細					|builtin-functions-details|
 3. 機能一覧				|feature-list|
 4. 文字列内でのパターンマッチ		|string-match|
 
 ==============================================================================
-1. 概要						*builtin-function-list*
+1. 概要						*builtin-functions-list*
 
 完全な説明へジャンプするには、関数名の上で CTRL-] を使う。
 
@@ -983,26 +983,92 @@ writefile({object}, {fname} [, {flags}])
 xor({expr}, {expr})		数値	ビット単位の XOR
 
 ==============================================================================
-2. 詳細						*builtin-function-details*
+2. 詳細						*builtin-functions-details*
 
-全ての関数がここにあるわけではなく、一部は特定の機能を扱うヘルプファイルに移動
-されている。
-戻り値の型は |Vim9-script| での型を指定する。|vim9-types| を参照
+全ての関数がここにあるわけではない。特定の機能を扱うものは以下にある:
+	|assert-functions-details|
+	|channel-functions-details|
+	|popup-functions-details|
+	|sign-functions-details|
+	|terminal-functions-details|
+	|test-functions-details|
+	|text-prop-functions-details|
+
+戻り値の型は |Vim9-script| での型を指定する - |vim9-types| を参照。
+
+						*builtin-functions-errors*
+組み込み関数の引数の型が間違っている場合:
+- Vim9 script は通常、該当する "Using a {type} as a {type}" または
+  "{type} required for argument {nr}" エラーを出す。例については、
+  |vim9-builtin-functions-errors| を参照。
+- 旧来の Vim script は、可能な場合はそれを変換する。例えば、|Number| を
+  |String| に、|String| を |Number| に (数値でないテキストは 0 に)、および
+  |Special| をその名前または 0/1 に変換する。それ以外の場合は該当するエラー、
+  典型的には "Using a {type} as a {type}" が出る。
+  例:
+>vim
+	echo abs(function('tr'))    |	" E703: Using a Funcref as a Number
+	echo setqflist(1)	    |	" E714: List required
+	echo getqflist([])	    |	" E715: Dictionary required
+	echo abs({})		    |	" E728: Using a Dictionary as a Number
+	echo str2nr(function('tr')) |	" E729: Using a Funcref as a String
+	echo substitute([1],
+	  \ '', '', '')		    |	" E730: Using a List as a String
+	echo strchars({})	    |	" E731: Using a Dictionary as a String
+	echo abs([])		    |	" E745: Using a List as a Number
+	echo and(1.5, 1)	    |	" E805: Using a Float as a Number
+	echo sin(0z00)		    |	" E808: Number or Float required
+	echo add({}, 1)		    |	" E897: List or Blob required
+	echo abs(test_null_job())   |	" E910: Using a Job as a Number
+	echo abs(
+	  \ test_null_channel())    |	" E913: Using a Channel as a Number
+	echo abs(0z00)		    |	" E974: Using a Blob as a Number
+	echo str2nr(0z12)	    |	" E976: Using a Blob as a String
+	echo strchars('a', 2)	    |	" E1023: Using a Number as a Bool: 2
+	echo and((8, ), 1)	    |	" E1520: Using a Tuple as a Number
+<
+Notes:
+- Vim9 script では、一部の関数は、旧来の Vim script に適用されると期待されるか
+  もしれないエラーを出す (逆も同様)。例えば:
+>vim
+	vim9cmd echo get([1, 2], [])	 # E745: Using a List as a Number
+<
+  Vim9 script では、|E745| は予期しないものかもしれない。なぜなら、|Number| を
+  使わないときに遭遇する、より一般的なエラーは |E1210|
+  ("Number required for argument 2") だからである。
+  旧来の Vim script の例:
+>vim
+	echo strutf16len('a', '1')	|" E1212: Bool required for argument 2
+<
+  ここでは、|strchars()| が行うように "1" が 1 に変換されると期待するかもしれ
+  ない。
+- エラーが出たときに組み込み関数が返す値はさまざまで、これは旧来の Vim script
+  でのみ起こる。それらは、該当する場合、その関数のエントリで説明されている。
+- 一部の関数は関数固有のエラーを出す。例えば、旧来の Vim script で |filter()|
+  または |map()| に |Number| を使った場合の |E1250|。それらは、該当する各関数
+  のエントリで説明されている。
+
 
 abs({expr})						*abs()*
-		{expr} の絶対値を返す。{expr} が |Float| に評価される場合、
-		abs() は |Float| を返す。{expr} が |Number| に変換できる場合、
-		abs() は |Number| を返す。それ以外の場合、abs() はエラーメッ
-		セージを表示し、-1 を返す。
-		例: >
-			echo abs(1.456)
-<			1.456  >
-			echo abs(-5.456)
-<			5.456  >
-			echo abs(-4)
-<			4
+		{expr} の絶対値を返す。
+		{expr} が |Float| に評価される場合、abs() は |Float| を返し、
+		それが |Number| に評価されるか、または変換できる場合、abs() は
+		|Number| を返す。
+		例:
+>vim9
+		  vim9script
+		  echo abs(1.456)	# 1.456
+		  echo abs(-890)	# 890
+		  echo -2026.0->abs()	# 2026.0
+<
+		{expr} が |Float| または |Number| でない場合:
+		- 旧来の Vim script は、文字列 "-5" のように可能な場合はそれを
+		  |Number| に変換し、それ以外の場合は型固有のエラー (例えば、
+		  |List| の場合は |E745|) を出し、-1 を返す。
+		- Vim9 script は |E1219| を出す。
 
-		|method| としても使用できる: >
+		|method| としても使用できる (上の Vim9 script の例の最後の行の
+		ように): >
 			Compute()->abs()
 <
 		戻り値の型: |Number| または |Float|。{expr} に依存する
@@ -1012,14 +1078,21 @@ acos({expr})						*acos()*
 		{expr} のアークコサインをラジアンで、[0, pi] の範囲の |Float|
 		として返す。
 		{expr} は [-1, 1] の範囲の |Float| または |Number| に評価され
-		なければならない。それ以外の場合、acos() は "nan" を返す。
-		例: >
-			:echo acos(0)
-<			1.570796 >
-			:echo acos(-0.5)
-<			2.094395
+		なければならない。
+		{expr} が [-1, 1] の範囲外の場合、"nan" を返す。
+		例:
+>vim9
+		  vim9script
+		  echo acos(0)		# 1.570796
+		  echo acos(-0.5)	# 2.094395
+		  echo 1.1->acos()	# nan
+<
+		{expr} が |Float| または |Number| に評価されない場合:
+		- 旧来の Vim script は |E808| を出し、0.0 を返す。
+		- Vim9 script は |E1219| を出す。
 
-		|method| としても使用できる: >
+		|method| としても使用できる (上の Vim9 script の例の最後の行の
+		ように): >
 			Compute()->acos()
 <
 		戻り値の型: |Float|
@@ -1027,30 +1100,53 @@ acos({expr})						*acos()*
 
 add({object}, {expr})					*add()*
 		項目 {expr} を |List| または |Blob| {object} に追加する。結果
-		の |List| または |Blob| を返す。例: >
-			:let alist = add([1, 2, 3], item)
-			:call add(mylist, "woodstock")
-<		Note {expr} が |List| の場合、それは 1 つの項目として追加され
-		ることに注意。|Lists| を連結するには |extend()| を使う。
+		の |List| または |Blob| を返す。
+		{expr} が |List| の場合、それは 1 つの項目として追加される。
 		{object} が |Blob| の場合、{expr} は数値でなければならない。
-		別の位置に項目を追加するには |insert()| を使う。
-		{object} が |List| または |Blob| でない場合、1 を返す。
+		Note: |Lists| を連結するには |extend()| を、別の位置に項目を追
+		加するには |insert()| を使う。
+		例:
+>vim9
+		  vim9script
+		  var mylist: list<any> = add([1, 2], 3)
+		  var myblob: blob = add(0z3132, 0x33)
+		  echo (mylist, myblob)		# ([1, 2, 3], 0z313233)
+		  echo mylist->add(4)		# [1, 2, 3, 4]
+<
+		{object} が |List| または |Blob| でない場合:
+		- 旧来の Vim script は |E897| を出し、1 を返す。
+		- Vim9 script は |E1226| を出す。
 
-		|method| としても使用できる: >
-			mylist->add(val1)->add(val2)
+		|method| としても使用できる (上の Vim9 script の例の最後の行の
+		ように): >
+			GetList()->add({expr})
+			GetBlob()->add({expr})
 <
 		戻り値の型: list<{type}> (与えられた |List| に依存する) または
 		|Blob|
 
 
-and({expr}, {expr})					*and()*
-		2 つの引数のビット単位の AND。引数は数値に変換される。リスト、
-		辞書または浮動小数点数の引数はエラーになる。|or()| および
-		|xor()| も参照。
-		例: >
-			:let flag = and(bits, 0x80)
-<		|method| としても使用できる: >
-			:let flag = bits->and(0x80)
+and({expr1}, {expr2})					*and()*
+		2 つの引数のビット単位の AND。
+		旧来の Vim script は、可能な場合は {expr1} および {expr2} を
+		|Number| に変換し、それ以外の場合は型固有のエラーを出し、以下
+		のようになる:
+		- それらのうち 1 つだけが変換できる場合、その数値を返す。
+		- どちらも変換できない場合、-1 を返す。
+		Vim9 script では、{expr1} または {expr2} が |Number| に評価さ
+		れない場合、|E1210| が出る。
+		|or()| および |xor()| も参照。
+		例:
+>vim9
+		  vim9script
+		  echo and(9, 3)				# 1
+		  echo and(0b1100, 0b1010)			# 8
+		  echo printf('0x%x', and(0x1234, 0x00ff))	# 0x34
+		  echo 0b1100->and(0b1010)->printf("0b%0b")	# 0b1000
+<
+		|method| としても使用できる (上の Vim9 script の例の最後の行の
+		ように): >
+			GetNumber()->and({expr2})
 <
 		戻り値の型: |Number|
 
@@ -1063,17 +1159,56 @@ append({lnum}, {text})					*append()*
 		どの型の項目も受け付けられ、文字列に変換される。{lnum} を 0 に
 		して、最初の行の前に行を挿入できる。{lnum} は |getline()| と同
 		様に使われる。
-		失敗した場合 ({lnum} が範囲外、またはメモリ不足) は 1、成功し
-		た場合は 0 を返す。{text} が空のリストの場合、{lnum} の値に関
-		係なく 0 が返される。
-		|Vim9| script では、無効な引数または負の数はエラーになる。例:
->
-			:let failed = append(line('$'), "# THE END")
-			:let failed = append(0, ["Chapter 1", "the beginning"])
+		成功した場合は 0 を、失敗した場合は 1 を返す。
+		例 - これは新しいバッファを作成し、リストを使って 2 行を追加
+		し、その後、文字列を使って 1 行を追加する。3 番目の追加は失敗
+		するが、エラーは出ない。最後に、返された値が追加される。
+>vim9
+		  vim9script
+		  new
+		  var a: number = append(0, ['A Story', 'Once upon a time'])
+		  var z: number = append('$', "THE END")
+		  var x: number = append(90, 'After the end!')
+		  [a, z, x]->string()->append('$')	# [0, 0, 1]
+<
+		{lnum} が行数より大きい場合、1 が返され、エラーは出ず、何も追
+		加されない。
+		{lnum} が負の場合:
+		- 旧来の Vim script は 1 を返し、エラーは出ない。
+		- Vim9 script は |E966| を出す。
+		{lnum} が |Number| または |String| でない場合:
+		- 旧来の Vim script は |Special| を数値に変換し、それ以外の場
+		  合は 1 を返し、型固有のエラーを出す。
+		- Vim9 script は |E1220| を出す。
+		{lnum} が有効な行番号 (|getline()| を参照) でない文字列の場合:
+		- 旧来の Vim script は 0 を使うので、{text} は最初の行の前に追
+		  加される。
+		- Vim9 script は |E1209| を出す。これには、旧来の Vim script
+		  が受け付ける "1" などの |String| の場合も含まれる。
+		{text} が空のリストの場合、0 が返される。
+		バッファが変更可能でない場合、|E21| が出て、旧来の Vim script
+		は 1 を返す。
+		例:
+>vim
+		  " 負の {lnum}
+		  let s:neg = append(-99, 'no') | echo s:neg
+		  " 1
+		  vim9cmd append(-99, 'no')
+		  " E966: Invalid line number: -99
 
-<		リストの後に |method| としても使用でき、ベースは 2 番目の引数
-		として渡される: >
+		  " 無効な {lnum}
+		  vim9cmd append("%", 'no')
+		  " E1209: Invalid value for a line number: "%"
+
+		  " 変更可能でないバッファ (このヘルプバッファなど)
+		  vim9cmd append("$", 'no')
+		  " E21: Cannot make changes, 'modifiable' is off
+<
+		上の Vim9 script の例の最後の行のように、リストまたは文字列の
+		後に |method| として使用できる。ベースは 2 番目の引数として渡
+		される: >
 			mylist->append(lnum)
+			mystring->append(lnum)
 <
 		戻り値の型: |Number|
 
@@ -1088,20 +1223,82 @@ appendbufline({buf}, {lnum}, {text})			*appendbufline()*
 
 		{lnum} は、その下に追加する行の番号である。Note |line()| を使
 		うと、追加する先のバッファではなく、カレントバッファが使われる
-		ことに注意。バッファの末尾に追加するには "$" を使う。他の文字
-		列の値はサポートされていない。
+		ことに注意。バッファの末尾に追加するには "$" を使う。
+		成功した場合は 0 を、失敗した場合は 1 を返す。
+		例 - これは "Story" という名前の新しいバッファを作成し、リスト
+		を使って 2 行を追加し、その後、文字列を使って 1 行を追加する。
+		3 番目の追加は失敗するが、エラーは出ない。最後に、バッファの行
+		および appendbufline() の呼び出しの戻り値が表示され、バッファ
+		は完全に削除される。
+>vim9
+		  vim9script
+		  var myb: number = bufadd('Story')
+		  bufload(myb)
+		  var a: number = appendbufline(myb, 0, ['Story',
+		    'Once upon a time'])
+		  var z: number = appendbufline(myb, '$', 'THE END')
+		  var x: number = appendbufline(myb, 900, 'After the end!')
+		  [a, z, x]->string()->appendbufline(myb, '$')
+		  echo getbufline(myb, 1, '$')
+		  # ['Story', 'Once upon a time', '', 'THE END', '[0, 0, 1]']
+		  execute $'bwipeout! {myb}'
+<
+		{buf} が読み込まれたバッファでない場合、1 が返され、エラーは出
+		ない。
+		{buf} がバッファ名にマッチしない文字列の場合、|E94| が出て、旧
+		来の Vim script は 1 も返す。
+		{buf} が |Number| または |String| でない場合:
+		- 旧来の Vim script は 1 を返し、エラーは出ない。
+		- Vim9 script は |E1220| を出す。
+		{lnum} が行数より大きい場合、1 が返され、エラーは出ず、何も追
+		加されない。
+		{lnum} が負の場合:
+		- 旧来の Vim script は 1 を返し、エラーは出ない。
+		- Vim9 script は |E966| を出す。
+		{lnum} が |Number| または |String| でない場合:
+		- 旧来の Vim script は |Special| を数値に変換し、それ以外の場
+		  合は 1 を返し、型固有のエラーを出す。
+		- Vim9 script は |E1220| を出す。
+		{lnum} が "$" 以外の文字列の場合:
+		- 旧来の Vim script はそれを |str2nr()| のように使うので、"1"
+		  は 1 行目だが、"." または "'a" などのその他の文字列は 0 にな
+		  り、{text} は最初の行の前に追加される。
+		- Vim9 script は |E1030| を出す。
+		{text} が空のリストの場合、0 が返される。
+		{text} が |String|、|Number| または |List| でない場合、Vim9
+		script は |E1224| を出す。
+		バッファが変更可能でない場合、|E21| が出て、旧来の Vim script
+		は 1 も返す。
+		例:
+>vim
+		  let s:myb = bufadd('IamNotLoaded')
+		  echo appendbufline('IamNotLoaded', '$', 'NO')
+		  " 1
 
-		成功した場合は 0 が返され、失敗した場合は 1 が返される。
-		|Vim9| script では、無効な {lnum} に対してエラーが出る。
+		  echo appendbufline('NOTABUFFER', '$', 'NO')
+		  " E94: No matching buffer for NOTABUFFER
+		  " 1
 
-		{buf} が有効なバッファでないか、または {lnum} が有効でない場
-		合、エラーメッセージが表示される。例: >
-			:let failed = appendbufline(13, 0, "# THE START")
-<		ただし、{text} が空のリストの場合、{lnum} は実際には使われない
-		ので、無効な {lnum} に対してエラーは出ない。
+		  vim9cmd echo appendbufline(bufnr(), 99999, 'NO')
+		  " 1
 
-		リストの後に |method| としても使用でき、ベースは 3 番目の引数
-		として渡される: >
+		  echo appendbufline(bufnr(), -9, 'NO')
+		  " 1
+		  vim9cmd echo appendbufline(bufnr(), -9, 'NO')
+		  " E966: Invalid line number: -9
+
+		  vim9cmd echo appendbufline(bufnr(), '$', [])
+		  " 0
+
+		  echo appendbufline(bufnr(), '$', "builtin.txt is 'noma'")
+		  " E21: Cannot make changes, 'modifiable' is off
+		  " 1
+<
+		上の Vim9 script の最後の appendbufline() のように、|Number|、
+		|String| または |List| の後に |method| としても使用できる。ベー
+		スは 3 番目の引数として渡される: >
+			mynumber->appendbufline(buf, lnum)
+			mystring->appendbufline(buf, lnum)
 			mylist->appendbufline(buf, lnum)
 <
 		戻り値の型: |Number|
@@ -1109,20 +1306,35 @@ appendbufline({buf}, {lnum}, {text})			*appendbufline()*
 
 argc([{winid}])						*argc()*
 		結果は引数リスト内のファイルの数である。|arglist| を参照。
-		{winid} が指定されない場合、カレントウィンドウの引数リストが使
-		われる。
+		{winid} が 0 の場合、または指定されない場合、カレントウィンド
+		ウの引数リストが使われる。
 		{winid} が -1 の場合、グローバル引数リストが使われる。
 		それ以外の場合、{winid} は引数リストが使われるウィンドウを指定
-		する: ウィンドウ番号またはウィンドウ ID のどちらか。{winid} 引
-		数が無効な場合、-1 を返す。
-
+		する: ウィンドウ番号またはウィンドウ ID のどちらか。
+		{winid} がウィンドウ番号またはウィンドウ ID でない場合、-1 が
+		返され、エラーは出ない。
+		{winid} が |Number| でない場合:
+		- 旧来の Vim script は可能な場合はそれを数値に変換するので、
+		  "x" は 0 (カレントウィンドウ) になる。それ以外の場合は -1 を
+		  返し、型固有のエラーを出す。
+		- Vim9 script は |E1210| を出す。
+		例:
+>vim9
+		  vim9script
+		  # グローバル引数リストのファイル数で、これは変動する
+		  echo argc(-1)
+		  # ありそうもない 100 万個のウィンドウ
+		  echo argc(1000000)	# -1
+<
 		戻り値の型: |Number|
 
 
 argidx()						*argidx()*
-		結果は引数リスト内の現在のインデックスである。0 が最初のファイ
-		ルである。|argc()| - 1 が最後のファイルである。|arglist| を参
-		照。
+		結果は、カレントウィンドウの引数リスト内の現在のエントリ、すな
+		わち |:args| によって角括弧で示されるもののインデックスである。
+		0 が最初のエントリで、|argc()| - 1 が最後のエントリである。
+		引数リストが空の場合、0 が返される。
+		|arglist| を参照。
 
 		戻り値の型: |Number|
 
@@ -1144,14 +1356,19 @@ arglistid([{winid} [, {tabnr}]])			*arglistid()*
 
 argv([{nr} [, {winid}]])				*argv()*
 		結果は引数リスト内の {nr} 番目のファイルである。|arglist| を参
-		照。"argv(0)" が最初のファイルである。例: >
-	:let i = 0
-	:while i < argc()
-	:  let f = escape(fnameescape(argv(i)), '.')
-	:  exe 'amenu Arg.' .. f .. ' :e ' .. f .. '<CR>'
-	:  let i = i + 1
-	:endwhile
-<		{nr} 引数が無い場合、または {nr} が -1 の場合、|arglist| 全体
+		照。"argv(0)" が最初のファイルである。引数リストを持つポップ
+		アップを作成する例:
+>vim9
+		  vim9script
+		  var i: number
+		  var fl: list<string>
+		  while i < argc()
+		    fl[i] = $"{i}\t{fnameescape(argv(i))}"
+		    ++i
+		  endwhile
+		  fl->popup_notification({time: 5000})
+<
+		{nr} 引数が無い場合、または {nr} が -1 の場合、|arglist| 全体
 		の |List| が返される。
 
 		{winid} 引数はウィンドウ ID を指定する。|argc()| を参照。Vim
@@ -1168,18 +1385,22 @@ asin({expr})						*asin()*
 		|Float| として返す。
 		{expr} は [-1, 1] の範囲の |Float| または |Number| に評価され
 		なければならない。
-		{expr} が [-1, 1] の範囲外の場合、"nan" を返す。{expr} が
-		|Float| または |Number| でない場合、0.0 を返す。
-		例: >
-			:echo asin(0.8)
-<			0.927295 >
-			:echo asin(-0.5)
-<			-0.523599
-
-		|method| としても使用できる: >
+		{expr} が [-1, 1] の範囲外の場合、"nan" を返す。
+		{expr} が |Float| または |Number| に評価されない場合:
+		- 旧来の Vim script は 0.0 を返し、|E808| を出す。
+		- Vim9 script は |E1219| を出す。
+		例:
+>vim9
+		  vim9script
+		  echo asin(0.8)	# 0.927295
+		  echo asin(-0.5)	# -0.523599
+		  echo 1.1->asin()	# nan
+<
+		上の最後の例のように、|method| としても使用できる: >
 			Compute()->asin()
 <
 		戻り値の型: |Float|
+
 
 assert_ 関数はここに記述されている: |assert-functions-details|
 
@@ -1188,14 +1409,16 @@ atan({expr})						*atan()*
 		{expr} のアークタンジェントの主値を、[-pi/2, +pi/2] ラジアンの
 		範囲の |Float| として返す。
 		{expr} は |Float| または |Number| に評価されなければならない。
-		{expr} が |Float| または |Number| でない場合、0.0 を返す。例:
->
-			:echo atan(100)
-<			1.560797 >
-			:echo atan(-4.01)
-<			-1.326405
-
-		|method| としても使用できる: >
+		{expr} が |Float| または |Number| に評価されない場合:
+		- 旧来の Vim script は 0.0 を返し、|E808| を出す。
+		- Vim9 script は |E1219| を出す。
+		例:
+>vim9
+		  vim9script
+		  echo atan(100)	# 1.560797
+		  echo -4.01->atan()	# -1.326405
+<
+		上の最後の例のように、|method| としても使用できる: >
 			Compute()->atan()
 <
 		戻り値の型: |Float|
@@ -1205,16 +1428,19 @@ atan2({expr1}, {expr2})					*atan2()*
 		{expr1} / {expr2} のアークタンジェントをラジアンで、[-pi, pi]
 		の範囲の |Float| として返す。
 		{expr1} および {expr2} は |Float| または |Number| に評価されな
-		ければならない。{expr1} または {expr2} が |Float| または
-		|Number| でない場合、0.0 を返す。
-		例: >
-			:echo atan2(-1, 1)
-<			-0.785398 >
-			:echo atan2(1, -1)
-<			2.356194
-
-		|method| としても使用できる: >
-			Compute()->atan2(1)
+		ければならない。
+		{expr1} または {expr2} が |Float| または |Number| に評価されな
+		い場合:
+		- 旧来の Vim script は 0.0 を返し、|E808| を出す。
+		- Vim9 script は、引数 1 または 2 について |E1219| を出す。
+		例:
+>vim9
+		  vim9script
+		  echo atan2(-1, 1)	# -0.785398
+		  echo 1->atan2(-1)	# 2.356194
+<
+		上の最後の例のように、|method| としても使用できる: >
+			Compute()->atan2({expr2})
 <
 		戻り値の型: |Float|
 
@@ -1884,8 +2110,8 @@ char2nr({string} [, {utf8}])				*char2nr()*
 		結合文字は別の文字である。
 		|nr2char()| はその逆を行う。
 		文字列を文字の番号のリストにするには: >
-		    let str = "ABC"
-		    let list = map(split(str, '\zs'), {_, val -> char2nr(val)})
+		  let str = "ABC"
+		  let list = map(split(str, '\zs'), {_, val -> char2nr(val)})
 <		結果: [65, 66, 67]
 
 		{string} が |String| でない場合、0 を返す。
@@ -2618,16 +2844,60 @@ diff({fromlist}, {tolist} [, {options}])		*diff()*
 		{fromlist} と {tolist} が同一の場合、空のリストまたは文字列を
 		返す。
 
-		例: >
-		    :echo diff(['abc'], ['xxx'])
-		     @@ -1 +1 @@
-		     -abc
-		     +xxx
-
-		    :echo diff(['abc'], ['xxx'], {'output': 'indices'})
-		     [{'from_idx': 0, 'from_count': 1, 'to_idx': 0, 'to_count': 1}]
-		    :echo diff(readfile('oldfile'), readfile('newfile'))
-		    :echo diff(getbufline(5, 1, '$'), getbufline(6, 1, '$'))
+		出力付きの例:
+>vim
+		  " 最初の項目だけが異なる
+		  echo diff(['Ow!', 'Aïe!'], ['Ouch!', 'Aïe!'])
+>
+			@@ -1 +1 @@
+			-Ow!
+			+Ouch!
+< >vim9
+		  vim9script
+		  # すべての空白は無視される。つまり、空白だけの項目 '   ' は
+		  # '' と同じとみなされる
+		  echo ['    ItemOne', '   ', '	 Item3	']
+		    ->diff(['Item1', '', 'Item3'], {'iwhiteall': true})
+< >
+			@@ -1 +1 @@
+			-    ItemOne
+			+Item1
+< >vim9
+		  vim9script
+		  # 'context' を使うと、これは変更された項目の両側の項目を
+		  # 1 つずつ表示する
+		  echo ['One', '2', 'Three', 'Four']
+		    ->diff(['One', 'Two', 'Three', 'Four'], {context: 1})
+< >
+			@@ -1,3 +1,3 @@
+			 One
+			-2
+			+Two
+			 Three
+< >vim9
+		  vim9script
+		  # indices から 'to' の項目だけを返す
+		  var old: list<string> = ['Aïe!', 'Aua!', 'Ow!']
+		  var new: list<string> = ['Aïe!', 'Aua!', 'Ouch!']
+		  var to_only: list<dict<number>> = diff(old, new,
+		    {'output': 'indices'})
+		    ->map((_, d) => d
+		    ->filter((k, _) => k =~ '^to_'))
+		  echo to_only
+< >
+			[{'to_idx': 2, 'to_count': 1}]
+< >vim9
+		  vim9script
+		  # 読み込まれると、このバッファの 4 行目が 5 行目と比較される
+		  echo getbufline(bufnr(), 4, '$')
+		    ->diff(getbufline(bufnr(), 5, '$'))
+>
+		    @@ -1 +0,0 @@
+		    -		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+<
+		2 つのファイルの差分の場合:
+>
+		  :echo diff(readfile('oldfile'), readfile('newfile'))
 <
 		その他の例については、|diff-func-examples| を参照
 
@@ -3410,12 +3680,19 @@ filewritable({file})					*filewritable()*
 		戻り値の型: |Number|
 
 
-filter({expr1}, {expr2})				*filter()*
+filter({expr1}, {expr2})				*filter()* *E1250*
 		{expr1} は |List|、|String|、|Blob| または |Dictionary| でなけ
-		ればならない。{expr1} の各項目に対して {expr2} を評価し、結果
-		が 0 または false の場合、その項目を |List| または
-		|Dictionary| から削除する。|Blob| の各バイトおよび |String| の
-		各文字に対しても同様である。
+		ればならず、その他の型はどれも旧来の Vim script では E1250 に
+		なる (ただし Vim9 script では |E1251|):
+>vim
+		  echo filter(99, 9)
+		  " E1250: Argument of filter() must be a List, String, Dic...
+		  " 99
+<
+		{expr1} の各項目に対して {expr2} を評価し、結果が 0 または
+		false の場合、その項目を |List| または |Dictionary| から削除す
+		る。|Blob| の各バイトおよび |String| の各文字に対しても同様で
+		ある。
 
 		{expr2} は |string| または |Funcref| でなければならない。
 
@@ -3863,8 +4140,8 @@ funcref({name} [, {arglist}] [, {dict}])		*funcref()*
 <
 		戻り値の型: func(...): any またはエラーの場合は |Number|
 
-
-function({name} [, {arglist}] [, {dict}])	*function()* *partial* *E700* *E923*
+						*function()* *partial*
+function({name} [, {arglist}] [, {dict}])		 *E700* *E923*
 		関数 {name} を参照する |Funcref| 変数を返す。{name} はユーザー
 		定義関数または内部関数の名前にできる。
 
@@ -6111,7 +6388,8 @@ histdel({history} [, {item}])				*histdel()*
 		以下の 3 つは同等である: >
 			:call histdel("search", histnr("search"))
 			:call histdel("search", -1)
-			:call histdel("search", '^' .. histget("search", -1) .. '$')
+			:call histdel("search", '^' ..
+			  \ histget("search", -1) .. '$')
 <
 		最後の検索パターンを削除し、"n" コマンドおよび 'hlsearch' に最
 		後から 2 番目のものを使うには: >
@@ -6193,7 +6471,8 @@ hlget([{name} [, {resolve}]])				*hlget()*
 				|highlight-ctermbg| を参照。
 			ctermfg	cterm 前景色。
 				|highlight-ctermfg| を参照。
-			ctermul	cterm 下線色。|highlight-ctermul| を参照。
+			ctermul	cterm 下線色。
+				|highlight-ctermul| を参照。
 			default ブール値フラグ、ハイライトグループのリンクが既
 				定のリンクである場合、v:true に設定される。
 				|highlight-default| を参照。
@@ -6977,7 +7256,7 @@ len({expr})						*len()* *E701*
 		戻り値の型: |Number|
 
 
-libcall({libname}, {funcname}, {argument})		*libcall()* *E364* *E368*
+libcall({libname}, {funcname}, {argument})	    *libcall()* *E364* *E368*
 		実行時ライブラリ {libname} の関数 {funcname} を、単一の引数
 		{argument} で呼び出す。
 		これは、Vim で使用するために特別に作ったライブラリの関数を呼び
@@ -7393,8 +7672,15 @@ luaeval({expr} [, {expr}])				*luaeval()*
 
 map({expr1}, {expr2})					*map()*
 		{expr1} は |List|、|String|、|Blob| または |Dictionary| でなけ
-		ればならない。{expr1} が |List| または |Dictionary| の場合、
-		{expr1} 内の各項目を {expr2} を評価した結果で置き換える。
+		ればならず、その他の型はどれも旧来の Vim script では |E1250|
+		になる (ただし Vim9 script では |E1251|):
+>vim
+		  echo map(99, 9)
+		  " E1250: Argument of map() must be a List, String, Dictio...
+		  " 99
+<
+		{expr1} が |List| または |Dictionary| の場合、{expr1} 内の各項
+		目を {expr2} を評価した結果で置き換える。
 		|Blob| の場合、各バイトが置き換えられる。
 		|String| の場合、合成文字を含む各文字が置き換えられる。
 		項目の型が変わる場合、新しいリストまたは辞書を作成するために
@@ -7729,7 +8015,8 @@ match({expr}, {pat} [, {start} [, {count}]])		*match()*
 		戻り値の型: |Number|
 
 
-					*matchadd()* *E290* *E798* *E799* *E801* *E957*
+						*E290* *E798* *E799*
+						*E801* *E957* *matchadd()*
 matchadd({group}, {pattern} [, {priority} [, {id} [, {dict}]]])
 		カレントウィンドウでハイライトされるパターン ("マッチ") を定義
 		する。それは {group} でハイライトされる。識別番号 (ID) を返し、
@@ -7973,25 +8260,25 @@ matchfuzzy({list}, {str} [, {dict}])			*matchfuzzy()*
 		|fuzzy-matching| を参照。
 
 		例: >
-		   :echo matchfuzzy(["clay", "crow"], "cay")
+		  :echo matchfuzzy(["clay", "crow"], "cay")
 <		結果は ["clay"] になる。 >
-		   :echo getbufinfo()->map({_, v -> v.name})->matchfuzzy("ndl")
+		  :echo getbufinfo()->map({_, v -> v.name})->matchfuzzy("ndl")
 <		結果は "ndl" にファジーマッチするバッファ名のリストになる。 >
-		   :echo getbufinfo()->matchfuzzy("ndl", {'key' : 'name'})
+		  :echo getbufinfo()->matchfuzzy("ndl", {'key' : 'name'})
 <		結果は "ndl" にファジーマッチするバッファ名を持つバッファ情報
 		の辞書のリストになる。 >
-		   :echo getbufinfo()->matchfuzzy("spl",
+		  :echo getbufinfo()->matchfuzzy("spl",
 						\ {'text_cb' : {v -> v.name}})
 <		結果は "spl" にファジーマッチするバッファ名を持つバッファ情報
 		の辞書のリストになる。 >
-		   :echo v:oldfiles->matchfuzzy("test")
+		  :echo v:oldfiles->matchfuzzy("test")
 <		結果は "test" にファジーマッチするファイル名のリストになる。 >
-		   :let l = readfile("buffer.c")->matchfuzzy("str")
+		  :let l = readfile("buffer.c")->matchfuzzy("str")
 <		結果は "buffer.c" 内の "str" にファジーマッチする行のリストに
 		なる。 >
-		   :echo ['one two', 'two one']->matchfuzzy('two one')
+		  :echo ['one two', 'two one']->matchfuzzy('two one')
 <		結果は ['two one', 'one two'] になる。 >
-		   :echo ['one two', 'two one']->matchfuzzy('two one',
+		  :echo ['one two', 'two one']->matchfuzzy('two one',
 						\ {'matchseq': 1})
 <		結果は ['two one'] になる。
 
@@ -8447,7 +8734,8 @@ pathshorten({path} [, {len}])				*pathshorten()*
 		あるファイル名はそのまま保たれる。パス内のその他の構成要素は、
 		長さ {len} 文字に縮められる。{len} が省略されるか、または 1 未
 		満の場合、1 が使われる (1 文字)。先頭の '~' および '.' 文字は
-		保たれる。例: >
+		保たれる。
+		例: >
 			:echo pathshorten('~/.vim/autoload/myfile.vim')
 <			~/.v/a/myfile.vim ~
 >
@@ -8568,7 +8856,7 @@ printf({fmt} [, {expr1} ...])				*printf()*
 
 		"%" は変換指定を開始する。以下の引数が順番に現れる:
 
-			% [pos-argument] [flags] [field-width] [.precision] type
+		  % [pos-argument] [flags] [field-width] [.precision] type
 
 		pos-argument
 			1 つ以下の位置引数指定子。これらは {n$} の形を取り、n
@@ -8732,18 +9020,17 @@ printf({fmt} [, {expr1} ...])				*printf()*
 		    msgid "%s returning %s"
 		    msgstr "waarde %2$s komt terug van %1$s"
 <
-		この例では、文は出力で 2 つの文字列引数が逆になっている。 >
-
-		    echo printf(
-			"In The Netherlands, vim's creator's name is: %1$s %2$s",
-			"Bram", "Moolenaar")
-<		    In The Netherlands, vim's creator's name is: Bram Moolenaar >
-
-		    echo printf(
-			"In Belgium, vim's creator's name is: %2$s %1$s",
-			"Bram", "Moolenaar")
-<		    In Belgium, vim's creator's name is: Moolenaar Bram
-
+		この例では、文は出力で 2 つの文字列引数が逆になっている。
+>vim
+		  echo printf("In The Netherlands, Vim's creator's name is:\n"
+			\ .. "%1$s %2$s", "Bram", "Moolenaar")
+		  " In The Netherlands, Vim's creator's name is:
+		  " Bram Moolenaar
+		  echo printf("In Belgium, Vim's creator's name is:\n"
+			\ .. "%2$s %1$s", "Bram", "Moolenaar")
+		  " In Belgium, Vim's creator's name is:
+		  " Moolenaar Bram
+<
 		幅 (および精度) は '*' 指定子を使って指定できる。この場合、引
 		数リスト内でフィールド幅の位置を指定しなければならない。 >
 
@@ -8860,23 +9147,28 @@ prompt_setcallback({buf}, {expr})			*prompt_setcallback()*
 		コールバックは 1 つの引数で呼び出され、それはプロンプトで入力
 		されたテキストである。ユーザーが Enter だけをタイプした場合、
 		これは空文字列になりうる。
-		例: >
-		   func s:TextEntered(text)
-		     if a:text == 'exit' || a:text == 'quit'
-		       stopinsert
-		       " バッファを閉じられるように 'modified' をリセットする。
-		       " 保存するべき有用なものは何も無いと仮定する。
-		       set nomodified
-		       close
-		     else
-		       " "a:text" で何か有用なことをする。この例では
-		       " 単にそれを繰り返す。
-		       call append(line('$') - 1, 'Entered: "' .. a:text .. '"')
-		     endif
-		   endfunc
-		   call prompt_setcallback(bufnr(), function('s:TextEntered'))
-
-<		|method| としても使用できる: >
+		この例では、新しいプロンプトバッファが作成され、ユーザーが終了
+		するまで、入力されたテキストに対してポップアップが生成される:
+>vim9
+		  vim9script
+		  def Entered(txt: string): void
+		    if txt ==# 'q' || txt ==# 'quit'
+		      # 停止し、プロンプトバッファを完全に削除する
+		      stopinsert
+		      bwipeout!
+		    else
+		      # txt で何か有用なことをする
+		      # (ここでは単にポップアップする)
+		      popup_notification(txt, {time: 2000})
+		    endif
+		  enddef
+		  new
+		  set buftype=prompt
+		  startinsert
+		  prompt_setprompt(bufnr(), 'q[uit] or type anything: ')
+		  prompt_setcallback(bufnr(), Entered)
+<
+		|method| としても使用できる: >
 			GetBuffer()->prompt_setcallback(callback)
 <
 		戻り値の型: void
@@ -9289,11 +9581,13 @@ reduce({object}, {func} [, {initial}])			*reduce()* *E998*
 		れる。{initial} が与えられず、{object} が空の場合、結果を計算
 		できず、E998 エラーが発生する。
 
-		例: >
-			echo reduce([1, 3, 5], { acc, val -> acc + val })
-			echo reduce(['x', 'y'], { acc, val -> acc .. val }, 'a')
-			echo reduce(0z1122, { acc, val -> 2 * acc + val })
-			echo reduce('xyz', { acc, val -> acc .. ',' .. val })
+		例:
+>vim9
+		  vim9script
+		  echo reduce('bc', (r, i) => $"{r},{i}", 'a')	# a,b,c
+		  echo reduce([1, 3, 5], (r, i) => r + i)	# 9
+		  echo ('V', 9)->reduce((r, i) => $"{r}{i}")	# V9
+		  echo 0z1122->reduce((r, i) => 2 * r + i)	# 68
 <
 		|method| としても使用できる: >
 			echo mylist->reduce({ acc, val -> acc + val }, 0)
@@ -10120,26 +10414,39 @@ searchpair({start}, {middle}, {end} [, {flags} [, {skip}
 		"\zs" を置くと便利な場合がある。そうすると、カーソルが end と
 		のマッチの中にあるときに、対応する start を見つける。
 
-		Vim script 内の "endif" コマンドを見つける例: >
-
-	:echo searchpair('\<if\>', '\<el\%[seif]\>', '\<en\%[dif]\>', 'W',
-			\ 'getline(".") =~ "^\\s*\""')
-
-<		マッチを見つけたい "if" の位置またはその後ろにカーソルがなけれ
-		ばならない。Note バックスラッシュを二重にしなくて済むように、
-		単一引用符の文字列が使われていることに注意。skip 式は行頭のコ
-		メントだけを捕捉し、コマンドの後ろのものは捕捉しない。また、行
-		の途中にある単語 "en" または "if" はマッチとみなされる。
-		"}" に対応する "{" を検索する別の例: >
-
-	:echo searchpair('{', '', '}', 'bW')
-
-<		これは、マッチを見つけたい "}" の位置またはその前にカーソルが
-		あるときに動作する。構文ハイライトが文字列と認識したマッチを除
-		外するには: >
-
-	:echo searchpair('{', '', '}', 'bW',
-	     \ 'synIDattr(synID(line("."), col("."), 0), "name") =~? "string"')
+		Vim9 script 内で対になる "endif" コマンドを見つける簡単な例
+		(Note "if true" と対になる "endif" の行番号を表示するには、こ
+		のスクリプトをビジュアル選択し、その後 :'<,'>so で読み込まなけ
+		ればならないことに注意):
+>vim9
+		  vim9script
+		  # 2 番目の if ブロック内の # にカーソルを置く
+		  cursor(line('.') + 6, 9)
+		  echo searchpair('\v<if>', '', '\v<endif>')
+		  if 1 == 1
+		    if true == true
+		      # コメント
+		    endif
+		  endif
+		  # 最初の endif (今カーソルが置かれている場所) の行番号を
+		  # 表示する
+<
+		"}" に対応する "{" を検索する別の例:
+>vim
+		  call searchpair('{', '', '}', 'bW')
+		  " Note: { の後ろのどこか、かつ } の上またはその前にカーソル
+		  " を置く。その後、:.so を使ってコマンドを読み込む。
+<
+		拡張された例で、今回は構文ハイライトが "comment" ハイライトグ
+		ループと認識するマッチをスキップする:
+>vim
+		  vim9cmd echo searchpair('{', '', '}', 'W',
+			'synIDattr(synID(line("."), col("."), 0), ' ..
+			'"name") =~? "vim9Comment"')	# これをスキップする: }
+		  " この } を見つける - それは vim9Comment ではなく
+		  " vimLineComment の中にあり、そのため {skip} は
+		  " "これをスキップする:" の後ろの } をスキップする。
+		  " ({skip} が無い場合、代わりにその } が見つかる。)
 <
 		戻り値の型: |Number|
 
@@ -10679,9 +10986,9 @@ setqflist({list} [, {action} [, {what}]])		*setqflist()*
 		指定するには "nr" の代わりに "id" を使うべきである。
 
 		例 (|setqflist-examples| も参照): >
-		   :call setqflist([], 'r', {'title': 'My search'})
-		   :call setqflist([], 'r', {'nr': 2, 'title': 'Errors'})
-		   :call setqflist([], 'a', {'id':qfid, 'lines':["F1:10:L10"]})
+		  :call setqflist([], 'r', {'title': 'My search'})
+		  :call setqflist([], 'r', {'nr': 2, 'title': 'Errors'})
+		  :call setqflist([], 'a', {'id':qfid, 'lines':["F1:10:L10"]})
 <
 		成功した場合はゼロを、失敗した場合は -1 を返す。
 
@@ -11588,19 +11895,20 @@ string({expr})						*string()*
 		{expr} を文字列に変換して返す。{expr} が数値、浮動小数点数、文
 		字列、Blob またはそれらの組み合わせの場合、結果は |eval()| で
 		解析して戻すことができる。
-			{expr} の型	結果 ~
-			文字列		'string' (単一引用符は二重にされる)
-			数値		123
-			浮動小数点数	123.123456 または 1.123456e8
-			Funcref		function('name')
-			Blob		0z00112233.44556677.8899
-			リスト		[item, item]
-			タプル		(item, item)
-			辞書		{key: value, key: value}
-			クラス		class SomeName
-			オブジェクト	object of SomeName {lnum: 1, col: 3}
-			列挙型		enum EnumName
-			列挙値		enum name.value {name: str, ordinal: nr}
+
+		  {expr} の型	結果 ~
+		  文字列	'string' (単一引用符は二重にされる)
+		  数値		123
+		  浮動小数点数	123.123456 または 1.123456e8
+		  Funcref	function('name')
+		  Blob		0z00112233.44556677.8899
+		  リスト	[item, item]
+		  タプル	(item, item)
+		  辞書		{key: value, key: value}
+		  クラス	class SomeName
+		  オブジェクト	object of SomeName {lnum: 1, col: 3}
+		  列挙型	enum EnumName
+		  列挙値	enum name.value {name: str, ordinal: nr}
 
 		|List|、|Tuple| または |Dictionary| が再帰参照を持つとき、それ
 		は "[...]" または "(...)" または "{...}" に置き換えられる。そ
@@ -11664,7 +11972,8 @@ strpart({src}, {start} [, {len} [, {chars}]])		*strpart()*
 strptime({format}, {timestring})			*strptime()*
 		結果は数値で、{format} で指定された書式にマッチすることが期待
 		される {timestring} 内の日付と時刻を表す unix タイムスタンプで
-		ある。
+		ある。{timestring} はローカル時刻として解釈されるため、返され
+		る数値は、$TZ の値を含め、タイムゾーンに依存する。
 
 		受け付けられる {format} はあなたのシステムに依存するため、これ
 		は移植性がない! 書式については C 関数 strptime() のマニュアル
@@ -11680,15 +11989,20 @@ strptime({format}, {timestring})			*strptime()*
 
 		|strftime()| も参照。
 
-		例: >
-		  :echo strptime("%Y %b %d %X", "1997 Apr 27 11:49:23")
-<		  862156163 >
-		  :echo strftime("%c", strptime("%y%m%d %T", "970427 11:53:55"))
-<		  Sun Apr 27 11:53:55 1997 >
-		  :echo strftime("%c", strptime("%Y%m%d%H%M%S", "19970427115355") + 3600)
-<		  Sun Apr 27 12:53:55 1997
-
-		|method| としても使用できる: >
+		出力がタイムゾーンに依存しないように、各タイムスタンプを
+		|strftime()| で元に変換する例:
+>vim9
+		  vim9script
+		  const FORMAT: string = '%Y-%m-%d %H:%M:%S'
+		  echo strftime(FORMAT, strptime('%Y %b %d %T',
+		    '1997 Apr 27 11:49:23'))	# 1997-04-27 11:49:23
+		  echo strftime(FORMAT, strptime('%y%m%d %T',
+		    '970427 11:53:55'))		# 1997-04-27 11:53:55
+		  # タイムスタンプに 1 時間 (3600 秒) を加える
+		  const T: number = '%Y%m%d%H%M%S'->strptime('19970427225959')
+		  echo FORMAT->strftime(T + 3600)	# 1997-04-27 23:59:59
+<
+		上の最後の行のように、|method| としても使用できる: >
 			GetFormat()->strptime(timestring)
 <
 		全てのシステムで使用可能なわけではない。確認するには以下を使う:
@@ -11796,8 +12110,8 @@ submatch({nr} [, {list}])				*submatch()* *E935*
 		エラー時は空の文字列またはリストを返す。
 
 		例: >
-			:s/\d\+/\=submatch(0) + 1/
-			:echo substitute(text, '\d\+', '\=submatch(0) + 1', '')
+		  :s/\d\+/\=submatch(0) + 1/
+		  :echo substitute(text, '\d\+', '\=submatch(0) + 1', '')
 <		これは行内の最初の数値を見つけ、それに 1 を加える。
 		改行は改行文字として含まれる。
 
@@ -11928,8 +12242,9 @@ synID({lnum}, {col}, {trans})				*synID()*
 
 		エラー時はゼロを返す。
 
-		例 (カーソル下の構文アイテムの名前を表示する): >
-			:echo synIDattr(synID(line("."), col("."), 1), "name")
+		例 (カーソル下の構文アイテムの名前を表示する):
+>vim
+		  echo synIDattr(synID(line('.'), col('.'), 1), 'name')
 <
 		戻り値の型: |Number|
 
@@ -12112,7 +12427,7 @@ system({expr} [, {input}])				*system()* *E677*
 
 		{expr} が文字列のとき、実行されるコマンドはいくつかのオプショ
 		ンを使って構築される:
-	'shell' 'shellcmdflag' 'shellxquote' {expr} 'shellredir' {tmp} 'shellxquote'
+		  'shell' 'shellcmdflag' 'sxq' {expr} 'shellredir' {tmp} 'sxq'
 		({tmp} は自動的に生成されたファイル名である)。
 		Unix では、連結されたコマンドを可能にするため、{expr} の周りに
 		波括弧が置かれる。
@@ -12353,7 +12668,7 @@ tempname()					*tempname()* *temp-file-name*
 		戻り値の型: |String|
 
 
-term_ 関数はここで説明されている: |terminal-function-details|
+term_ 関数はここで説明されている: |terminal-functions-details|
 
 
 terminalprops()						*terminalprops()*
@@ -12361,16 +12676,16 @@ terminalprops()						*terminalprops()*
 		|Dictionary| を返す。応答そのものについては |v:termresponse|
 		を参照。|v:termresponse| が空の場合、ここのほとんどの値は不明
 		を表す 'u' になる。
-		   cursor_style		|t_RS| の送信が動作するか  **
-		   cursor_blink_mode	|t_RC| の送信が動作するか  **
-		   underline_rgb	|t_8u| が動作するか **
-		   mouse		サポートされているマウスの種類
-		   kitty		Kitty 端末が検出されたか
-		   decrqm		DECRQM シーケンスの送信が動作するか
-		   rgb			端末がトゥルーカラーを持つか  **
-		   undercurl		"\e[4:3m" が波線を出すか  **
+		  cursor_style		|t_RS| の送信が動作するか **
+		  cursor_blink_mode	|t_RC| の送信が動作するか **
+		  underline_rgb		|t_8u| が動作するか **
+		  mouse			サポートされているマウスの種類
+		  kitty			Kitty 端末が検出されたか
+		  decrqm		DECRQM シーケンスの送信が動作するか
+		  rgb			端末がトゥルーカラーを持つか **
+		  undercurl		"\e[4:3m" が波線を出すか **
 
-		** 値は、'u' が不明、'y' がはい、'n' がいいえ
+		  ** 値は、'u' が不明、'y' がはい、'n' がいいえ
 
 		|+termresponse| 機能が無い場合、結果は空の辞書である。
 
@@ -12456,7 +12771,7 @@ timer_pause({timer}, {paused})				*timer_pause()*
 		{|+timers| 機能付きでコンパイルされたときのみ有効}
 
 
-						*timer_start()* *timer* *timers*
+					*timer_start()* *timer* *timers*
 timer_start({time}, {callback} [, {options}])
 		タイマーを作成し、タイマー ID を返す。
 
@@ -12585,17 +12900,16 @@ trim({text} [, {mask} [, {dir}]])			*trim()*
 		この関数はマルチバイト文字を正しく扱う。エラー時は空文字列を返
 		す。
 
-		例: >
-			echo trim("   some text ")
-<		"some text" を返す >
-			echo trim("  \r\t\t\r RESERVE \t\n\x0B\xA0") .. "_TAIL"
-<		"RESERVE_TAIL" を返す >
-			echo trim("rm<Xrm<>X>rrm", "rm<>")
-<		"Xrm<>X" を返す (中間の文字は削除されない) >
-			echo trim("  vim  ", " ", 2)
-<		"  vim" を返す
-
-		|method| としても使用できる: >
+		例:
+>vim9
+		  vim9script
+		  echo trim("\tOnly \t\t", "\x09") .. 'tabs'	# Only tabs
+		  echo trim("	 something ", '', 1) .. '<<'	# something <<
+		  echo trim(" \r\t\ R \n\x0B\xA0") .. "_TAIL"	# R_TAIL
+		  echo trim("rm<Xrm<>X>rrm", "rm<>")		# Xrm<>X
+		  echo "    vim  "->trim(" ", 2)		#     vim
+<
+		上の最後の行のように、|method| としても使用できる: >
 			GetText()->trim()
 <
 		戻り値の型: |String|
@@ -12890,24 +13204,26 @@ virtcol({expr} [, {list} [, {winid}]])			*virtcol()*
 
 		Note カレントファイル内のマークだけが使えることに注意。
 
-		例: >
-			" テキスト "foo^Lbar" で、カーソルが "^L" 上にある場合:
-
-			virtcol(".")	" 5 を返す
-			virtcol(".", 1)	" [4, 5] を返す
-			virtcol("$")	" 9 を返す
-
-			" テキスト "	  there" で、't が 'h' にある場合:
-
-			virtcol("'t")	" 6 を返す
+		例 (以下のスクリプトが |linewise-visual| モードで選択され、読
+		み込まれたとき):
+>vim9
+		  vim9script
+		  echo virtcol(".")	# 8
+		  echo virtcol(".", 1)	# [1, 8]
+		  echo virtcol("$")	# 29
 <
 		最初の桁は 1 である。エラーの場合は 0 または [0, 0] が返され
 		る。
 
-		全ての行の最大の長さを表示する、より高度な例: >
-		    echo max(map(range(1, line('$')), "virtcol([v:val, '$'])"))
-
-<		|method| としても使用できる: >
+		このバッファのすべての行のうちで最大の画面上の桁を含む行、およ
+		びその行の画面上の桁を表示する、より高度な例:
+>vim9
+		  vim9script
+		  echo range(1, line('$'))
+		    ->mapnew((_, ln) => [ln, virtcol([ln, '$'])])
+		    ->reduce((acc, val) => val[1] > acc[1] ? val : acc)
+<
+		|method| としても使用できる: >
 			GetPos()->virtcol()
 <
 		戻り値の型: |Number|
@@ -13124,7 +13440,7 @@ win_move_separator({winid}, {offset})			*win_move_separator()*
 		戻り値の型: |Number|
 
 
-win_move_statusline({winid}, {offset})			*win_move_statusline()*
+win_move_statusline({winid}, {offset})		*win_move_statusline()*
 		マウスでドラッグされたかのように、ウィンドウ {winid} のステー
 		タス行 (すなわち下のボーダー) を {offset} 行移動する。{winid}
 		はウィンドウ番号または |window-ID| にできる。正の {offset} は
@@ -13544,6 +13860,7 @@ cmdline_info		'showcmd' および 'ruler' サポート付きでコンパイル�
 			ている。
 comments		'comments' サポート付きでコンパイルされている。
 compatible		非常に Vi 互換になるようにコンパイルされている。
+conceal			|conceal| サポート付きでコンパイルされている。
 conpty			|ConPTY| が使用できるプラットフォーム。
 cryptv			暗号化サポート付きでコンパイルされている |encryption|。
 cscope			|cscope| サポート付きでコンパイルされている。
