@@ -1,4 +1,4 @@
-*terminal.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
+*terminal.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 22
 
 
 		  VIAI リファレンスマニュアル
@@ -8,10 +8,11 @@
 
 
 端末機能はオプションであり、あなたの Vim にそれがあるかを確認するには以下を使
-う: >
+う:
+>vim
 	echo has('terminal')
-結果が "1" の場合、それがある。
-
+	" それがある場合、1 を表示する
+<
 
 1. 基本的な使い方			|terminal-use|
       入力					|terminal-typing|
@@ -24,7 +25,7 @@
       特殊キー					|terminal-special-keys|
       Unix					|terminal-unix|
       MS-Windows				|terminal-ms-windows|
-2. 端末関数				|terminal-function-details|
+2. 端末関数				|terminal-functions-details|
 3. 端末通信				|terminal-communication|
       Vim からジョブへ: term_sendkeys()		|terminal-to-job|
       ジョブから Vim へ: JSON API		|terminal-api|
@@ -174,7 +175,7 @@ Note 隠れた端末では、端末が隠れなくなるまでオプションは
 Terminal の代わりに、`term_start()` の "term_highlight" オプションで別のグルー
 プを指定できる。
 
-							*g:terminal_ansi_colors*
+						*g:terminal_ansi_colors*
 GUI モードまたは 'termguicolors' 使用時は、新しい端末ウィンドウでデフォルトで
 使われる 16 個の ANSI カラーを、変数 `g:terminal_ansi_colors` を使って設定でき
 る。これは 16 個の色名または 16 進数のカラーコードのリストであるべきで、
@@ -506,7 +507,7 @@ ViAI は自身で設定した $VIM および $VIMRUNTIME を渡さない。|viai
 を参照。
 
 ==============================================================================
-2. 端末関数					 *terminal-function-details*
+2. 端末関数					 *terminal-functions-details*
 
 							*term_dumpdiff()*
 term_dumpdiff({filename}, {filename} [, {options}])
@@ -933,12 +934,12 @@ term_start({cmd} [, {options}])			*term_start()*
 		{options} は |job_start()| で使われるものと同様である。
 		|job-options| を参照。ただし、すべてのオプションが使用できるわ
 		けではない。以下がサポートされている:
-		   すべてのタイムアウトオプション
-		   "stoponexit", "cwd", "env"
-		   "callback", "out_cb", "err_cb", "exit_cb", "close_cb"
-		   "in_io", "in_top", "in_bot", "in_name", "in_buf"
-		   "out_io", "out_name", "out_buf", "out_modifiable", "out_msg"
-		   "err_io", "err_name", "err_buf", "err_modifiable", "err_msg"
+		  すべてのタイムアウトオプション
+		  "stoponexit", "cwd", "env"
+		  "callback", "out_cb", "err_cb", "exit_cb", "close_cb"
+		  "in_io", "in_top", "in_bot", "in_name", "in_buf"
+		  "out_io", "out_name", "out_buf", "out_modifiable", "out_msg"
+		  "err_io", "err_name", "err_buf", "err_modifiable", "err_msg"
 		Unix では:
 		端末との双方向通信が必要なため、stdin、stdout および stderr は
 		デフォルトで pty に接続される。"out_cb" を設定しても stdout は
@@ -1013,8 +1014,8 @@ term_start({cmd} [, {options}])			*term_start()*
 				     る。
 		   "ansi_colors"     GUI カラーモードで使われる ANSI パレット
 				     を定義する、16 個の色名または 16 進数コー
-				     ドのリスト。|g:terminal_ansi_colors| を参
-				     照。
+				     ドのリスト。
+				     |g:terminal_ansi_colors| を参照。
 		   "tty_type"	     (MS-Windows のみ): どの pty を使うかを指
 				     定する。値については 'termwintype' を参
 				     照。
@@ -1131,8 +1132,8 @@ Note 端末ウィンドウに現れるすべての出力がこのエスケープ
 			["drop", "path/file.txt", {"ff": "dos"}]
 
 |echoraw()| を使って、Vim にこのエスケープシーケンスを送らせることができる: >
-	call echoraw("\<ESC>]51;[\"call\", \"Tapi_TryThis\", [\"hello\", 123]]\x07")
-	call echoraw("\<Esc>]51;[\"drop\", \"README.md\"]\x07")
+  call echoraw("\<ESC>]51;[\"call\", \"Tapi_TryThis\", [\"hello\", 123]]\x07")
+  call echoraw("\<Esc>]51;[\"drop\", \"README.md\"]\x07")
 Note: JSON では文字列値を二重引用符で囲む必要があり、そのため、それらはエスケー
 プしなければならない。
 
