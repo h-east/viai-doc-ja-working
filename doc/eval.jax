@@ -1,4 +1,4 @@
-*eval.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 21
+*eval.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 22
 
 
 		  VIAI リファレンスマニュアル
@@ -46,8 +46,8 @@ Note: 式の評価はコンパイル時に無効にすることができる。�
 1. 変数							*variables*
 
 1.1 変数の型 ~
-					*E712* *E896* *E897* *E899* *E1098*
-					*E1107* *E1135* *E1138* *E1523*
+						*E712* *E896* *E897* *E899*
+						*E1098* *E1107* *E1523*
 11 種類の変数がある:
 
 							*Number* *Integer*
@@ -85,8 +85,8 @@ Funcref		関数への参照 |Funcref|。
 
 チャネル	チャネルに使われる。|ch_open()| を参照。 *Channel* *Channels*
 
-Blob		Binary Large Object。任意のバイトの並びを格納する。詳細は
-		|Blob| を参照
+Blob		Binary Large Object。任意のバイトの並びを格納する。
+		詳細は |Blob| を参照
 		例: 0zFF00ED015DAF
 		0z は空の Blob である。
 
@@ -532,7 +532,7 @@ Blob では、一度に 1 バイトが使われる。
 
 リスト関数 ~
 						*E714*
-リストで役に立つ関数: >
+リストで役に立つ関数 (|list-functions| を参照): >
 	:let r = call(funcname, list)	" 引数リストで関数を呼び出す
 	:if empty(list)			" リストが空かどうかを調べる
 	:let l = len(list)		" リスト内の項目の数
@@ -738,21 +738,34 @@ Note タプルの比較について: 2 つのタプルは、同じ長さを持�
 
 タプル関数 ~
 						*E1536*
-タプルで役に立つ関数: >
-	:let xs = count(tuple, 'x')	" タプル内の 'x' の数を数える
-	:if empty(tuple)		" タプルが空かどうかを調べる
-	:let i = index(tuple, 'x')	" タプル内の最初の 'x' のインデックス
-	:let l = items(tuple)		" タプル内の項目のリスト
-	:let string = join(tuple, ', ')	" タプルの項目から文字列を作成する
-	:let l = len(tuple)		" タプル内の項目の数
-	:let big = max(tuple)		" タプル内の最大値
-	:let small = min(tuple)		" タプル内の最小値
-	:let r = repeat(tuple, n)	" タプルを n 回繰り返す
-	:let r = reverse(tuple)		" タプルを逆順にする
-	:let s = slice(tuple, n1, n2)	" タプルをスライスする
-	:let s = string(tuple)		" タプルの文字列表現
-	:let l = tuple2list(tuple)	" タプルをリストに変換する
-	:let t = list2tuple(list)	" リストをタプルに変換する
+タプルで使うことができる関数 (|tuple-functions| を参照):
+>vim9
+	vim9script
+	var t: tuple<...list<number>> = (7, 8, 9, 8)
+	echo t->count(8)		 # 2 (8 が現れる回数)
+	echo t->empty()			 # 0 (タプルが空の場合 TRUE)
+	echo t->index(8)		 # 1 (タプルの最初の 8 のインデックス)
+	echo t->indexof((_, v) => v > 8) # 2 (最初のマッチのインデックス)
+	echo t->items()			 # [[0, 7], [1, 8], [2, 9], [3, 8]]
+	echo t->join(', ')		 # 7, 8, 9, 8 (タプルの項目の文字列)
+	echo t->len()			 # 4 (タプル内の項目の数)
+	echo t->max()			 # 9 (タプル内の最大値)
+	echo t->min()			 # 7 (タプル内の最小値)
+	echo t->get(3)			 # 8 ({idx} の項目。見つからない場合 0)
+	echo t->reduce((s, v) => s + v)	 # 32 (項目の合計)
+	echo t->repeat(2)		 # (7, 8, 9, 8, 7, 8, 9, 8)
+	echo t->reverse()		 # (8, 9, 8, 7) (逆順の新しいタプル)
+	echo t->slice(1, 3)		 # (8, 9) (t[1 : 2] と同じ)
+	echo t->string()		 # (7, 8, 9, 8)
+	echo t->type()			 # 17 (v:t_tuple - type() を参照)
+	echo t->typename()		 # tuple<...list<number>>
+	echo t->tuple2list()		 # [7, 8, 9, 8]
+	echo [7, 8, 9, 8]->list2tuple()	 # (7, 8, 9, 8)
+	echo t->json_encode()		 # [7,8,9,8] (JSON 文字列)
+	echo 't'->islocked()		 # 0 (final または const の場合ロック)
+	t->foreach((_, v) => {
+	  echo v
+	  })				 # 7, 8, 9, 8 が別々に表示される
 <
 						*E1524*
 タプルは |map()|、|mapnew()| および |filter()| 関数では使えない。
@@ -922,18 +935,54 @@ Note 辞書内のエントリの順序は関係ないので、":echo adict" が 
 
 
 辞書用の関数 ~
-							*E715*
-辞書で使うことができる関数: >
-	:if has_key(dict, 'foo')	" dict にキー "foo" のエントリが
-					" ある場合 TRUE
-	:if empty(dict)			" dict が空の場合 TRUE
-	:let l = len(dict)		" dict 内の項目の数
-	:let big = max(dict)		" dict 内の最大値
-	:let small = min(dict)		" dict 内の最小値
-	:let xs = count(dict, 'x')	" dict 内に 'x' が現れる回数を数える
-	:let s = string(dict)		" dict の文字列表現
-	:call map(dict, '">> " .. v:val')  " 各項目の先頭に ">> " を追加する
 
+辞書で使うことができる関数 (|dict-functions| を参照):
+>vim9
+	vim9script
+	var d: dict<number> = {baa: 7, ram: 8, ewe: 9}
+	echo d->has_key('ram')		# 1 (キー 'ram' がある場合 TRUE)
+	echo d->get('ewe')		# 9 (辞書から {key} のエントリを得る)
+	echo d->keys()			# ['ram', 'ewe', 'baa'] (辞書内のキー)
+	echo d->values()		# [8, 9, 7] (辞書内の値)
+	echo d->items()			# [['ram', 8], ['ewe', 9], ['baa', 7]]
+					# (辞書内のキーと値の対のリスト)
+	echo d->empty()			# 0 (辞書が空の場合 TRUE)
+	echo d->len()			# 3 (辞書内の項目の数)
+	echo d->max()			# 9 (辞書内の最大値)
+	echo d->min()			# 7 (辞書内の最小値)
+	echo d->count(8)		# 1 (8 が現れる回数)
+	d->remove('baa')		# (辞書からエントリ {key} を削除)
+	echo d->string()		# {'ram': 8, 'ewe': 9}
+					# (辞書の文字列表現)
+	d->extend({neg: -8})		# (辞書を別の辞書で拡張)
+	echo d->map((_, v) => v - 1)	# {'ram': 7, 'ewe': 8, 'neg': -9}
+					# (辞書内の値から 1 を引く)
+	echo d->filter((_, v) => v > 0)	# {'ram': 7, 'ewe': 8}
+					# (マッチする値をフィルタする)
+	echo d->type()			# 4 (辞書の型)
+	echo d->typename()		# dict<number>
+	echo d->json_encode()		# {"ram":7,"ewe":8} (JSON 文字列)
+	echo 'd'->islocked()		# 0 (辞書がロックされているか)
+	d->foreach((k, _) => {
+	  echo k
+	  })				# ram および ewe が続けて表示される
+<
+	Notes: 1. |keys()|、|values()| および |items()| は順序付けされていない
+	リストを返す。
+	2. |extend()|、|filter()| または |map()| を使うと、その場で辞書が変更
+	される。元の辞書をそのまま保つには |extendnew()| または |mapnew()| を
+	使う (または、先に |copy()| または |deepcopy()| を連鎖させる)。
+
+							*E715*
+辞書が特に必要とされるところで別の型が与えられた場合、旧来の Vim script では
+E715 が発生する。Vim9 script では |E1206| が発生する。例:
+>vim
+	echo getqflist([1])
+	" E715: Dictionary required
+	" {}
+	vim9cmd echo getqflist([1])
+	" E1206: Dictionary required for argument 1
+<
 
 1.6 Blob ~
 						*blob* *Blob* *Blobs* *E978*
@@ -1951,9 +2000,10 @@ nesting						*expr-nesting* *E110*
 (expr1)			入れ子になった式
 
 式の後ろにテキストが続く場合、E110 はそれを含め、式がどこで終わるべきかを示す:
->
+>vim
 	echo (0!)
-<	E110: Missing ')': !) ~
+	" E110: Missing ')': !)
+<
 Vim は "!" がある場所に ")" を期待している。
 
 
@@ -2040,14 +2090,17 @@ Note これが動作するには、ラムダが定義される前に外側のス
 |sort()|、|map()| および |filter()| でラムダ式を使う、旧来の Vim script および
 Vim9 script を使った例:
 >vim
-	echo sort([3, 2, 1, 4], {a, b -> a - b})		| " [1, 2, 3, 4]
-	vim9cmd echo [3, 2, 1, 4]->sort((a, b) => a - b)	  # [1, 2, 3, 4]
+	echo sort([2, 1, 3], {a, b -> a - b})
+	vim9cmd echo [2, 1, 3]->sort((a, b) => a - b)
+	" both echo [1, 2, 3]
 
-	echo map([1, 2, 3], {idx, val -> val + 1})		| " [2, 3, 4]
-	vim9cmd echo [1, 2, 3]->map((_, val) => val + 1)	  # [2, 3, 4]
+	echo map([3, 4, 5], {idx, val -> val + 1})
+	vim9cmd echo [3, 4, 5]->map((_, val) => val + 1)
+	" both echo [4, 5, 6]
 
-	echo filter([1, 2, 3], {idx, val -> val > 1})		| " [2, 3]
-	vim9cmd echo [1, 2, 3]->filter((_, val) => val > 1)	  # [2, 3]
+	echo filter([6, 7, 8, 9], {idx, val -> val > 6})
+	vim9cmd echo [6, 7, 8, 9]->filter((_, val) => val > 6)
+	" both echo [7, 8, 9]
 
 ラムダ式は、チャネル、ジョブおよびタイマーにも役立つ:
 >vim
@@ -2393,7 +2446,7 @@ v:completed_item
 					*v:count* *count-variable*
 v:count		最後のノーマルモードコマンドに与えられたカウント。マッピングの
 		前のカウントを得るために使える。読み込み専用。例: >
-	:map _x :<C-U>echo "the count is " .. v:count<CR>
+		  :map _x :<C-U>echo "the count is " .. v:count<CR>
 <		Note: <C-U> は、カウントの後に ':' を入力したときに得られる行
 		範囲を削除するために必要である。
 		"3d2w" のように 2 つのカウントがある場合、それらは掛け合わされ
@@ -2421,7 +2474,7 @@ v:dying		通常は 0。致命的なシグナルを捕捉した場合、1 に設�
 		かったかどうかを確認するために、自動コマンドの中で使える。{Vim
 		の Unix でのみ動作する}
 		例: >
-	:au VimLeave * if v:dying | echo "\nAAAAaaaarrrggghhhh!!!\n" | endif
+		  :au VimLeave * if v:dying | echo "\nAAaarrgggh!!!\n" | endif
 <		Note: v:dying が 1 のときに別の致命的なシグナルを捕捉した場合、
 		VimLeave 自動コマンドは実行されない。
 
@@ -2430,7 +2483,7 @@ v:exiting	Vim の終了コード。通常は 0 で、何か問題があった場
 		|VimLeavePre| および |VimLeave| 自動コマンドを呼び出す前は、値
 		は v:null である。|:q|、|:x| および |:cquit| を参照。
 		例: >
-			:au VimLeave * echo "Exit value is " .. v:exiting
+		  :au VimLeave * echo "Exit value is " .. v:exiting
 <
 					*v:echospace* *echospace-variable*
 v:echospace	|hit-enter-prompt| を引き起こす前に、最後の画面行で `:echo`
@@ -2441,10 +2494,10 @@ v:echospace	|hit-enter-prompt| を引き起こす前に、最後の画面行で 
 					*v:errmsg* *errmsg-variable*
 v:errmsg	最後に発生したエラーメッセージ (必ずしも表示されたとは限らな
 		い)。この変数は設定してもよい。例: >
-	:let v:errmsg = ""
-	:silent! next
-	:if v:errmsg != ""
-	:  ... handle error
+		  :let v:errmsg = ""
+		  :silent! next
+		  :if v:errmsg != ""
+		  :  ... handle error
 <		|scriptversion| が 3 以上でない限り、後方互換性のため "errmsg"
 		も動作する。
 
@@ -2455,7 +2508,7 @@ v:errors	|assert_true()| などの assert 関数によって見つかったエ�
 		戻り値はこれを示す: v:errors に項目が追加された場合は 1 が返さ
 		れ、そうでない場合は 0 が返される。
 		古い結果を削除するには、それを空にする: >
-	:let v:errors = []
+		  :let v:errors = []
 <		v:errors がリスト以外のものに設定された場合、assert 関数によっ
 		て空のリストにされる。
 
@@ -2466,28 +2519,46 @@ v:event		現在の |autocommand| についての情報を含む辞書。この�
 		したコピーを得る方法については |dict-identity| を参照。イベン
 		トが発生した後も情報を保持したい場合は、|deepcopy()| を使うこ
 		と。例: >
-			au TextYankPost * let g:foo = deepcopy(v:event)
+		  :au TextYankPost * let g:foo = deepcopy(v:event)
 <
 					*v:exception* *exception-variable*
 v:exception	最も最近捕捉され、終了していない例外の値。|v:stacktrace|、
 		|v:throwpoint| および |throw-variables| も参照。
-		例: >
-	:try
-	:  throw "oops"
-	:catch /.*/
-	:  echo "caught " .. v:exception
-	:endtry
-<		出力: "caught oops"。
-
+		例:
+>vim9
+		  vim9script
+		  try
+		    throw "oops"
+		  catch /.*/
+		    echo $'"caught {v:exception}!"'
+		  endtry
+		  # "caught oops!" を表示する
+<
 					*v:false* *false-variable*
-v:false		値が 0 の数値。JSON に "false" を入れるために使われる。
-		|json_encode()| を参照。
-		文字列として使われた場合、これは "v:false" と評価される。 >
-			echo v:false
-<			v:false ~
-		これは、eval() がその文字列を解析して同じ値に戻せるようにする
-		ためである。読み込み専用。
-		|Vim9| script では、ブール型を持つ "false" を使える。
+v:false		|Boolean| の false 値 (|v:t_bool| を参照)。読み込み専用。
+		数値として使われた場合、旧来の Vim script では値 0 を持つ。
+		Vim9 script では、それを数値として使おうとすると、文脈に依存す
+		るエラーになる (|E1012|、|E1072| および |E1138| を参照)。
+		JSON に "false" を入れるために使われる。|json_encode()| を参
+		照。
+		文字列として使われた場合、旧来の Vim script では "v:false"、
+		Vim9 script では "false" と評価される。これは、|eval()| がその
+		文字列を解析して同じ値に戻せるようにするためである。
+		例:
+>vim
+		  echo v:false->typename()
+		  " bool
+		  echo [v:false, eval('v:false')]
+		  " [v:false, v:false]
+		  echo v:false + 0
+		  " 0
+		  vim9cmd echo [v:false, eval('false')]
+		  " [false, false]
+		  vim9cmd echo v:false + 0
+		  " E1138: Using a Bool as a Number
+<
+		上に示したように、|Vim9| script では "v:false" または "false"
+		のどちらも使うことができる。
 
 					*v:fcs_reason* *fcs_reason-variable*
 v:fcs_reason	|FileChangedShell| イベントが発生した理由。何をするか、および/
@@ -2650,10 +2721,21 @@ v:none		空文字列。JSON に空の項目を入れるために使われる。
 		|json_encode()| を参照。
 		これは、既定値を使うための関数の引数として使うこともできる。
 		|none-function_argument| を参照。
-		数値として使われた場合、これは 0 と評価される。
-		文字列として使われた場合、これは "v:none" と評価される。 >
-			echo v:none
-<			v:none ~
+		数値として使われた場合、これは旧来の Vim script では 0 と評価
+		され、Vim9 script では |E611| になる:
+>vim
+		  echo 1 + v:none + 8
+		  " 9
+		  vim9cmd echo 1 + v:none + 8
+		  " E611: Using a Special as a Number
+<
+		文字列として使われた場合、これは "v:none" と評価される:
+>vim
+		  echo v:none
+		  " v:none
+		  vim9cmd echo v:none
+		  " v:none
+<
 		これは、eval() がその文字列を解析して同じ値に戻せるようにする
 		ためである。読み込み専用。
 		Note `== v:none` および `!= v:none` を使うと、しばしばエラーに
@@ -2663,13 +2745,26 @@ v:none		空文字列。JSON に空の項目を入れるために使われる。
 					*v:null* *null-variable*
 v:null		空文字列。JSON に "null" を入れるために使われる。
 		|json_encode()| を参照。
-		数値として使われた場合、これは 0 と評価される。
-		文字列として使われた場合、これは "v:null" と評価される。 >
-			echo v:null
-<			v:null ~
+		数値として使われた場合、これは旧来の Vim script では 0 と評価
+		され、Vim9 script では |E611| になる:
+>vim
+		  echo 1 + v:null + 8
+		  " 9
+		  vim9cmd echo 1 + v:null + 8
+		  " E611: Using a Special as a Number
+<
+		文字列として使われた場合、これは旧来の Vim script では
+		"v:null"、Vim9 script では "null" と評価される:
+>vim
+		  echo v:null
+		  " v:null
+		  vim9cmd echo [v:null, null]
+		  " [null, null]
+<
 		これは、eval() がその文字列を解析して同じ値に戻せるようにする
 		ためである。読み込み専用。
-		|Vim9| script では、`null` を "v:" なしで使える。
+		上の例が示すように、|Vim9| script では、`null` を "v:" 付きま
+		たは "v:" なしで使える。
 		いくつかの場所では、`v:null` および `null` を、設定されていな
 		いリスト、辞書、ジョブなどに使える。これは空のリスト、辞書など
 		とはわずかに異なる。
@@ -2827,10 +2922,10 @@ v:shell_error	最後のシェルコマンドの結果。0 でない場合、最�
 		ラーコードを Vim に返す場合にだけ動作する。値 -1 は、コマンド
 		を実行できなかった場合によく使われる。読み込み専用。
 		例: >
-	:!mv foo bar
-	:if v:shell_error
-	:  echo 'could not rename "foo" to "bar"!'
-	:endif
+		  :!mv foo bar
+		  :if v:shell_error
+		  :  echo 'could not rename "foo" to "bar"!'
+		  :endif
 <		|scriptversion| が 3 以上でない限り、後方互換性のため
 		"shell_error" も動作する。
 
@@ -2882,40 +2977,40 @@ v:swapcommand	ファイルが開かれた後に実行されるノーマルモー
 		する場合、値は ":tag tagname\r" である。":edit +cmd file" の場
 		合、値は ":cmd\r" である。
 
-				*v:t_TYPE* *v:t_bool* *t_bool-variable*
-v:t_bool	|Boolean| 型の値。読み込み専用。参照: |type()|
+				*v:t_TYPE* *v:t_blob* *t_blob-variable*
+v:t_blob	|Blob| 型の値 (10)。読み込み専用。参照: |type()|
+					*v:t_bool* *t_bool-variable*
+v:t_bool	|Boolean| 型の値 (6)。読み込み専用。参照: |type()|
 					*v:t_channel* *t_channel-variable*
-v:t_channel	|Channel| 型の値。読み込み専用。参照: |type()|
-					*v:t_dict* *t_dict-variable*
-v:t_dict	|Dictionary| 型の値。読み込み専用。参照: |type()|
-					*v:t_float* *t_float-variable*
-v:t_float	|Float| 型の値。読み込み専用。参照: |type()|
-					*v:t_func* *t_func-variable*
-v:t_func	|Funcref| 型の値。読み込み専用。参照: |type()|
-					*v:t_job* *t_job-variable*
-v:t_job		|Job| 型の値。読み込み専用。参照: |type()|
-					*v:t_list* *t_list-variable*
-v:t_list	|List| 型の値。読み込み専用。参照: |type()|
-					*v:t_none* *t_none-variable*
-v:t_none	|None| 型の値。読み込み専用。参照: |type()|
-					*v:t_number* *t_number-variable*
-v:t_number	|Number| 型の値。読み込み専用。参照: |type()|
-					*v:t_string* *t_string-variable*
-v:t_string	|String| 型の値。読み込み専用。参照: |type()|
-					*v:t_blob* *t_blob-variable*
-v:t_blob	|Blob| 型の値。読み込み専用。参照: |type()|
+v:t_channel	|Channel| 型の値 (9)。読み込み専用。参照: |type()|
 					*v:t_class* *t_class-variable*
-v:t_class	|class| 型の値。読み込み専用。参照: |type()|
-					*v:t_object* *t_object-variable*
-v:t_object	|object| 型の値。読み込み専用。参照: |type()|
-					*v:t_typealias* *t_typealias-variable*
-v:t_typealias	|typealias| 型の値。読み込み専用。参照: |type()|
+v:t_class	|class| 型の値 (12)。読み込み専用。参照: |type()|
+					*v:t_dict* *t_dict-variable*
+v:t_dict	|Dictionary| 型の値 (4)。読み込み専用。参照: |type()|
 					*v:t_enum* *t_enum-variable*
-v:t_enum	|enum| 型の値。読み込み専用。参照: |type()|
+v:t_enum	|enum| 型の値 (15)。読み込み専用。参照: |type()|
 					*v:t_enumvalue* *t_enumvalue-variable*
-v:t_enumvalue	|enumvalue| 型の値。読み込み専用。参照: |type()|
+v:t_enumvalue	|enumvalue| 型の値 (16)。読み込み専用。参照: |type()|
+					*v:t_float* *t_float-variable*
+v:t_float	|Float| 型の値 (5)。読み込み専用。参照: |type()|
+					*v:t_func* *t_func-variable*
+v:t_func	|Funcref| 型の値 (2)。読み込み専用。参照: |type()|
+					*v:t_job* *t_job-variable*
+v:t_job		|Job| 型の値 (8)。読み込み専用。参照: |type()|
+					*v:t_list* *t_list-variable*
+v:t_list	|List| 型の値 (3)。読み込み専用。参照: |type()|
+					*v:t_none* *t_none-variable*
+v:t_none	|None| 型の値 (7)。読み込み専用。参照: |type()|
+					*v:t_number* *t_number-variable*
+v:t_number	|Number| 型の値 (0)。読み込み専用。参照: |type()|
+					*v:t_object* *t_object-variable*
+v:t_object	|object| 型の値 (13)。読み込み専用。参照: |type()|
+					*v:t_string* *t_string-variable*
+v:t_string	|String| 型の値 (1)。読み込み専用。参照: |type()|
 					*v:t_tuple* *t_tuple-variable*
-v:t_tuple	|Tuple| 型の値。読み込み専用。参照: |type()|
+v:t_tuple	|Tuple| 型の値 (17)。読み込み専用。参照: |type()|
+					*v:t_typealias* *t_typealias-variable*
+v:t_typealias	|typealias| 型の値 (14)。読み込み専用。参照: |type()|
 
 				    *v:termresponse* *termresponse-variable*
 v:termresponse	|t_RV| termcap エントリに対して端末から返されたエスケープシー
@@ -2994,44 +3089,62 @@ v:this_session	最後に読み込まれたか、または保存されたセッ�
 					*v:throwpoint* *throwpoint-variable*
 v:throwpoint	最も最近捕捉され、終了していない例外が投げられた位置。コマンド
 		が入力された場合は設定されない。|v:exception|、|v:stacktrace|
-		および |throw-variables| も参照。例: >
-	:try
-	:  throw "oops"
-	:catch /.*/
-	:  echo "Exception from" v:throwpoint
-	:endtry
-<		出力: "Exception from test.vim, line 2"
-
+		および |throw-variables| も参照。例:
+>vim9
+		  vim9script
+		  try
+		    throw "oops"
+		  catch /.*/
+		    echo $'"exception from {v:throwpoint}"'
+		  endtry
+		  # "exception from"、それに続けてこのヘルプファイルの
+		  # ファイルパスおよび "throw" を含む行番号を表示する
+<
 						*v:true* *true-variable*
-v:true		値が 1 の数値。JSON に "true" を入れるために使われる。
-		|json_encode()| を参照。
-		文字列として使われた場合、これは "v:true" と評価される。 >
-			echo v:true
-<			v:true ~
-		これは、eval() がその文字列を解析して同じ値に戻せるようにする
-		ためである。読み込み専用。
-		|Vim9| script では、ブール型を持つ "true" を使える。
+v:true		|Boolean| の true 値 (|v:t_bool| を参照)。読み込み専用。
+		数値として使われた場合、旧来の Vim script では値 1 を持つ。
+		Vim9 script では、それを数値として使おうとすると、文脈に依存す
+		るエラーになる (|E1012|、|E1072| および |E1138| を参照)。
+		JSON に "true" を入れるために使われる。|json_encode()| を参照。
+		文字列として使われた場合、旧来の Vim script では "v:true"、
+		Vim9 script では "true" と評価される。これは、|eval()| がその
+		文字列を解析して同じ値に戻せるようにするためである。
+>vim
+		  echo v:true->typename()
+		  " bool
+		  echo [v:true, eval('v:true')]
+		  " [v:true, v:true]
+		  echo v:true + 1
+		  " 2
+		  vim9cmd echo [v:true, eval('true')]
+		  " [true, true]
+		  vim9cmd echo v:true + 1
+		  " E1138: Using a Bool as a Number
+<
+		上に示したように、|Vim9| script では "v:true" または "true" の
+		どちらも使うことができる。
+
 						*v:val* *val-variable*
 v:val		|List| または |Dictionary| の現在の項目の値。|map()| および
 		|filter()| で使われる式を評価している間だけ有効。読み込み専用。
 
 					*v:version* *version-variable*
 v:version	Vim のバージョン番号: メジャーバージョン番号に 100 を掛け、マ
-		イナーバージョン番号を足したもの。バージョン 5.0 は 500。バー
-		ジョン 5.1 は 501。読み込み専用。|scriptversion| が 3 以上でな
+		イナーバージョン番号を足したもの。バージョン 9.0 は 900。バー
+		ジョン 9.2 は 902。読み込み専用。|scriptversion| が 3 以上でな
 		い限り、後方互換性のため "version" も動作する。
 		特定のパッチが含まれているかどうかを確認するには |has()| を使
 		う。例: >
-			if has("patch-7.4.123")
+			if has("patch-9.1.123")
 <		Note パッチ番号はバージョンに固有であることに注意。したがって、
-		バージョン 5.0 および 5.1 の両方にパッチ 123 があることがある
+		バージョン 9.0 および 9.1 の両方にパッチ 123 があることがある
 		が、これらはまったく異なる。
 
 					*v:versionlong* *versionlong-variable*
 v:versionlong	v:version と同様だが、最後の 4 桁にパッチレベルも含む。パッチ
-		123 が適用されたバージョン 8.1 の値は 8010123 である。これは、
+		123 が適用されたバージョン 9.1 の値は 9010123 である。これは、
 		このように使える: >
-			if v:versionlong >= 8010123
+			if v:versionlong >= 9010123
 <		ただし、含まれているパッチのリストに隙間がある場合、これはうま
 		く動作しない。これは、例えばセキュリティ修正のために、最近の
 		パッチが古いバージョンに取り込まれた場合に起こりうる。パッチが
@@ -3077,7 +3190,8 @@ v:windowid	いずれかの X11 ベースの GUI が実行されているとき�
 ==============================================================================
 4. 組み込み関数						*functions*
 
-関数が何に使われるかによって分類された一覧については |function-list| を参照。
+折り畳み、履歴およびリスト操作など、特定の関数が何に使えるかによって分類された
+一覧については |functions-lists| を参照。
 
 すべての組み込み関数のアルファベット順の一覧および詳細は、別のヘルプファイルに
 ある: |builtin-functions|。
@@ -4156,83 +4270,78 @@ finally 節で保留されているものも表示される。この情報はデ
 |try-conditionals| を参照。各 ":catch" コマンドで捕捉される値は、パターン引数
 として指定できる。マッチする例外が捕捉されたとき、それに続く catch 節が実行さ
 れる。
-   例: >
-
-	:function! Foo(value)
-	:  try
-	:    throw a:value
-	:  catch /^\d\+$/
-	:    echo "Number thrown"
-	:  catch /.*/
-	:    echo "String thrown"
-	:  endtry
-	:endfunction
-	:
-	:call Foo(0x1267)
-	:call Foo('string')
-
-Foo() の最初の呼び出しは "Number thrown" を表示し、2 番目は "String thrown" を
-表示する。例外は、":catch" コマンドに対して、それらが指定された順に照合される。
-最初のマッチだけが有効である。したがって、より具体的な ":catch" を先に置くべき
-である。以下の順序は意味をなさない: >
-
-	:  catch /.*/
-	:    echo "String thrown"
-	:  catch /^\d\+$/
-	:    echo "Number thrown"
-
-ここでの最初の ":catch" は常にマッチするので、2 番目の catch 節は決して選ばれ
-ない。
+例:
+>vim
+	function! CatchExample(value)
+	  try
+	    throw a:value
+	  catch /^\d\+$/
+	    echo "Number thrown"
+	  catch /.*/
+	    echo "String thrown"
+	  endtry
+	endfunction
+	call CatchExample(0x1267)	" Number thrown
+	call CatchExample('string')	" String thrown
+<
+例外は、":catch" コマンドに対して、それらが指定された順に照合される。最初のマッ
+チだけが有効である。したがって、より具体的な ":catch" を先に置くべきである。例
+えば、以下の順序は意味をなさない:
+>
+	catch /.*/
+	  echo "String thrown"
+	catch /^\d\+$/
+	  echo "Number thrown"
+<
+ここでの最初の ":catch" は常にマッチするので、2 番目の ":catch" には決して到達
+しない。
 
 							*throw-variables*
 一般的なパターンで例外を捕捉した場合、変数 |v:exception| で正確な値にアクセス
-できる: >
-
-	:  catch /^\d\+$/
-	:    echo "Number thrown.  Value is" v:exception
-
+できる:
+>
+	catch /^\d\+$/
+	  echo "Number thrown.  Value is " .. v:exception
+<
 例外がどこで投げられたかにも関心があるかもしれない。これは |v:throwpoint| に格
-納される。そして、スタックトレースを |v:stacktrace| から取得できる。
-Note "v:exception"、"v:stacktrace" および "v:throwpoint" は、最も最近捕捉され
-た例外について、それが終了していない限り有効であることに注意。
-   例: >
+納される。そして、スタックトレースを |v:stacktrace| から取得できる。Note
+"v:exception"、"v:stacktrace" および "v:throwpoint" は、最も最近捕捉された例外
+について、それが終了していない限り有効であることに注意。
+   例:
+>vim
+	function! Caught()
+	  if v:exception != ""
+	    echo 'Caught "' .. v:exception .. '" in ' .. v:throwpoint
+	  else
+	    echo 'Nothing caught'
+	  endif
+	endfunction
 
-	:function! Caught()
-	:  if v:exception != ""
-	:    echo 'Caught "' .. v:exception .. '" in ' .. v:throwpoint
-	:  else
-	:    echo 'Nothing caught'
-	:  endif
-	:endfunction
-	:
-	:function! Foo()
-	:  try
-	:    try
-	:      try
-	:	 throw 4711
-	:      finally
-	:	 call Caught()
-	:      endtry
-	:    catch /.*/
-	:      call Caught()
-	:      throw "oops"
-	:    endtry
-	:  catch /.*/
-	:    call Caught()
-	:  finally
-	:    call Caught()
-	:  endtry
-	:endfunction
-	:
-	:call Foo()
+	function! ThrowExample()
+	  try
+	    try
+	      try
+	        throw 4711
+	      finally
+	        call Caught()
+	      endtry
+	    catch /.*/
+	      call Caught()
+	      throw "oops"
+	    endtry
+	  catch /.*/
+	    call Caught()
+	  finally
+	    call Caught()
+	  endtry
+	endfunction
 
-これは以下を表示する >
-
-	Nothing caught
-	Caught "4711" in function Foo, line 4
-	Caught "oops" in function Foo, line 10
-	Nothing caught
-
+	call ThrowExample()
+	" Nothing caught
+	" Caught "4711" in :source buffer=...function ThrowExample, line 4
+	" Caught "oops" in :source buffer=...function ThrowExample, line 10
+	" Nothing caught
+<
 実用的な Vim9 script の例: 以下のコマンド "LineNumber" は、それが使われたスク
 リプトまたは関数内の行番号を表示する:
 >vim9
@@ -4253,82 +4362,94 @@ Note "v:exception"、"v:stacktrace" および "v:throwpoint" は、最も最近�
 	# "In Thrower()" を表示し、その後 "Error on line 2" を表示する:
 	LineNumber
 <							*try-nested*
-try 条件文で捕捉されない例外は、それを囲む try 条件文で捕捉できる: >
-
-	:try
-	:  try
-	:    throw "foo"
-	:  catch /foobar/
-	:    echo "foobar"
-	:  finally
-	:    echo "inner finally"
-	:  endtry
-	:catch /foo/
-	:  echo "foo"
-	:endtry
-
+try 条件文で捕捉されない例外は、それを囲む try 条件文で捕捉できる:
+>vim
+	try
+	  try
+	    throw 'foo'
+	  catch /foobar/
+	    echo 'foobar'
+	  finally
+	    echo 'inner finally'
+	  endtry
+	catch /foo/
+	  echo 'foo'
+	endtry
+	" inner finally
+	" foo
+<
 内側の try 条件文は例外を捕捉せず、その finally 節だけが実行される。その後、例
-外は外側の try 条件文によって捕捉される。この例は "inner finally" を表示し、そ
-の後 "foo" を表示する。
+外は外側の try 条件文によって捕捉される。
 
 							*throw-from-catch*
 例外を捕捉し、catch 節から、他の場所で捕捉される新しい例外を投げることができる:
->
+>vim9
+	vim9script
 
-	:function! Foo()
-	:  throw "foo"
-	:endfunction
-	:
-	:function! Bar()
-	:  try
-	:    call Foo()
-	:  catch /foo/
-	:    echo "Caught foo, throw bar"
-	:    throw "bar"
-	:  endtry
-	:endfunction
-	:
-	:try
-	:  call Bar()
-	:catch /.*/
-	:  echo "Caught" v:exception
-	:endtry
+	def Foo(): void
+	  throw 'foo'
+	enddef
 
-これは "Caught foo, throw bar" を表示し、その後 "Caught bar" を表示する。
+	def Bar(): void
+	  try
+	    Foo()
+	  catch /foo/
+	    echo 'Caught foo, throw bar'
+	    throw 'bar'
+	  endtry
+	enddef
 
+	try
+	  Bar()
+	catch /.*/
+	  echo $'Caught {v:exception}'
+	endtry
+	# Caught foo, throw bar
+	# Caught bar
+<
 							*rethrow*
 Vim script 言語には本当の再送出は無いが、代わりに "v:exception" を投げてもよい:
->
+>vim
+	function! RethrowInner()
+	  throw "oops"
+	endfunction
 
-	:function! Bar()
-	:  try
-	:    call Foo()
-	:  catch /.*/
-	:    echo "Rethrow" v:exception
-	:    throw v:exception
-	:  endtry
-	:endfunction
-<							*try-echoerr*
+	function! RethrowExample()
+	  try
+	    call RethrowInner()
+	  catch /.*/
+	    echo "Rethrow" v:exception
+	    throw v:exception
+	  endtry
+	endfunction
+
+	try
+	  call RethrowExample()
+	catch /^oops$/
+	  echo "Caught" v:exception
+	endtry
+	" Rethrow oops
+	" Caught oops
+<
+							*try-echoerr*
 Note この方法は Vim エラー例外または割り込み例外を "再送出" するのには使えない
 ことに注意。Vim の内部例外を偽装することはできないためである。そうしようとする
 とエラー例外が発生する。その状況を表す独自の例外を投げるべきである。元のエラー
 例外の値を含む Vim エラー例外を発生させたい場合、|:echoerr| コマンドを使うこと
-ができる: >
-
-	:try
-	:  try
-	:    asdf
-	:  catch /.*/
-	:    echoerr v:exception
-	:  endtry
-	:catch /.*/
-	:  echo v:exception
-	:endtry
-
-このコードは以下を表示する
-
-	Vim(echoerr):Vim:E492: Not an editor command:	asdf ~
-
+ができる:
+>vim9
+	vim9script
+	try
+	  try
+	    execute 'asdf'
+	  catch /.*/
+	    echoerr v:exception
+	  endtry
+	catch /.*/
+	  echo v:exception
+	endtry
+	# Vim(echoerr):Vim:E492: Not an editor command: asdf
+<
 
 ☆クリーンアップコード					*try-finally*
 
@@ -4842,11 +4963,11 @@ try 条件文を異なるイベントの自動コマンドにまたがらせる�
 	:
 	:catch /^EXCEPT:IO/
 	:  let dir = substitute(v:exception, '.*(\(.\+\),\s*.\+).*', '\1', "")
-	:  let file = substitute(v:exception, '.*(.\+,\s*\(.\+\)).*', '\1', "")
-	:  if file !~ '^/'
-	:    let file = dir .. "/" .. file
+	:  let fil = substitute(v:exception, '.*(.\+,\s*\(.\+\)).*', '\1', "")
+	:  if fil !~ '^/'
+	:    let fil = dir .. "/" .. fil
 	:  endif
-	:  echo 'I/O error for "' .. file .. '"'
+	:  echo 'I/O error for "' .. fil .. '"'
 	:
 	:catch /^EXCEPT/
 	:  echo "Unspecified error"
@@ -4965,34 +5086,40 @@ try 条件文の内側でのエラー例外の値は以下である: >
 9. 例							*eval-examples*
 
 2 進数での出力 ~
->
-  :" 関数 Nr2Bin() は数値の 2 進数の文字列表現を返す。
-  :func Nr2Bin(nr)
-  :  let n = a:nr
-  :  let r = ""
-  :  while n
-  :    let r = '01'[n % 2] .. r
-  :    let n = n / 2
-  :  endwhile
-  :  return r
-  :endfunc
 
-  :" 関数 String2Bin() は文字列中の各文字を 2 進数の文字列に変換し、
-  :" ダッシュで区切る。
-  :func String2Bin(str)
-  :  let out = ''
-  :  for ix in range(strlen(a:str))
-  :    let out = out .. '-' .. Nr2Bin(char2nr(a:str[ix]))
-  :  endfor
-  :  return out[1:]
-  :endfunc
+2 つの Vim9 script 関数: 1 つ目の Nr2Bin() は数値の 2 進数表現を返し、2 つ目の
+String2Bin() は文字列中の各文字を 2 進数の文字列に変換し、ダッシュで区切る:
+>vim9
+	vim9script
 
-使用例: >
-  :echo Nr2Bin(32)
-結果: "100000" >
-  :echo String2Bin("32")
-結果: "110011-110010"
+	def Nr2Bin(nr: number): number
+	  var n: number = nr
+	  var r: string
+	  while n > 0
+	    r = '01'[n % 2] .. r
+	    n = n / 2
+	  endwhile
+	  return r->str2nr()
+	enddef
 
+	def String2Bin(str: string): string
+	  var out: list<number>
+	  for nr in str->str2list()
+	    out->add(Nr2Bin(nr))
+	  endfor
+	  return out->join('-')
+	enddef
+
+	# 使用例
+	echo Nr2Bin(32)			# 100000
+	echo Nr2Bin(127)		# 1111111
+	echo String2Bin("32")		# 110011-110010
+	echo String2Bin("127")		# 110001-110010-110111
+	# 合成された é (U+00E9)
+	echo String2Bin("\u00E9")	# 11101001
+	# 分解された é、つまり "e" + 結合アキュート (U+0301)
+	echo String2Bin("e\u0301")	# 1100101-1100000001
+<
 
 行のソート ~
 
@@ -5249,8 +5376,9 @@ dist#vim9#Open(file: string) ~
 |:URLOpen| ユーザーコマンドは同じように動作するが、ファイル補完を行わず、した
 がって特殊文字 |cmdline-special| を展開しない。
 
-この関数はデフォルトでは gx マッピングを使って呼び出される。ビジュアルモードで
-は、ビジュアル選択されたテキストを開こうとする。
+この関数はデフォルトの |gx| マッピングによって呼び出される。ノーマルモードで
+は、`gx` は Markdown ファイル内を含め、HTML 属性内の URL を認識する。ビジュア
+ルモードでは、選択されたテキストを開こうとする。
 
 関連する設定変数:
 `g:gx_word`: gx がカーソルの下のテキストをどのように拾うかを制御する。後方互換
@@ -5316,7 +5444,7 @@ NOTE: <args> のエスケープはユーザーに任される
 チェックしたい場合、以下でチェックできる: >
 	if has('unnamedplus')
 <
-						*clipboard-providers-clipmethod*
+					*clipboard-providers-clipmethod*
 プロバイダを Vim のクリップボード機能と統合するために、すべてのプラットフォー
 ムで 'clipmethod' オプションが使われる。クリップボードプロバイダの名前はそのオ
 プションの中に入れるべきであり、Vim がそれを選んだ場合、それが "+" および "*"
@@ -5382,7 +5510,8 @@ NOTE: <args> のエスケープはユーザーに任される
 べきである。そうしないと、コマンドの実行中に、フォーカスイベントなどの端末出力
 が画面に表示される。
 
-以下は、クリップボードプロバイダ機能を使うサンプルスクリプトである: >vim
+以下は、クリップボードプロバイダ機能を使うサンプルスクリプトである:
+>vim
 	func Available()
 	    return v:true
 	endfunc
