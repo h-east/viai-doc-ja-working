@@ -1,4 +1,4 @@
-*popup.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
+*popup.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 22
 
 
 		  VIAI リファレンスマニュアル
@@ -14,7 +14,7 @@
    ポップアップバッファとウィンドウ	|popup-buffer|
    ポップアップウィンドウ内の端末	|popup-terminal|
 2. 関数				|popup-functions|
-   詳細				|popup-function-details|
+   詳細				|popup-functions-details|
 3. 使い方			|popup-usage|
    popup_create() の引数	|popup_create-arguments|
    ポップアップのテキストプロパティ	|popup-props|
@@ -91,11 +91,11 @@
 ウィンドウが左にずらされる。右揃えの時は、より多くのテキストを表示するために
 ウィンドウが右にずらされる。ずらすことは "fixed" プロパティで無効にできる。
 
-Vim は指定された位置にポップアップを表示しようとする。場合によっては、例えば
-ポップアップが Vim ウィンドウの外に出てしまう場合、その近くのどこかに表示する。
-例えば `popup_atcursor()` を使用した場合、ポップアップは通常、現在のカーソル位
-置のすぐ上に表示されるが、カーソルが Vim ウィンドウの上端に近い場合はカーソル
-位置の下に置かれる。
+Vim は指定された位置にポップアップを表示しようとする。場合によっては、ポップ
+アップが Vim ウィンドウの外に出てしまう場合のように、その近くのどこかに表示す
+る。例えば `popup_atcursor()` を使用した場合、ポップアップは通常、現在のカーソ
+ル位置のすぐ上に表示されるが、カーソルが Vim ウィンドウの上端に近い場合はカー
+ソル位置の下に置かれる。
 
 Ex コマンドの出力のために画面が上にスクロールする時、ポップアップも移動するの
 で、出力を覆うことはない。
@@ -172,10 +172,16 @@ Ex コマンドの出力のために画面が上にスクロールする時、�
   る。サイズを制限するには "maxheight" および "maxwidth" を設定する。
 
 ポップアップウィンドウで端末を実行するには、まず端末を隠れた状態で作成する。次
-にそのバッファ番号を popup_create() に渡す。例: >
-	hi link Terminal Search
-	let buf = term_start(['picker', 'Something'], #{hidden: 1, term_finish: 'close'})
-	let winid = popup_create(buf, #{minwidth: 50, minheight: 20})
+にそのバッファ番号を |popup_create()| に渡す。例:
+>vim9
+	vim9script
+	hi PopupTerm ctermfg=7 ctermbg=4 guifg=White guibg=DarkBlue
+	var bufnr: number = term_start(&shell, {hidden: true,
+	  term_finish: 'close'})
+	var winid: number = popup_create(bufnr, {minwidth: 50,
+	  border: [], highlight: 'PopupTerm', padding: [0, 1, 0, 1],
+	  callback: (_, _) => timer_start(0,
+	  (_) => execute($'bwipeout! {bufnr}'))})
 
 ==============================================================================
 2. 関数							*popup-functions*
@@ -212,7 +218,7 @@ Ex コマンドの出力のために画面が上にスクロールする時、�
 	|popup_list()|		すべてのポップアップのリストを取得する
 
 
-☆詳細						*popup-function-details*
+☆詳細						*popup-functions-details*
 
 popup_atcursor({what}, {options})			*popup_atcursor()*
 		カーソルの上に {what} を表示し、カーソルが移動したらそれを閉じ
@@ -236,11 +242,11 @@ popup_atcursor({what}, {options})			*popup_atcursor()*
 popup_beval({what}, {options})			*popup_beval()*
 		'ballooneval' による位置の上に {what} を表示し、マウスが移動し
 		たらそれを閉じる。これは以下のように動作する: >
-		  let pos = screenpos(v:beval_winnr, v:beval_lnum, v:beval_col)
+		  let sp = screenpos(v:beval_winnr, v:beval_lnum, v:beval_col)
 		  call popup_create({what}, #{
 			\ pos: 'botleft',
-			\ line: pos.row - 1,
-			\ col: pos.col,
+			\ line: sp.row - 1,
+			\ col: sp.col,
 			\ mousemoved: 'WORD',
 			\ })
 <		プロパティを変更するには {options} を使用する。
@@ -566,7 +572,7 @@ popup_move({id}, {options})					*popup_move()*
 		戻り値の型: void
 
 
-popup_notification({what}, {options})			 *popup_notification()*
+popup_notification({what}, {options})			*popup_notification()*
 		Vim ウィンドウの最上部に {what} を 3 秒間表示する。これは以下
 		のように動作する: >
 			call popup_create({what}, #{
@@ -882,19 +888,19 @@ popup_create() に渡す。
 			グは無効になる。デフォルト値は TRUE。
 	filtermode	フィルタが使用されるモード (|hasmapto()| と同じフラグ
 			に "a" を加えたもの):
-				n	ノーマルモード
-				v	ビジュアルおよび選択モード
-				x	ビジュアルモード
-				s	選択モード
-				o	オペレータ待機モード
-				i	挿入モード
-				l	言語引数 ("r"、"f"、"t" など)
-				c	コマンドラインモード
-				a	すべてのモード
+			  n	ノーマルモード
+			  v	ビジュアルおよび選択モード
+			  x	ビジュアルモード
+			  s	選択モード
+			  o	オペレータ待機モード
+			  i	挿入モード
+			  l	言語引数 ("r"、"f"、"t" など)
+			  c	コマンドラインモード
+			  a	すべてのモード
 			デフォルト値は "a"。
-	callback	ポップアップが閉じる時に呼ばれるコールバック。例えば
-			|popup_filter_menu()| を使用する時。|popup-callback|
-			を参照。
+	callback	ポップアップが閉じる時に呼ばれるコールバック。
+			例えば、|popup_filter_menu()| を使用する時。
+			|popup-callback| を参照。
 
 "zindex" に応じて、ポップアップは他のポップアップの下または上に来る。補完メ
 ニュー (|popup-menu|) の zindex は 100 である。短時間だけ表示されるメッセージ
