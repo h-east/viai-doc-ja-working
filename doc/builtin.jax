@@ -1,4 +1,4 @@
-*builtin.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 23
+*builtin.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 25
 
 
 		  VIAI リファレンスマニュアル
@@ -3804,6 +3804,10 @@ flatten({list} [, {maxdepth}])				*flatten()*
 		{maxdepth} は、入れ子になったリストのどの深さまで変更を行うか
 		を意味する。{maxdepth} が 0 の場合、{list} は変更されない。
 		{maxdepth} は正の数でなければならない。
+							*E1108*
+		{maxdepth} なしの場合、{list} はそれ自身を含んではならず、入れ
+		子になったリストの中にも含んではならない。結果が決して完成しな
+		くなる。
 
 		エラーがある場合、数値 0 が返される。
 
@@ -5234,7 +5238,8 @@ getinfo({kind}, {name} [, {opts}])			*getinfo()*
 			scope	"global"、"window"、"buffer"、"global-window"
 				または "global-buffer"、|global-local| を参照
 			default	"type" に合わせたブール値、数値または文字列と
-				しての Vim のデフォルト値
+				しての Vim のデフォルト値。例えば 'background'
+				のように、環境に依存することがある。
 
 			例: >
 				echo getinfo('option', 'tw')
