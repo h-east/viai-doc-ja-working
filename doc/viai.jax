@@ -1,4 +1,4 @@
-*viai.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 06
+*viai.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 26
 
 
 		  VIAI リファレンスマニュアル
@@ -28,14 +28,16 @@ ViAI (Vim Advanced Integrated、"vee-eye" と発音する) は Vim の改変版�
 ==============================================================================
 1. 開発方針					*viai-policy*
 
-- ViAI には以下のプラグインが付属し、ViAI はそれらがうまく動作する状態を保つ:
+- ViAI は、Vim9 script を書く人のための Vim である。Vim9 script を読み込む時に
+  Vim が出すエラーを、スクリプトを実行せずに診断として表示できる唯一のエディタ
+  である。|:source-dryrun| を参照。
+- ViAI には、編集中にエラーに印を付けるためにこれを使用する以下のプラグインが
+  付属し、ViAI はそれらがうまく動作する状態を保つ:
 	lsp.vim		LSP クライアント
 			https://github.com/h-east/lsp.vim
 	vim9ls		Vim9 script 用の言語サーバー
 			https://github.com/h-east/vim9ls
   これらはオプションパッケージである。|package-lsp.vim| を参照。
-- ViAI は、Vim9 script を読み込む時に Vim が出すエラーを、スクリプトを実行せず
-  に診断として表示できる唯一のエディタである。|:source-dryrun| を参照。
 - Vim の設定およびプラグインは、そのまま ViAI で動作する。|viai-config| を参
   照。ただし、Python 3 以外の言語インターフェイスを使用するものは除く。
   |viai-interfaces| を参照。
