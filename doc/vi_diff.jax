@@ -1,4 +1,4 @@
-*vi_diff.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 08
+*vi_diff.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 14
 
 
 		  VIAI リファレンスマニュアル
@@ -853,7 +853,7 @@ Vim はほぼすべての Vi のコマンドをサポートしており、ほと
 `:shell`	シェルに抜ける
 `:source`	ファイルから Vi または Ex のコマンドを読み込む
 `:stop`		エディタをサスペンドするか、またはシェルに抜ける
-`:substitute`	テキストを検索して置換する。Vi: '&'、'i'、's'、'r' または 'I'
+`:substitute`	テキストを検索して置換する。Vi: '&'、'e'、'i'、'I' または 'n'
 		フラグはなく、確認プロンプトは 'y' および 'n' だけをサポート
 		し、ハイライトはない
 `:suspend`	":stop" と同じ
