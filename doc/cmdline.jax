@@ -1,4 +1,4 @@
-*cmdline.txt*	For ViAI バージョン 1.0.  Last change: 2026 Nov 15
+*cmdline.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI リファレンスマニュアル
@@ -606,7 +606,6 @@ Ex コマンドにはいくつかの特殊性がある:
     :command
     :cscope
     :debug
-    :eval
     :folddoopen
     :folddoclosed
     :function
