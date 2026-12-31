@@ -1,4 +1,4 @@
-*version9.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 09
+*version9.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 30
 
 
 		  VIAI リファレンスマニュアル
@@ -52683,6 +52683,8 @@ C インクルード出力 (-i) に終端の NUL バイトを追加する "-t" �
   と同様に、埋め込まれた空白をファイル名の一部として扱うようになった。
 - clientserver の socketserver バックエンドを、チャネルおよび JSON を使用する
   ように書き直した。
+- 'spelllang' の中のスペルファイル名 (例: "xx.utf-8.spl") は、'spellsecure' が
+  オフのときにのみ読み込まれる。
 - |complete()| によって開始された補完の間、CTRL-N および CTRL-P は挿入モードの
   マッピングの対象になった。
 - 代替ファイルレジスタ |quote#| をクリアできる。
@@ -52741,6 +52743,8 @@ C インクルード出力 (-i) に終端の NUL バイトを追加する "-t" �
 'modelinestrict'	安全なオプションのみをモードラインから設定できるようにする。
 'pumopt'		ポップアップメニューの追加のオプション。
 'scrolloffpad'		ファイルの末尾でカーソルを垂直方向の中央に置く。
+'spellsecure'		'spelllang' で名前を指定されたスペルファイルを読み込ま
+			ない。
 'statuslineopt'		高さを設定するための、'statusline' 用の追加のウィンド
 			ウローカルオプション。
 't_BS'			同期更新を開始する。
