@@ -1,4 +1,4 @@
-*quickref.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 08
+*quickref.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 17
 
 
 		  VIAI リファレンスマニュアル
@@ -937,6 +937,7 @@ N はコマンドの前に指定できる省略可能なカウントを示すた
 'spellfile'	  'spf'     |zg| および |zw| が単語を保存するファイル
 'spelllang'	  'spl'     スペルチェックを行う言語
 'spelloptions'	  'spo'     スペルチェック用のオプション
+'spellsecure'	  'spsc'    'spelllang' から名前でスペルファイルを読み込まない
 'spellsuggest'	  'sps'     スペル修正の候補を出すのに使われる方法
 'splitbelow'	  'sb'	    分割による新しいウィンドウが現在のものの下になる
 'splitkeep'	  'spk'     分割ウィンドウのスクロールの動作を決める
