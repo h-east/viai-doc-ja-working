@@ -1,4 +1,4 @@
-*spell.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 08
+*spell.txt*	For ViAI バージョン 1.0.  Last change: 2026 Dec 17
 
 
 		  VIAI リファレンスマニュアル
@@ -589,7 +589,8 @@ Myspell の単語リストを Vim で使うために変更したいかもしれ�
    成する。
 5. 'runtimepath' 内の spell ディレクトリに書き込んだ場合は
    ":set spell spelllang=xx" で、または他のどこかに書き込んだ場合は
-   ":set spelllang=xx.enc.spl" で、スペルファイルを試す。
+   ":set spelllang=xx.enc.spl" で (これには 'spellsecure' がオフである必要があ
+   る)、スペルファイルを試す。
 
 Myspell ファイルが更新されたとき、差分をマージできる:
 1. 新しい Myspell ファイルを xx_YY.new.aff および xx_UU.new.dic として入手す
