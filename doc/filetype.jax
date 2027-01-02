@@ -824,9 +824,10 @@ JAVA							*ft-java-plugin*
 	let g:ftplugin_java_source_path = '/path/to/src.jar'
 	let g:ftplugin_java_source_path = '/path/to/src.zip'
 <
-かつ |zip| プラグインがすでに読み込まれている場合は常に、|gf| コマンドを使用し
-てアーカイブを開くことができ、|n| コマンドを使用して選択された型を探すことがで
-き、<Return> キーを使用して一覧表示されたファイルを読み込むことができる。
+かつ Vim の zip プラグインがすでに読み込まれている場合は常に (ViAI には付属し
+ない、|viai-removed-plugins| を参照)、|gf| コマンドを使用してアーカイブを開く
+ことができ、|n| コマンドを使用して選択された型を探すことができ、<Return> キー
+を使用して一覧表示されたファイルを読み込むことができる。
 
 Note Zip プラグインで読み込まれたバッファ内で "gf" コマンドを使用した効果は、
 Zip プラグインのバージョンに依存することに注意。Jar 形式のアーカイブをサポート

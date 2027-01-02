@@ -237,16 +237,11 @@ GUI ~
 |os_win32.txt|	MS-Windows
 						*standard-plugin-list*
 標準プラグイン ~
-|pi_getscript.txt| Vim script の最新バージョンのダウンロード
 |pi_gzip.txt|      圧縮ファイルの読み込みと書き込み
-|pi_logipat.txt|   パターンに対する論理演算子
 |pi_netrw.txt|     ネットワーク越しのファイルの読み込みと書き込み
 |pi_paren.txt|     対応する括弧をハイライトする
 |pi_spec.txt|      rpm spec ファイルを扱うためのファイルタイププラグイン
-|pi_tar.txt|       Tar ファイルエクスプローラー
 |pi_tutor.txt|     Vim の対話式チュートリアル
-|pi_vimball.txt|   自己インストールする Vim script を作成する
-|pi_zip.txt|       Zip アーカイブエクスプローラー
 
 ローカルの追加:					*local-additions*
 

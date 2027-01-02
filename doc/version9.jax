@@ -41756,7 +41756,7 @@ Ex コマンド: ~
   ためのコールバックを追加/削除する。
 
 プラグイン~
-- |zip| プラグインが PowerShell Core で動作する。
+- zip プラグインが PowerShell Core で動作する。
 
 プラットフォーム固有 ~
 - MS-Winodws: "\Windows" および "/Windows" のようなパスは、(現在のドライブに対
